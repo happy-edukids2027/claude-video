@@ -236,7 +236,9 @@ function subFrame(t){keduaFrame(t);if(!SUB.frasa.length)return;const c=SUB.cfg;S
 </script>
 <script>
 /* ============ 1. WAKTU & isi ============ */
-const WAKTU = {kunciB:.42, ayatC:1.55, keluar:3.15, tarik:3.45, tapi:3.95, nyala:4.9, notif:5.55, dekat:5.4, nama:6.35, dur:8};
+/* diselaraskan dengan vo1 (at .15): Dulu .29 · sederhana 1.79 · Nak 2.95 · selalu 4.87 · Tapi 5.9 · nama 7.11 · naik 7.91 */
+const VO1 = .15;
+const WAKTU = {kunciB:1.72, ayatC:2.9, keluar:5.25, tarik:5.45, tapi:5.85, nyala:6.55, notif:7.0, dekat:6.75, nama:7.05, naik:7.85, dur:9.6};
 const T = WAKTU;
 /* titik dunia */
 const GRED = {x:556, y:1236};
@@ -366,7 +368,7 @@ function kamera(t){
   s *= 1 + .006*Math.sin(t*1.1);
   blur = 9*Math.sin(Math.PI*seg(t,T.tarik,T.tarik+.6)) + 5*Math.sin(Math.PI*seg(t,T.dekat,T.dekat+.9));
   /* gegar kecil pada kata kunci */
-  const g = Math.exp(-((t-T.kunciB-.1)**2)/.004)*10 + Math.exp(-((t-T.nama-.75)**2)/.004)*12;
+  const g = Math.exp(-((t-T.kunciB-.1)**2)/.004)*10 + Math.exp(-((t-T.naik-.1)**2)/.004)*12;
   const jx = nz(t*.6,1)*6 + nz(t*30,2)*g, jy = nz(t*.5,3)*6 + nz(t*30,5)*g;
   const tx = 540 - fx*s + jx, ty = 960 - fy*s + jy;
   $('#dunia').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
@@ -378,8 +380,9 @@ function kamera(t){
 
 /* ============ 6. SCENE ============ */
 const SCENE = {
-  dur: T.dur, babak1: 8, kulit: 7.4,
+  dur: T.dur, babak1: 9.6, kulit: 8.6,
   sub: {gaya:'mati'},
+  audio: {vo:[{src:'assets/audio/vo1.mp3', at:VO1, teks:'Dulu, markah Hakimi sederhana. Nak dapat A pun... bukan selalu. Tapi hari ini, nama Hakimi naik!'}]},
   muat: async()=>{ await Promise.all([document.fonts.load("700 30px 'Caveat'"),document.fonts.load("800 22px 'Plus Jakarta Sans'"),document.fonts.load("400 100px 'Anton'"),document.fonts.load("italic 700 80px 'Fraunces'")]);
     buatLatar(); MEJA=buatMeja(); KERTAS=buatKertas(); BUKU=buatBuku(); grainOn(.16); },
   build(tl){
@@ -391,10 +394,10 @@ const SCENE = {
     tl.to($('#sB'),{'--k':'0%',duration:.15},T.keluar-.18);
     wOut(tl,$('#tA'),T.keluar); wOut(tl,$('#tB'),T.keluar+.03); wOut(tl,$('#tC'),T.keluar+.05,{y:60});
     wIn(tl,$('#tD'),T.tapi,{d:.55,st:.12});
-    wOut(tl,$('#tD'),T.nama-.4);
+    wOut(tl,$('#tD'),T.nama-.15,{d:.25});
     wIn(tl,$('#tE'),T.nama,{d:.45,st:.08});
-    tl.set($('#tF'),{autoAlpha:1},T.nama+.62);
-    tl.fromTo($('#tF'),{scale:2.6,filter:'blur(18px)'},{scale:1,filter:'blur(0px)',duration:.32,ease:'back.out(2)',immediateRender:false},T.nama+.62);
+    tl.set($('#tF'),{autoAlpha:1},T.naik);
+    tl.fromTo($('#tF'),{scale:2.6,filter:'blur(18px)'},{scale:1,filter:'blur(0px)',duration:.32,ease:'back.out(2)',immediateRender:false},T.naik);
   },
   frame(t){
     const warm = E.io(seg(t,T.nyala,T.nyala+.8));
