@@ -1,5 +1,5 @@
 <template>
-  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-duration="77.067">
+  <div id="root" data-composition-id="fx" data-width="1080" data-height="1920" data-duration="76.533">
     <style>
       #root { position: absolute; inset: 0; overflow: visible; font-family: "Montserrat", sans-serif; }
       .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #ffd23f; color: #0a1a3f;
@@ -18,9 +18,9 @@
     <script>
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.set("#flash", { opacity: 0.6 }, 43.833);
-      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 43.867);
-      tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 77.067, ease: "none" }, 0);
+      tl.set("#flash", { opacity: 0.6 }, 43.3);
+      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 43.334);
+      tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 76.533, ease: "none" }, 0);
       window.__timelines["fx"] = tl;
     </script>
   </div>
