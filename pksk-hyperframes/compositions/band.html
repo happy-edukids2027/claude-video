@@ -1,0 +1,30 @@
+<template>
+  <div id="root" data-composition-id="band" data-width="1080" data-height="1920" data-duration="77.067">
+    <style>
+      #root { position: absolute; inset: 0; overflow: visible; font-family: "Montserrat", sans-serif; }
+      .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #ffd23f; color: #0a1a3f;
+        font-weight: 900; font-size: 30px; letter-spacing: 3px; }
+      .card { background: #ffffff; color: #0a1a3f; border-radius: 30px; padding: 26px 34px;
+        box-shadow: 0 18px 40px rgba(5, 12, 35, 0.45); }
+      .abs { position: absolute; left: 120px; width: 768px; }
+
+      #band { position: absolute; left: 0; right: 0; top: 1360px; bottom: 0;
+        background: linear-gradient(180deg, rgba(10,26,63,0) 0px, rgba(10,26,63,0.92) 150px, #0a1a3f 260px); }
+      #band-brand { position: absolute; left: 0; right: 0; top: 210px; text-align: center;
+        font-weight: 900; font-size: 34px; letter-spacing: 6px; color: #ffd23f; }
+      #band-sub { position: absolute; left: 0; right: 0; top: 262px; text-align: center;
+        font-weight: 700; font-size: 28px; letter-spacing: 3px; color: rgba(255,255,255,0.8); }
+
+    </style>
+    <div id="band" data-layout-allow-overflow>
+      <div id="band-brand" data-layout-ignore data-var-text="brand">FLYHIGH EDUCATION</div>
+      <div id="band-sub" data-layout-ignore data-var-text="event">TAKLIMAT PKSK · JELAJAH JOHOR</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      window.__timelines["band"] = tl;
+    </script>
+  </div>
+</template>

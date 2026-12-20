@@ -1,0 +1,78 @@
+<template>
+  <div id="root" data-composition-id="susun" data-width="1080" data-height="1920" data-duration="33.666">
+    <style>
+      #root { position: absolute; inset: 0; overflow: visible; font-family: "Montserrat", sans-serif; }
+      .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #ffd23f; color: #0a1a3f;
+        font-weight: 900; font-size: 30px; letter-spacing: 3px; }
+      .card { background: #ffffff; color: #0a1a3f; border-radius: 30px; padding: 26px 34px;
+        box-shadow: 0 18px 40px rgba(5, 12, 35, 0.45); }
+      .abs { position: absolute; left: 120px; width: 768px; }
+
+      #su-head { top: 300px; display: flex; align-items: center; gap: 18px; justify-content: center;
+        background: rgba(10,26,63,0.88); border-radius: 30px; padding: 22px 26px; box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+      #su-num { width: 92px; height: 92px; border-radius: 24px; background: #ffd23f; color: #0a1a3f; font-size: 50px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center; }
+      #su-title { font-size: 54px; font-weight: 900; color: #fff; line-height: 1.0; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+      #su-q { top: 300px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+      .su-tag { padding: 16px 30px; border-radius: 22px; background: #fff; color: #0a1a3f; font-size: 64px; font-weight: 900;
+        box-shadow: 0 14px 30px rgba(0,0,0,.4); }
+      #su-qm { font-size: 120px; font-weight: 900; color: #ffd23f; text-shadow: 0 8px 0 #0a1a3f; }
+      #su-pil { top: 300px; text-align: center; }
+      #su-pil-lbl { display: inline-block; padding: 8px 22px; border-radius: 14px; background: #1e4fd8; color: #fff; font-size: 32px; font-weight: 900; letter-spacing: 3px; }
+      #su-pil-txt { margin-top: 12px; font-size: 52px; font-weight: 900; line-height: 1.05; }
+      #su-pil-txt em { font-style: normal; color: #1e4fd8; }
+      #su-flow { top: 296px; }
+      #su-flow-lbl { font-size: 30px; font-weight: 800; letter-spacing: 2px; color: #1e4fd8; margin-bottom: 10px; }
+      .su-row { display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 800; padding: 8px 0; }
+      .su-ic { width: 54px; height: 54px; border-radius: 16px; display: flex; align-items: center; justify-content: center;
+        font-size: 34px; font-weight: 900; color: #fff; flex: none; }
+      #su-r1 .su-ic { background: #e5383b; } #su-r2 .su-ic { background: #1e4fd8; } #su-r3 .su-ic { background: #b86b00; }
+      .dots span { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #f4a300; margin-left: 6px; }
+      #su-pay { top: 300px; text-align: center; }
+      #su-pay-q { font-size: 64px; font-weight: 900; color: #fff; text-shadow: 0 6px 0 #0a1a3f, 0 10px 30px rgba(0,0,0,.6); }
+      #su-pay-a { margin-top: 14px; display: inline-flex; align-items: center; gap: 20px; padding: 18px 36px; border-radius: 30px;
+        background: #ffd23f; color: #0a1a3f; font-size: 92px; font-weight: 900; line-height: 1; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+      #su-q, #su-sms, #su-sbpi, #su-qm, #su-pil, #su-flow, #su-r1, #su-r2, #su-r3, #su-pay, #su-pay-q, #su-pay-a { opacity: 0; }
+      #su-arrow { width: 0; height: 0; border-left: 34px solid transparent; border-right: 34px solid transparent; border-bottom: 52px solid #0a1a3f; }
+
+    </style>
+    <div id="su-head" class="abs"><div id="su-num">01</div><div id="su-title" data-var-text="sec1">SUSUN PILIHAN<br />SEKOLAH</div></div>
+    <div id="su-q" class="abs"><div id="su-sms" class="su-tag">SMS</div><div id="su-sbpi" class="su-tag">SBPI</div><div id="su-qm">?</div></div>
+    <div id="su-pil" class="abs card"><div id="su-pil-lbl">PILIHAN #1</div><div id="su-pil-txt">Sekolah yang ada <em>DOKUMEN KHAS</em></div></div>
+    <div id="su-flow" class="abs card">
+      <div id="su-flow-lbl">KALAU PILIHAN #1 = SMS…</div>
+      <div id="su-r1" class="su-row"><div class="su-ic">✕</div>SMS tak lepas</div>
+      <div id="su-r2" class="su-row"><div class="su-ic">→</div>SBPI: perlu dokumen tambahan</div>
+      <div id="su-r3" class="su-row"><div class="su-ic">!</div>Request… tunggu<span class="dots"><span id="su-d1"></span><span id="su-d2"></span><span id="su-d3"></span></span></div>
+    </div>
+    <div id="su-pay" class="abs"><div id="su-pay-q">DOKUMEN TAMBAHAN?</div><div id="su-pay-a"><div id="su-arrow"></div>LETAK DI ATAS!</div></div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#su-head", { x: -140, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.0);
+      tl.to("#su-head", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 1.867);
+      tl.set("#su-q", { opacity: 1 }, 2.1);
+      tl.fromTo("#su-sms", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 2.1);
+      tl.fromTo("#su-sbpi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 2.533);
+      tl.fromTo("#su-qm", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 2.767);
+      tl.to("#su-q", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 6.133);
+      tl.fromTo("#su-pil", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 6.367);
+      tl.fromTo("#su-pil-txt em", { color: "#0a1a3f" }, { color: "#1e4fd8", duration: 0.2 }, 9.067);
+      tl.to("#su-pil", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 12.833);
+      tl.fromTo("#su-flow", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 13.067);
+      tl.fromTo("#su-r1", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 18.533);
+      tl.fromTo("#su-r2", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 21.133);
+      tl.fromTo("#su-r3", { opacity: 0, y: 16, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 25.333);
+      tl.fromTo("#su-d1", { opacity: 0.2 }, { opacity: 1, duration: 0.25, ease: "none", yoyo: true, repeat: 5 }, 25.633);
+      tl.fromTo("#su-d2", { opacity: 0.2 }, { opacity: 1, duration: 0.25, ease: "none", yoyo: true, repeat: 5 }, 25.8);
+      tl.fromTo("#su-d3", { opacity: 0.2 }, { opacity: 1, duration: 0.25, ease: "none", yoyo: true, repeat: 5 }, 26.0);
+      tl.to("#su-flow", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 29.233);
+      tl.set("#su-pay", { opacity: 1 }, 29.433);
+      tl.fromTo("#su-pay-q", { opacity: 0, y: 0, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 29.433);
+      tl.fromTo("#su-pay-a", { scale: 1.8, opacity: 0, y: -40 }, { scale: 1, opacity: 1, y: 0, duration: 0.28, ease: "expo.out" }, 31.967);
+      tl.fromTo("#su-arrow", { y: 14 }, { y: -6, duration: 0.35, ease: "power2.out" }, 32.167);
+      tl.to("#su-pay", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 33.433);
+      window.__timelines["susun"] = tl;
+    </script>
+  </div>
+</template>

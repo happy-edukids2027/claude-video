@@ -1,0 +1,53 @@
+<template>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-duration="11.867">
+    <style>
+      #root { position: absolute; inset: 0; overflow: visible; font-family: "Montserrat", sans-serif; }
+      .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #ffd23f; color: #0a1a3f;
+        font-weight: 900; font-size: 30px; letter-spacing: 3px; }
+      .card { background: #ffffff; color: #0a1a3f; border-radius: 30px; padding: 26px 34px;
+        box-shadow: 0 18px 40px rgba(5, 12, 35, 0.45); }
+      .abs { position: absolute; left: 120px; width: 768px; }
+
+      #hk-kicker { top: 300px; text-align: center; }
+      #hk-title { top: 372px; text-align: center; line-height: 0.95; }
+      #hk-l1 { display: block; font-size: 170px; font-weight: 900; color: #ffd23f;
+        text-shadow: 0 10px 0 #0a1a3f, 0 14px 40px rgba(0,0,0,.5); }
+      #hk-l2 { display: block; font-size: 118px; font-weight: 900; color: #ffffff;
+        text-shadow: 0 8px 0 #0a1a3f, 0 14px 40px rgba(0,0,0,.5); }
+      #hk-card { top: 300px; text-align: center; }
+      #hk-small { font-size: 30px; font-weight: 800; letter-spacing: 4px; color: #1e4fd8; }
+      #hk-big { font-size: 112px; font-weight: 900; line-height: 1; color: #0a1a3f; }
+      #hk-big em { font-style: normal; color: #1e4fd8; }
+      #hk-chips { top: 520px; display: flex; justify-content: center; gap: 14px; }
+      .hk-c { padding: 12px 22px; border-radius: 18px; background: #0a1a3f; color: #fff; font-size: 30px; font-weight: 800;
+        border: 3px solid #ffd23f; display: flex; align-items: center; gap: 10px; }
+      #hk-card, .hk-c { opacity: 0; }
+      .tick { width: 14px; height: 26px; border: solid #ffd23f; border-width: 0 6px 6px 0; transform: rotate(45deg); margin: -6px 6px 0 2px; }
+
+    </style>
+    <div id="hk-kicker" class="abs"><span class="chip" data-var-text="kicker">TAKLIMAT PKSK</span></div>
+    <div id="hk-title" class="abs"><span id="hk-l1" data-var-text="hook1">TP6?</span><span id="hk-l2" data-var-text="hook2">TAK KISAH.</span></div>
+    <div id="hk-card" class="abs card"><div id="hk-small">YANG PALING PENTING</div><div id="hk-big"><em>PKSK</em> DIA!</div></div>
+    <div id="hk-chips" class="abs">
+      <div id="hk-c1" class="hk-c"><span class="tick"></span>Karangan</div>
+      <div id="hk-c2" class="hk-c"><span class="tick"></span>Tulisan</div>
+      <div id="hk-c3" class="hk-c"><span class="tick"></span>Pengetahuan am</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hk-title", { scale: 1.12, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0);
+      tl.fromTo("#hk-kicker", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+      tl.fromTo("#hk-l1", { scale: 1 }, { scale: 1.12, duration: 0.14, ease: "power4.out", yoyo: true, repeat: 1 }, 1.433);
+      tl.to("#hk-title", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.1);
+      tl.to("#hk-kicker", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.1);
+      tl.fromTo("#hk-card", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 4.5);
+      tl.fromTo("#hk-c1", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.533);
+      tl.fromTo("#hk-c2", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 6.0);
+      tl.fromTo("#hk-c3", { opacity: 0, y: 20, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 8.3);
+      tl.to("#hk-chips", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.933);
+      tl.to("#hk-card", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 9.933);
+      window.__timelines["hook"] = tl;
+    </script>
+  </div>
+</template>

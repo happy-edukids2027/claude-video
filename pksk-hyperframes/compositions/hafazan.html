@@ -1,0 +1,50 @@
+<template>
+  <div id="root" data-composition-id="hafazan" data-width="1080" data-height="1920" data-duration="20.6">
+    <style>
+      #root { position: absolute; inset: 0; overflow: visible; font-family: "Montserrat", sans-serif; }
+      .chip { display: inline-block; padding: 12px 26px; border-radius: 999px; background: #ffd23f; color: #0a1a3f;
+        font-weight: 900; font-size: 30px; letter-spacing: 3px; }
+      .card { background: #ffffff; color: #0a1a3f; border-radius: 30px; padding: 26px 34px;
+        box-shadow: 0 18px 40px rgba(5, 12, 35, 0.45); }
+      .abs { position: absolute; left: 120px; width: 768px; }
+
+      #hf-head { top: 300px; display: flex; align-items: center; gap: 18px; justify-content: center;
+        background: rgba(10,26,63,0.88); border-radius: 30px; padding: 22px 26px; box-shadow: 0 16px 36px rgba(0,0,0,.4); }
+      #hf-num { width: 92px; height: 92px; border-radius: 24px; background: #ffd23f; color: #0a1a3f; font-size: 50px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center; }
+      #hf-title { font-size: 54px; font-weight: 900; color: #fff; line-height: 1.0; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+      #hf-list { top: 290px; }
+      #hf-tag { display: inline-block; padding: 8px 20px; border-radius: 14px; background: #ffd23f; color: #0a1a3f; font-size: 28px; font-weight: 900; letter-spacing: 3px; margin-bottom: 8px; }
+      .hf-row { display: flex; align-items: center; gap: 16px; font-size: 38px; font-weight: 800; padding: 7px 0; }
+      .hf-n { width: 52px; height: 52px; border-radius: 50%; background: #1e4fd8; color: #fff; font-size: 30px; font-weight: 900;
+        display: flex; align-items: center; justify-content: center; flex: none; }
+      #hf-list, .hf-row, #hf-malu { opacity: 0; }
+      #hf-malu { position: absolute; right: -14px; bottom: -34px; padding: 12px 24px; border-radius: 18px; background: #e5383b; color: #fff;
+        font-size: 36px; font-weight: 900; transform: rotate(-4deg); box-shadow: 0 10px 24px rgba(0,0,0,.35); }
+
+    </style>
+    <div id="hf-head" class="abs"><div id="hf-num">02</div><div id="hf-title" data-var-text="sec2">TIP HAFAZAN<br />UNTUK PKSK</div></div>
+    <div id="hf-list" class="abs card">
+      <div id="hf-tag">TIP HAFAZAN</div>
+      <div id="hf-r1" class="hf-row"><div class="hf-n">1</div>Bawa ke pasar malam / tepi jalan</div>
+      <div id="hf-r2" class="hf-row"><div class="hf-n">2</div>Hafal ayat 25 minit</div>
+      <div id="hf-r3" class="hf-row"><div class="hf-n">3</div>Tasmik di situ</div>
+      <div id="hf-r4" class="hf-row"><div class="hf-n">4</div>Rekod video</div>
+      <div id="hf-malu">Buang rasa malu!</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hf-head", { x: -140, opacity: 0, filter: "blur(14px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.0);
+      tl.to("#hf-head", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 4.867);
+      tl.fromTo("#hf-list", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.1);
+      tl.fromTo("#hf-r1", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.4);
+      tl.fromTo("#hf-r2", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 9.3);
+      tl.fromTo("#hf-r3", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 12.7);
+      tl.fromTo("#hf-r4", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 14.933);
+      tl.fromTo("#hf-malu", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 19.3);
+      tl.to("#hf-list", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 20.367);
+      window.__timelines["hafazan"] = tl;
+    </script>
+  </div>
+</template>
