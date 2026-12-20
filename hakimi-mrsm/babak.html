@@ -1,0 +1,253 @@
+<!--@TITLE Macam mana Hakimi dapat masuk MRSM IGCSE?-->
+<!--@NISBAH 9:16-->
+<!--@HEAD-->
+<!-- =====================================================================================
+  GAYA: PROMO TESTIMONI DRAMATIK (racikan promo-produk) · babak 1 = hook 8 saat
+  Bilik gelap, satu lampu sorot atas meja belajar. Kertas ujian bertanda "B" (close-up, sejuk) ->
+  kamera ditarik -> telefon atas meja menyala hangat -> notifikasi tawaran -> "nama Hakimi NAIK".
+  Semua saat dalam WAKTU. Komen // hanya pada baris sendiri.
+===================================================================================== -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,700;1,9..144,900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@700&display=swap">
+<style>
+#stage{background:#07090F;--tua:#0B0F1A;--krem:#F6EFE2;--aksen:#F2B233;--aksen2:#2FBF71;--emas:#FFD98A;--merah:#D23A2E}
+.lapis{position:absolute;left:0;top:0;width:1080px;height:2400px;transform-origin:0 0}
+#latarL{height:1920px}
+#cvLatar{position:absolute;left:-90px;top:-120px}
+#cvDunia{position:absolute;left:0;top:0}
+#cvDepan{position:absolute;left:0;top:0;z-index:30;pointer-events:none}
+#vignet{position:absolute;inset:0;z-index:31;pointer-events:none;background:radial-gradient(ellipse 78% 58% at 50% 50%,rgba(0,0,0,0) 45%,rgba(3,4,10,.78) 100%)}
+#hangat{position:absolute;inset:0;z-index:29;pointer-events:none;opacity:0;mix-blend-mode:soft-light;background:radial-gradient(ellipse 70% 55% at 62% 62%,#FFB547 0%,rgba(255,150,60,.35) 45%,rgba(0,0,0,0) 80%)}
+/* telefon atas meja (dalam dunia) */
+#hp{position:absolute;left:650px;top:1180px;width:300px;height:610px;transform:rotate(7deg);transform-origin:50% 50%}
+#hp .bingkai{position:absolute;inset:0;border-radius:46px;padding:9px;background:linear-gradient(140deg,#3a3f4c,#0c0e14 40%,#1a1d26 72%,#4a5060);box-shadow:-18px 30px 40px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,255,255,.12)}
+#hp .layar{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#05060a;font-family:'Plus Jakarta Sans';color:#fff}
+#hp .kertasDinding{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 30% 20%,#FFCF6B 0%,#E27A2B 38%,#5A1E3A 75%,#1a0d22 100%)}
+#hp .pulau{position:absolute;top:12px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:14px;background:#000;z-index:3}
+#hp .jam{position:absolute;left:0;right:0;top:58px;text-align:center;font-weight:700;font-size:72px;letter-spacing:-.02em;opacity:0;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+#hp .tarikh{position:absolute;left:0;right:0;top:50px;text-align:center;font-weight:600;font-size:17px;opacity:0}
+#hp .notif{position:absolute;left:14px;right:14px;top:182px;border-radius:24px;padding:14px 14px 16px;background:rgba(255,248,238,.93);color:#141824;opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#hp .notif .ats{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:#5b6170}
+#hp .notif .ikon{width:24px;height:24px;border-radius:7px;background:var(--aksen2);display:flex;align-items:center;justify-content:center}
+#hp .notif .jdl{margin-top:9px;font-weight:800;font-size:25px;line-height:1.12}
+#hp .notif .isi{margin-top:6px;font-weight:700;font-size:21px;line-height:1.25;color:#2b3040}
+#hp .notif .isi b{color:#B86A00}
+#hp .notif .lap{margin-top:10px;display:inline-block;padding:6px 12px;border-radius:12px;background:#141824;color:var(--emas);font-weight:700;font-size:17px}
+#hp .silau{position:absolute;inset:-40%;opacity:0;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 60%)}
+/* teks skrin */
+.tk{position:absolute;left:0;width:100%;text-align:center;opacity:0;z-index:50;color:var(--krem)}
+.fr{font-family:'Fraunces',serif;font-style:italic;font-weight:700;line-height:1.08;text-shadow:0 4px 0 rgba(0,0,0,.45),0 12px 34px rgba(0,0,0,.75)}
+.an{font-family:'Anton',sans-serif;line-height:1;letter-spacing:.01em;text-shadow:0 7px 0 rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.7);-webkit-text-stroke:2px rgba(0,0,0,.35)}
+.sorot{--k:0%;padding:0 .12em;background:linear-gradient(var(--aksen),var(--aksen)) no-repeat 0 58%/var(--k) 80%;color:#120D02;text-shadow:none;-webkit-text-stroke:0}
+.emas{color:var(--emas)}
+#tA{top:200px;font-size:76px}
+#tB{top:318px;font-size:178px}
+#tC{top:1300px;font-size:92px}
+#tD{top:230px;font-size:104px}
+#tE{top:186px;font-size:96px}
+#tF{top:336px;font-size:240px}
+</style>
+<!--@BODY-->
+<div id="latarL" class="lapis"><canvas id="cvLatar" width="1260" height="2160"></canvas></div>
+<div id="dunia" class="lapis">
+  <canvas id="cvDunia" width="1080" height="2400"></canvas>
+  <div id="hp"><div class="bingkai"><div class="layar">
+    <div class="kertasDinding"></div><div class="pulau"></div>
+    <div class="jam">8:47</div>
+    <div class="notif"><div class="ats"><div class="ikon"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg></div>SEMAKAN TAWARAN · kini</div>
+      <div class="jdl">Tahniah! Anda ditawarkan</div>
+      <div class="isi"><b>MRSM Kuala Klawang</b><br>Program IGCSE</div>
+      <div class="lap">Lapor diri: 25 Jan 2027</div></div>
+    <div class="silau"></div>
+  </div></div></div>
+</div>
+<div id="hangat"></div>
+<canvas id="cvDepan" width="1080" height="1920"></canvas>
+<div id="vignet"></div>
+<div class="tk fr" id="tA">Dulu markah Hakimi…</div>
+<div class="tk an" id="tB"><span class="sorot" id="sB">SEDERHANA</span></div>
+<div class="tk fr" id="tC">nak dapat <span class="emas">A</span> pun<br>bukan selalu.</div>
+<div class="tk fr" id="tD">Tapi hari ini…</div>
+<div class="tk fr" id="tE">nama Hakimi</div>
+<div class="tk an emas" id="tF">NAIK!</div>
+<!--@SCRIPT-->
+/* ============ 1. WAKTU & isi ============ */
+const WAKTU = {kunciB:.42, ayatC:1.55, keluar:3.15, tarik:3.45, tapi:3.95, nyala:4.9, notif:5.55, dekat:5.4, nama:6.35, dur:8};
+const T = WAKTU;
+/* titik dunia */
+const GRED = {x:556, y:1236};
+const HPC = {x:800, y:1485};
+
+/* ============ 2. tekstur sekali ============ */
+const CL = $('#cvLatar'), cl = CL.getContext('2d');
+const CD = $('#cvDunia'), cd = CD.getContext('2d');
+const CF = $('#cvDepan'), cf = CF.getContext('2d');
+let MEJA, KERTAS, BUKU;
+
+function buatLatar(){
+  const g = cl.createLinearGradient(0,0,0,2160);
+  g.addColorStop(0,'#0C1220'); g.addColorStop(.5,'#141C2C'); g.addColorStop(1,'#0A0E18');
+  cl.fillStyle=g; cl.fillRect(0,0,1260,2160);
+  /* cahaya bulan menerusi bidai: jalur condong */
+  cl.save(); cl.translate(860,260); cl.rotate(-.42);
+  for(let i=0;i<9;i++){const gg=cl.createLinearGradient(0,0,620,0);gg.addColorStop(0,'rgba(150,180,230,0)');gg.addColorStop(.5,'rgba(150,180,230,.10)');gg.addColorStop(1,'rgba(150,180,230,0)');cl.fillStyle=gg;cl.fillRect(-310,i*58,620,30);}
+  cl.restore();
+  /* rak buku kabur di dinding */
+  const r=rng(11);
+  for(let i=0;i<14;i++){const x=60+i*48+r()*10,h=120+r()*60;cl.fillStyle=`hsla(${210+r()*40},20%,${14+r()*10}%,1)`;cl.fillRect(x,560-h,38,h);}
+  cl.fillStyle='#1d2536'; cl.fillRect(40,560,760,14);
+}
+function buatMeja(){
+  const c=kanvas(1080,1800), x=c.getContext('2d'), r=rng(3);
+  const g=x.createLinearGradient(0,0,0,1800); g.addColorStop(0,'#3a2416'); g.addColorStop(1,'#1c110a');
+  x.fillStyle=g; x.fillRect(0,0,1080,1800);
+  for(let i=0;i<220;i++){const y=r()*1800, a=.04+r()*.07; x.strokeStyle=r()>.5?`rgba(255,210,160,${a})`:`rgba(0,0,0,${a*1.6})`; x.lineWidth=1+r()*3; x.beginPath(); x.moveTo(0,y); for(let k=0;k<=12;k++){x.lineTo(k*90, y+Math.sin(k*.8+i)*6+ (r()-.5)*4);} x.stroke();}
+  /* tepi meja */
+  const e=x.createLinearGradient(0,0,0,26); e.addColorStop(0,'#6b4630'); e.addColorStop(1,'#2a1a10'); x.fillStyle=e; x.fillRect(0,0,1080,26);
+  return c;
+}
+function buatKertas(){
+  const c=kanvas(560,740), x=c.getContext('2d'), r=rng(5);
+  x.fillStyle='#EFE9DC'; x.fillRect(0,0,560,740);
+  for(let i=0;i<1600;i++){x.fillStyle=`rgba(90,70,40,${r()*.05})`; x.fillRect(r()*560,r()*740,2,2);}
+  x.fillStyle='#2a2f3d'; x.font="800 22px 'Plus Jakarta Sans'"; x.fillText('UJIAN PERTENGAHAN TAHUN',36,58);
+  x.font="600 18px 'Plus Jakarta Sans'"; x.fillStyle='#5a6070'; x.fillText('Matematik · Tahun 6',36,86);
+  x.fillText('Nama: ____________________',36,124);
+  x.font="700 30px 'Caveat'"; x.fillStyle='#24346e'; x.fillText('Muhammad Hakimi',110,121);
+  x.strokeStyle='rgba(60,70,100,.25)'; x.lineWidth=2; x.beginPath(); x.moveTo(36,150); x.lineTo(524,150); x.stroke();
+  for(let i=0;i<11;i++){const y=200+i*48; x.fillStyle='#5a6070'; x.font="700 18px 'Plus Jakarta Sans'"; x.fillText((i+1)+'.',36,y);
+    x.strokeStyle='rgba(36,52,110,.55)'; x.lineWidth=2.2; x.beginPath(); let px=72; x.moveTo(px,y-6); const n=6+Math.floor(r()*14); for(let k=0;k<n;k++){px+=12+r()*8; x.lineTo(px,y-6-r()*12);} x.stroke();
+    const ok=r()>.42; x.strokeStyle='#C8352B'; x.lineWidth=3.2; x.beginPath();
+    if(ok){x.moveTo(470,y-12);x.lineTo(480,y-2);x.lineTo(500,y-26);} else {x.moveTo(470,y-24);x.lineTo(494,y);x.moveTo(494,y-24);x.lineTo(470,y);} x.stroke();}
+  return c;
+}
+function buatBuku(){
+  const c=kanvas(420,300), x=c.getContext('2d');
+  const warna=['#2B4C7E','#8C2F39','#2F6B4F','#C9922E'], tj=['MATEMATIK','SAINS','ENGLISH','BUKU LATIHAN'];
+  for(let i=0;i<4;i++){const y=230-i*58; x.fillStyle=warna[i]; x.fillRect(20+i*6,y,360-i*10,52); x.fillStyle='rgba(255,255,255,.85)'; x.fillRect(24+i*6,y+4,10,44);
+    x.fillStyle='rgba(255,255,255,.9)'; x.font="800 22px 'Plus Jakarta Sans'"; x.fillText(tj[i],60+i*6,y+34);}
+  return c;
+}
+
+/* ============ 3. lukis dunia ============ */
+function pen(x,y,a){cd.save(); cd.translate(x,y); cd.rotate(a);
+  cd.fillStyle='rgba(0,0,0,.45)'; cd.fillRect(-150,16,300,22);
+  const g=cd.createLinearGradient(0,-14,0,14); g.addColorStop(0,'#F05A4C'); g.addColorStop(.5,'#B5261C'); g.addColorStop(1,'#6E1410');
+  cd.fillStyle=g; cd.fillRect(-150,-13,250,26); cd.fillStyle='#e9e2d6'; cd.fillRect(100,-11,34,22);
+  cd.fillStyle='#222'; cd.beginPath(); cd.moveTo(134,-8); cd.lineTo(160,0); cd.lineTo(134,8); cd.fill();
+  cd.fillStyle='rgba(255,255,255,.35)'; cd.fillRect(-140,-9,230,4); cd.restore();}
+
+function lukisDunia(t, warm){
+  cd.clearRect(0,0,1080,2400);
+  cd.drawImage(MEJA,0,620);
+  /* buku bertimbun kiri atas meja */
+  cd.save(); cd.translate(-40,600); cd.rotate(-.05); cd.globalAlpha=.9; cd.drawImage(BUKU,0,0); cd.restore();
+  /* bayang + kertas */
+  cd.save(); cd.translate(420,1440); cd.rotate(-.087);
+  cd.fillStyle='rgba(0,0,0,.5)'; cd.filter='blur(14px)'; cd.fillRect(-270,-352,560,740); cd.filter='none';
+  cd.drawImage(KERTAS,-280,-370);
+  /* gred B + bulatan merah dilukis */
+  cd.fillStyle='#C8352B'; cd.font="700 150px 'Caveat'"; cd.fillText('B',96,-160);
+  const k=E.io(seg(t,.25,1.25));
+  if(k>0){cd.strokeStyle='#C8352B'; cd.lineWidth=7; cd.lineCap='round'; cd.beginPath();
+    for(let i=0;i<=60*k;i++){const a=-1.9+i/60*Math.PI*2.15, rr=92+Math.sin(i*.3)*4; const px=140+Math.cos(a)*rr*1.05, py=-214+Math.sin(a)*rr*.95; i?cd.lineTo(px,py):cd.moveTo(px,py);} cd.stroke();}
+  /* nota tangan kecil */
+  const k2=seg(t,1.0,1.6); if(k2>0){cd.globalAlpha=k2; cd.fillStyle='#C8352B'; cd.font="700 40px 'Caveat'"; cd.fillText('Boleh lebih baik!',-150,-40); cd.globalAlpha=1;}
+  cd.restore();
+  pen(330+nz(t*.3,4)*3,1880,-.5);
+  /* bayang telefon */
+  cd.save(); cd.translate(HPC.x-22,HPC.y+36); cd.rotate(.122); cd.fillStyle='rgba(0,0,0,.55)'; cd.filter='blur(18px)'; cd.fillRect(-150,-300,300,610); cd.filter='none'; cd.restore();
+  /* sorotan lampu atas meja (sejuk -> hangat) */
+  cd.save(); cd.globalCompositeOperation='soft-light';
+  const sx=lerp(500,760,warm), sy=lerp(1300,1460,warm);
+  const sp=cd.createRadialGradient(sx,sy,40,sx,sy,760);
+  sp.addColorStop(0, warm>0? `rgba(255,${Math.round(lerp(225,170,warm))},${Math.round(lerp(255,90,warm))},.85)`:'rgba(210,225,255,.8)');
+  sp.addColorStop(1,'rgba(0,0,0,.9)'); cd.fillStyle=sp; cd.fillRect(0,0,1080,2400); cd.restore();
+  /* cahaya skrin telefon tumpah ke meja */
+  if(warm>0){cd.save(); cd.globalCompositeOperation='lighter'; const gl=cd.createRadialGradient(HPC.x,HPC.y,60,HPC.x,HPC.y,520);
+    gl.addColorStop(0,`rgba(255,170,70,${.42*warm})`); gl.addColorStop(1,'rgba(255,120,40,0)'); cd.fillStyle=gl; cd.fillRect(0,900,1080,1400); cd.restore();}
+}
+
+/* ============ 4. lapis depan: kon lampu + habuk + bokeh ============ */
+const HABUK = (()=>{const r=rng(21),a=[];for(let i=0;i<90;i++)a.push({x:r()*1080,y:r()*1920,v:6+r()*16,s:1+r()*3.2,f:r()*6});return a;})();
+const BOKEH = (()=>{const r=rng(33),a=[];for(let i=0;i<7;i++)a.push({x:r()*1080,y:1300+r()*600,s:60+r()*90,f:r()*6});return a;})();
+function lukisDepan(t, warm){
+  cf.clearRect(0,0,1080,1920);
+  /* kon lampu dari atas */
+  cf.save(); cf.globalCompositeOperation='lighter';
+  const cx=540+nz(t*.2,9)*20;
+  const kg=cf.createLinearGradient(0,0,0,1500);
+  const c0 = warm>0? `rgba(255,${Math.round(lerp(220,190,warm))},${Math.round(lerp(255,120,warm))},`:'rgba(200,220,255,';
+  kg.addColorStop(0,c0+'.16)'); kg.addColorStop(1,c0+'0)');
+  cf.fillStyle=kg; cf.beginPath(); cf.moveTo(cx-90,-20); cf.lineTo(cx+90,-20); cf.lineTo(cx+560,1500); cf.lineTo(cx-560,1500); cf.closePath(); cf.fill();
+  /* habuk dalam sinar */
+  for(const p of HABUK){const y=(p.y - t*p.v + 1920*4)%1920, x=p.x+Math.sin(t*.7+p.f)*14; const inCone=Math.max(0,1-Math.abs(x-cx)/(90+y*.32));
+    if(inCone<=0)continue; cf.fillStyle=c0+(.55*inCone)+')'; cf.beginPath(); cf.arc(x,y,p.s,0,7); cf.fill();}
+  cf.restore();
+  /* bokeh kabur di depan bawah */
+  cf.save(); cf.filter='blur(22px)';
+  for(const b of BOKEH){const x=b.x+Math.sin(t*.4+b.f)*30; cf.fillStyle= warm>0?`rgba(255,180,90,${.10+.12*warm})`:'rgba(120,150,210,.10)'; cf.beginPath(); cf.arc(x,b.y,b.s,0,7); cf.fill();}
+  cf.restore();
+}
+
+/* ============ 5. kamera ============ */
+function kamera(t){
+  /* close-up gred -> tarik -> rayap -> tolak ke telefon */
+  let s, fx, fy, blur=0;
+  const a=E.io(seg(t,0,T.tarik)), b=E.out(seg(t,T.tarik,T.tarik+.6)), c=E.io(seg(t,T.tarik+.6,T.dekat)), d=E.io(seg(t,T.dekat,T.dekat+.9));
+  s = lerp(2.0,2.14,a); fx=lerp(GRED.x,GRED.x+14,a); fy=lerp(GRED.y,GRED.y+8,a);
+  s = lerp(s,1.12,b); fx=lerp(fx,560,b); fy=lerp(fy,1260,b);
+  s = lerp(s,1.2,c); fx=lerp(fx,600,c); fy=lerp(fy,1290,c);
+  s = lerp(s,1.72,d); fx=lerp(fx,HPC.x,d); fy=lerp(fy,HPC.y-(1130-960)/1.72,d);
+  s *= 1 + .006*Math.sin(t*1.1);
+  blur = 9*Math.sin(Math.PI*seg(t,T.tarik,T.tarik+.6)) + 5*Math.sin(Math.PI*seg(t,T.dekat,T.dekat+.9));
+  /* gegar kecil pada kata kunci */
+  const g = Math.exp(-((t-T.kunciB-.1)**2)/.004)*10 + Math.exp(-((t-T.nama-.75)**2)/.004)*12;
+  const jx = nz(t*.6,1)*6 + nz(t*30,2)*g, jy = nz(t*.5,3)*6 + nz(t*30,5)*g;
+  const tx = 540 - fx*s + jx, ty = 960 - fy*s + jy;
+  $('#dunia').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  $('#dunia').style.filter = `blur(${blur.toFixed(2)}px)`;
+  /* latar paralaks 0.35 */
+  const ls = 1 + (s-1)*.35;
+  $('#latarL').style.transform = `translate(${(540-fx)*.12+jx*.3}px,${(960-fy)*.08 - (s-1)*120}px) scale(${ls})`;
+}
+
+/* ============ 6. SCENE ============ */
+const SCENE = {
+  dur: T.dur, babak1: 8, kulit: 7.4,
+  sub: {gaya:'mati'},
+  muat: async()=>{ await Promise.all([document.fonts.load("700 30px 'Caveat'"),document.fonts.load("800 22px 'Plus Jakarta Sans'"),document.fonts.load("400 100px 'Anton'"),document.fonts.load("italic 700 80px 'Fraunces'")]);
+    buatLatar(); MEJA=buatMeja(); KERTAS=buatKertas(); BUKU=buatBuku(); grainOn(.16); },
+  build(tl){
+    wIn(tl,$('#tA'),.03,{d:.45,st:.06});
+    tl.set($('#tB'),{autoAlpha:1},T.kunciB);
+    tl.fromTo($('#tB'),{scale:2.4,filter:'blur(16px)'},{scale:1,filter:'blur(0px)',duration:.3,ease:'power4.out',immediateRender:false},T.kunciB);
+    tl.to($('#sB'),{'--k':'100%',duration:.32,ease:'power2.out'},T.kunciB+.22);
+    wIn(tl,$('#tC'),T.ayatC,{d:.5,st:.08});
+    tl.to($('#sB'),{'--k':'0%',duration:.15},T.keluar-.18);
+    wOut(tl,$('#tA'),T.keluar); wOut(tl,$('#tB'),T.keluar+.03); wOut(tl,$('#tC'),T.keluar+.05,{y:60});
+    wIn(tl,$('#tD'),T.tapi,{d:.55,st:.12});
+    wOut(tl,$('#tD'),T.nama-.4);
+    wIn(tl,$('#tE'),T.nama,{d:.45,st:.08});
+    tl.set($('#tF'),{autoAlpha:1},T.nama+.62);
+    tl.fromTo($('#tF'),{scale:2.6,filter:'blur(18px)'},{scale:1,filter:'blur(0px)',duration:.32,ease:'back.out(2)',immediateRender:false},T.nama+.62);
+  },
+  frame(t){
+    const warm = E.io(seg(t,T.nyala,T.nyala+.8));
+    kamera(t); lukisDunia(t,warm); lukisDepan(t,warm); grainFrame(t);
+    $('#dunia').style.filter += ` saturate(${lerp(.6,1.05,warm)}) brightness(${lerp(.82,1.04,warm)})`;
+    $('#latarL').style.filter = `brightness(${lerp(.9,.7,warm)})`;
+    $('#hangat').style.opacity = .85*warm;
+    /* telefon menyala */
+    const on = E.out(seg(t,T.nyala,T.nyala+.35));
+    $('#hp .kertasDinding').style.opacity = on;
+    $('#hp .jam').style.opacity = on;
+    const n = E.back(seg(t,T.notif,T.notif+.5));
+    $('#hp .notif').style.opacity = clamp(seg(t,T.notif,T.notif+.2),0,1);
+    $('#hp .notif').style.transform = `translateY(${lerp(-60,0,n)}px) scale(${lerp(.9,1,n)})`;
+    const sl = seg(t,T.notif+.6,T.notif+1.5);
+    $('#hp .silau').style.opacity = sl>0&&sl<1?1:0; $('#hp .silau').style.transform=`translateX(${lerp(-60,60,sl)}%)`;
+    /* denyut lembut telefon */
+    const p = 1 + .015*Math.exp(-((t-T.nyala-.1)**2)/.01);
+    $('#hp').style.transform = `rotate(7deg) scale(${p})`;
+  }
+};
