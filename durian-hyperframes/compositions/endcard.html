@@ -1,0 +1,34 @@
+<template>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920" data-duration="3.4">
+    <style>
+      #root { position: absolute; inset: 0; overflow: hidden; font-family: "Nunito", sans-serif; }
+      #ec-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      #ec-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,28,64,0.72) 0%, rgba(42,28,64,0.85) 55%, rgba(42,28,64,0.95) 78%); }
+      #ec-stack { position: absolute; left: 130px; right: 190px; top: 330px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+      #ec-crown { font-size: 54px; font-weight: 900; letter-spacing: 6px; color: #ffd85e; }
+      #ec-title { font-size: 96px; line-height: 1.0; font-weight: 900; color: #fff; text-shadow: 0 8px 0 #2f6b3a; }
+      #ec-pill { padding: 22px 46px; border-radius: 999px; background: #f6c445; color: #3b2a14; font-size: 42px; font-weight: 900; }
+      #ec-sub { font-size: 34px; font-weight: 700; color: #ffe9b8; }
+    </style>
+    <img id="ec-bg" src="assets/last.png" alt="" />
+    <div id="ec-shade"></div>
+    <div id="ec-stack">
+      <div id="ec-crown" data-var-text="kicker">FAKTA BUAH</div>
+      <div id="ec-title" data-var-text="title">Durian,<br />Raja Buah!</div>
+      <div id="ec-pill" data-var-text="cta">Follow untuk fakta seterusnya</div>
+      <div id="ec-sub" data-var-text="sub">Kongsi dengan kawan peminat durian</div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#ec-shade", { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+      tl.from("#ec-bg", { scale: 1.06, duration: 3.4, ease: "none" }, 0);
+      tl.from("#ec-crown", { y: 30, opacity: 0, duration: 0.35, ease: "power3.out" }, 0.15);
+      tl.from("#ec-title", { scale: 0.6, opacity: 0, duration: 0.45, ease: "back.out(2.2)" }, 0.25);
+      tl.from("#ec-pill", { y: 40, opacity: 0, duration: 0.4, ease: "power3.out" }, 0.55);
+      tl.from("#ec-sub", { opacity: 0, duration: 0.35, ease: "power2.out" }, 0.75);
+      tl.to("#ec-pill", { scale: 1.05, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.2);
+      window.__timelines["endcard"] = tl;
+    </script>
+  </div>
+</template>
