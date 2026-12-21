@@ -46,6 +46,15 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <div class="tajuk" id="tJudul"></div>
 <div class="pil3" id="lJam"></div>
 <div class="pil3" id="lUkur"></div>
+<div class="tajuk" id="tJawab"></div>
+<div class="tajuk" id="tAngka"></div>
+<div class="tajuk" id="tRumus"></div>
+<div class="pil3" id="lTinggi"></div>
+<div class="pil3" id="lBayang"></div>
+<div class="pil3" id="lSudut"></div>
+<div class="pil3" id="lHantu"></div>
+<div class="pil3" id="lPendek"></div>
+<div class="pil3" id="lKL"></div>
 <svg id="mlLab" viewBox="0 0 1080 1920"></svg>
 <div id="mlSub"></div>
 <div id="grain"></div>
@@ -326,7 +335,7 @@ instans(kotak(1,1,1),toon(WARNA.tingkap),TK,false,false).applyMatrix4(SEK.matrix
 const TG=[];for(let i=0;i<13;i++)TG.push({p:[-16.5+i*2.75,1.85,3.9],s:[.28,3.7,.28]},{p:[-16.5+i*2.75,5.55,3.9],s:[.28,3.7,.28]});
 const tiangKor=instans(kotak(1,1,1),toon('#F4F1EA'),TG,true);
 // pindahkan instans ke ruang SEK
-SEK.updateMatrixWorld();[tiangKor].forEach(m=>{DUNIA.remove(m);SEK.add(m);});
+SEK.traverse(o=>o.castShadow=false);SEK.updateMatrixWorld();[tiangKor].forEach(m=>{DUNIA.remove(m);SEK.add(m);});
 {const im=DUNIA.children[DUNIA.children.length-1];if(im.isInstancedMesh&&im.count===24){DUNIA.remove(im);SEK.add(im);im.matrix.identity();}}
 // pagar sekolah (teal) di kiri & kanan jauh
 const PG=[];for(let x=-40;x<40;x+=.9){if(Math.abs(x)<3)continue;PG.push({p:[x,.9,24],s:[.12,1.8,.12]});}
@@ -336,7 +345,7 @@ jasad(kotak(80,.14,.14),toon(WARNA.pagar),null,[0,1.7,24],null,null,false);
 {const g=new THREE.Group();g.position.set(-3.2,0,-8.4);g.name='pentas';DUNIA.add(g);
  jasad(kotak(6,.9,3),toon('#E9D9B6'),g,[0,.45,0]);jasad(kotak(6.2,.14,3.2),toon(WARNA.sekolahLis),g,[0,.95,0]);
  jasad(kotak(1.1,1.1,.5),toon('#8A5A3B'),g,[0,1.5,.6]);}
-[[-5.8,-4.6],[5.8,-4.6],[-5.8,4.8],[5.8,4.8],[-3.2,-6.2],[2.2,-6.2]].forEach(([x,z],i)=>{jasad(silinder(.34,.26,.55,8),toon('#C8553D'),null,[x,.38,z]);
+[[-5.8,-4.6],[5.8,-4.6],[-3.2,-6.2],[2.2,-6.2]].forEach(([x,z],i)=>{jasad(silinder(.34,.26,.55,8),toon('#C8553D'),null,[x,.38,z]);
   jasad(segi(kasar(new THREE.IcosahedronGeometry(.55,0),.08,i)),toon(WARNA.daun[i%3]),null,[x,1.0,z]);});
 const POKOK=[kelapa(-12,-11,8,1),kelapa(-15,-4,7,2),kelapa(12,-13,8.4,3),kelapa(-22,-12,7.4,4),kelapa(20,-14,7,5),
   pokokBulat(12,-2,1.1,1),pokokBulat(-13,5,1,2),pokokBulat(17,-3,1.3,3),pokokBulat(-26,-4,1.2,4)];
@@ -385,83 +394,211 @@ const MUNJUR=new THREE.Matrix4();
 function aturUnjur(L,d){MUNJUR.set(L.y,-L.x,0,L.x*d, 0,0,0,L.y*d, 0,-L.z,L.y,L.z*d, 0,0,0,L.y);}
 function unjur(bayang,asal){asal.updateMatrixWorld();bayang.matrix.multiplyMatrices(MUNJUR,asal.matrixWorld);bayang.matrixWorldNeedsUpdate=true;}
 
+// bayang "hantu" mint: bayang tengah hari yang dibekukan untuk perbandingan (babak 4)
+const MHANTU=new THREE.MeshBasicMaterial({color:C(WARNA.mint),transparent:true,opacity:.5,depthWrite:false,fog:false,
+  stencilWrite:true,stencilRef:2,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.ReplaceStencilOp});
+MHANTU.polygonOffset=true;MHANTU.polygonOffsetFactor=-1;
+const bayangHantu=buatBudak(MHANTU);bayangHantu.matrixAutoUpdate=false;tanpaCull(bayangHantu);bayangHantu.name='hantu';
+bayangHantu.traverse(c=>c.renderOrder=1);bayangBudak.traverse(c=>c.renderOrder=2);
+const MUNJUR2=new THREE.Matrix4();
+// jam pentas (babak 5): papan jam bulat di atas dua tiang, jarum ikut "jam"
+const JAM=new THREE.Group();JAM.position.set(-3.2,0,-7.3);JAM.rotation.y=.28;JAM.name='jamPentas';DUNIA.add(JAM);
+[-1.15,1.15].forEach(x=>jasad(kotak(.18,3.0,.18),toon('#F4F1EA'),JAM,[x,2.4,0]));
+jasad(silinder(1.05,1.05,.22,24),toon(WARNA.sekolahLis),JAM,[0,3.3,0],null,[PI/2,0,0]);
+jasad(new THREE.CylinderGeometry(.92,.92,.24,32),new THREE.MeshBasicMaterial({color:C('#FFF8EC')}),JAM,[0,3.3,.01],null,[PI/2,0,0],false);
+for(let i=0;i<12;i++){const a=i/12*PI*2,m=new THREE.Mesh(kotak(i%3?.05:.09,i%3?.14:.22,.04),new THREE.MeshBasicMaterial({color:C(WARNA.tinta)}));m.position.set(Math.sin(a)*.76,3.3+Math.cos(a)*.76,.14);m.rotation.z=-a;JAM.add(m);}
+const jarum=(p,l,w,hex)=>{const g=new THREE.Group();g.position.set(0,3.3,.16+p*.02);JAM.add(g);const m=new THREE.Mesh(kotak(w,l,.03),new THREE.MeshBasicMaterial({color:C(hex)}));m.position.y=l/2-.08;g.add(m);return g;};
+const JJAM=jarum(0,.52,.09,WARNA.tinta),JMIN=jarum(1,.78,.055,WARNA.tinta);
+{const b=new THREE.Mesh(new THREE.CircleGeometry(.07,12),new THREE.MeshBasicMaterial({color:C(WARNA.aksen)}));b.position.set(0,3.3,.22);JAM.add(b);}
+function aturJam(j){const m=(j%1)*60,h=j%12;JMIN.rotation.z=-m/60*PI*2;JJAM.rotation.z=-(h+m/60)/12*PI*2;}
+
 /* == 6. MATAHARI (NOAA, Kuala Lumpur, 21 Disember) ================================== */
-const LAT=3.14,LON=101.69,HARI=355;
+const LAT=3.14,LON=101.69,HARI=355,DEG=PI/180;
 function suriaPada(jam){const g=2*PI/365*(HARI-1+(jam-12)/24),
   eot=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),
   d=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),
   ha=((jam*60+eot+4*LON-480)/4-180)*PI/180,p=LAT*PI/180,alt=Math.asin(Math.sin(p)*Math.sin(d)+Math.cos(p)*Math.cos(d)*Math.cos(ha)),
   az=Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(p)-Math.tan(d)*Math.cos(p))+PI;return {alt,az};}
-// orientasi dunia: TIMUR & UTARA dalam koordinat babak (dipilih supaya bayang petang menghala ke kamera, kiri-bawah)
+// orientasi dunia: TIMUR & UTARA dalam koordinat babak (dipilih supaya bayang petang menghala ke kamera)
 const PHI=139.4*PI/180,TIMUR=V(Math.cos(PHI),0,Math.sin(PHI)),UTARA=V(Math.sin(PHI),0,-Math.cos(PHI));
-const arahSuria=jam=>{const {alt,az}=suriaPada(jam),h=Math.cos(alt);return V(0,Math.sin(alt),0).addScaledVector(TIMUR,Math.sin(az)*h).addScaledVector(UTARA,Math.cos(az)*h).normalize();};
-{const a=suriaPada(13.17),b=suriaPada(17);console.log(`alt 1:10 ptg ${(a.alt*180/PI).toFixed(1)}° bayang ${(TINGGI/Math.tan(a.alt)).toFixed(2)} m · alt 5 ptg ${(b.alt*180/PI).toFixed(1)}° bayang ${(TINGGI/Math.tan(b.alt)).toFixed(2)} m`);}
+const arahDari=(alt,az)=>{const h=Math.cos(alt);return V(0,Math.sin(alt),0).addScaledVector(TIMUR,Math.sin(az)*h).addScaledVector(UTARA,Math.cos(az)*h).normalize();};
+const arahSuria=jam=>{const {alt,az}=suriaPada(jam);return arahDari(alt,az);};
+const S_NOON=suriaPada(13.183),S_5=suriaPada(17.0),S_12=suriaPada(12.0);
+console.log(`1:11 ptg ${(S_NOON.alt/DEG).toFixed(1)}° ${(TINGGI/Math.tan(S_NOON.alt)).toFixed(2)} m · 12:00 ${(S_12.alt/DEG).toFixed(1)}° ${(TINGGI/Math.tan(S_12.alt)).toFixed(2)} m · 5 ptg ${(S_5.alt/DEG).toFixed(1)}° ${(TINGGI/Math.tan(S_5.alt)).toFixed(2)} m · 6 ptg ${(TINGGI/Math.tan(suriaPada(18).alt)).toFixed(2)} m`);
+// arah bayang petang (mendatar) & normalnya: paksi pandangan sisi babak 3
+const L5=arahDari(S_5.alt,S_5.az),S5=V(-L5.x,0,-L5.z).normalize(),N5=V(S5.z,0,-S5.x);
+// matahari toon: cakera kuning bergaris dakwat + 12 sinar (papan iklan menghadap kamera), dan lengkung laluan putus-putus
+const SURIA=new THREE.Group();SURIA.name='cakera';DUNIA.add(SURIA);
+{const m=new THREE.Mesh(new THREE.CircleGeometry(1,28),new THREE.MeshBasicMaterial({color:C('#FFD23F'),fog:false}));m.position.z=.02;SURIA.add(m);
+ SURIA.add(new THREE.Mesh(new THREE.CircleGeometry(1.14,28),new THREE.MeshBasicMaterial({color:C(WARNA.tinta),fog:false})));
+ for(let i=0;i<12;i++){const a=i/12*PI*2,r=new THREE.Mesh(kotak(.16,.5,.01),new THREE.MeshBasicMaterial({color:C('#FFB31F'),fog:false}));r.position.set(Math.sin(a)*1.55,Math.cos(a)*1.55,0);r.rotation.z=-a;SURIA.add(r);}
+ SURIA.traverse(c=>{c.renderOrder=-1;if(c.material)c.material.depthWrite=false;});}
+const NARK=64,ARKA=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshBasicMaterial({color:C('#FFF8EC'),fog:false}),NARK);ARKA.frustumCulled=false;ARKA.name='arka';ARKA.renderOrder=-1;DUNIA.add(ARKA);
+const ARAH_ARKA=[...Array(NARK)].map((_,i)=>arahSuria(6.9+i/(NARK-1)*12.4));
+function aturArka(k){for(let i=0;i<NARK;i++){const d=ARAH_ARKA[i],ada=i/(NARK-1)<k&&d.y>-.02;_m4.compose(_p.copy(kam.position).addScaledVector(d,380),_q.identity(),_s.setScalar(ada?2.1:0));ARKA.setMatrixAt(i,_m4);}ARKA.instanceMatrix.needsUpdate=true;}
 
-/* == 7. PITA UKUR (garis putus-putus mint dari kaki ke hujung bayang) =============== */
+/* == 7. PITA UKUR, SINAR, SEGI TIGA, CINCIN ========================================= */
 const UKUR_SISI=.55,NUK=60,UKUR=new THREE.InstancedMesh(kotak(.16,.035,.07),new THREE.MeshBasicMaterial({color:C(WARNA.mint),fog:false}),NUK);UKUR.name='ukur';UKUR.frustumCulled=false;DUNIA.add(UKUR);
 const hujungUkur=[0,1].map(()=>{const m=jasad(kotak(.06,.06,.4),new THREE.MeshBasicMaterial({color:C(WARNA.mint)}),null,[0,.13,0]);m.castShadow=false;return m;});
-function aturUkur(hujung,k){const L=Math.hypot(hujung.x,hujung.z),u=V(hujung.x/L,0,hujung.z/L),n=V(-u.z,0,u.x).multiplyScalar(UKUR_SISI);UKUR.position.copy(n);hujungUkur.forEach(m=>m.userData.n=n);_q.setFromUnitVectors(V(1,0,0),u);
-  for(let i=0;i<NUK;i++){const s=i*.26+.13,ada=k>0&&s<L-.05;_m4.compose(_p.set(u.x*s,.125,u.z*s),_q,_s.setScalar(ada?1:0));UKUR.setMatrixAt(i,_m4);}UKUR.instanceMatrix.needsUpdate=true;
+function aturUkur(hujung,k){const L=Math.hypot(hujung.x,hujung.z),u=V(hujung.x/L,0,hujung.z/L),n=V(-u.z,0,u.x).multiplyScalar(UKUR_SISI);UKUR.position.copy(n);_q.setFromUnitVectors(V(1,0,0),u);
+  for(let i=0;i<NUK;i++){const s=i*.26+.13,ada=k>0&&s<(L-.05)*Math.min(1,k);_m4.compose(_p.set(u.x*s,.125,u.z*s),_q,_s.setScalar(ada?1:0));UKUR.setMatrixAt(i,_m4);}UKUR.instanceMatrix.needsUpdate=true;
   const ry=Math.atan2(-u.z,u.x);hujungUkur[0].position.set(n.x,.13,n.z);hujungUkur[1].position.set(hujung.x+n.x,.13,hujung.z+n.z);hujungUkur.forEach(m=>{m.rotation.y=ry;m.visible=k>0;});}
+// sinar matahari putus-putus: dari hujung bayang, melalui kepala, terus ke arah matahari
+const NSIN=70,SINAR=new THREE.InstancedMesh(kotak(.34,.07,.07),new THREE.MeshBasicMaterial({color:C('#FFE27A'),fog:false}),NSIN);SINAR.frustumCulled=false;SINAR.name='sinar';DUNIA.add(SINAR);garis(SINAR);
+function aturSinar(L,hujung,k,panjang=14){const u=L.clone(),kep=V(0,TINGGI,0),L0=kep.distanceTo(hujung);_q.setFromUnitVectors(V(1,0,0),u);
+  for(let i=0;i<NSIN;i++){const s=i*.42+.2,ada=k>0&&s<(L0+panjang)*k;_m4.compose(_p.copy(hujung).setY(.14).addScaledVector(u,s),_q,_s.setScalar(ada?1:0));SINAR.setMatrixAt(i,_m4);}SINAR.instanceMatrix.needsUpdate=true;}
+// garis pepejal antara dua titik (sisi segi tiga)
+function batang(hex,tebal){const m=new THREE.Mesh(kotak(1,tebal,tebal),new THREE.MeshBasicMaterial({color:C(hex),fog:false}));garis(m);m.visible=false;DUNIA.add(m);return m;}
+const _dir=V(0,0,0);
+function aturBatang(m,a,b,k){if(k<=0.001){m.visible=false;return;}m.visible=true;const B=a.clone().lerp(b,k);_dir.subVectors(B,a);const L=_dir.length();
+  m.position.copy(a).add(B).multiplyScalar(.5);m.scale.set(Math.max(L,.001),1,1);m.quaternion.setFromUnitVectors(V(1,0,0),_dir.normalize());}
+const SG_TINGGI=batang(WARNA.emas,.09),SG_BAYANG=batang(WARNA.aksen,.09);SG_TINGGI.name=SG_BAYANG.name='segitiga';
+// lengkung sudut di hujung bayang (dibina semula setiap bingkai, murah)
+const LENGKUNG=new THREE.Mesh(new THREE.RingGeometry(.5,.6,24,1,0,1),new THREE.MeshBasicMaterial({color:C(WARNA.mint),side:THREE.DoubleSide,fog:false}));LENGKUNG.name='lengkung';DUNIA.add(LENGKUNG);
+function aturLengkung(hujung,alt,k){LENGKUNG.visible=k>0.01;if(!LENGKUNG.visible)return;LENGKUNG.geometry.dispose();LENGKUNG.geometry=new THREE.RingGeometry(.62,.76,24,1,0,Math.max(alt*k,.01));
+  // satah: paksi x = dari hujung ke kaki (−S), paksi y = atas
+  const ke=V(-hujung.x,0,-hujung.z).normalize(),z=V(0,0,0).crossVectors(ke,V(0,1,0));const M=new THREE.Matrix4().makeBasis(ke,V(0,1,0),z);
+  LENGKUNG.quaternion.setFromRotationMatrix(M);LENGKUNG.position.set(hujung.x,.16,hujung.z);}
+// cincin pop di tanah/titik dunia
+const CINCIN=new THREE.Mesh(new THREE.RingGeometry(.42,.56,40),new THREE.MeshBasicMaterial({color:C(WARNA.aksen),transparent:true,depthWrite:false,fog:false,side:THREE.DoubleSide}));CINCIN.name='cincin';DUNIA.add(CINCIN);
+function aturCincin(t,a,p){const k=seg(t,a,a+.7);CINCIN.visible=k>0&&k<1;if(!CINCIN.visible)return;CINCIN.position.copy(p);CINCIN.scale.setScalar(1+k*3.2);CINCIN.material.opacity=(1-k)*.95;CINCIN.lookAt(kam.position);}
 
 /* == 8. KAMERA ====================================================================== */
-// [saat, [kamera], [sasaran], fov] · babak 1: mula rapat & tinggi (bayang kecil di kaki), kren turun & undur ikut bayang memanjang
+// [saat, [kamera], [sasaran], fov] · potong = potongan keras disembunyikan whip
+const P1=12.9,P2=23.6,P3=35.0,P4=42.9;
+const ks=(v,a,b,y)=>[v.x*a+N5.x*b,y,v.z*a+N5.z*b];
 const KAM=[
-  [0,[1.1,1.35,5.6],[.15,1.75,0],50],
-  [2.4,[.9,2.6,5.6],[0,.95,.3],50],
-  [7.4,[.25,5.0,7.1],[-.55,.35,1.85],49],
-  [8.0,[.23,5.08,7.2],[-.57,.35,1.88],49]
+  [0,[1.1,1.35,5.6],[.15,1.75,0],50],[2.4,[.9,2.6,5.6],[0,.95,.3],50],[7.4,[.25,5.0,7.1],[-.55,.35,1.85],49],[8.0,[.23,5.08,7.2],[-.57,.35,1.88],49],
+  [10.2,ks(S5,6.5,-1.6,2.2),ks(S5,-6,0,3.2),56],[12.89,ks(S5,9.2,-1.3,1.3),ks(S5,-8,0,4.4),58],
+  [P1,ks(S5,.95,10.2,1.7),ks(S5,.95,0,.95),48],[P2-.01,ks(S5,.9,9.2,1.6),ks(S5,.9,0,.95),48],
+  [P2,[.6,5.8,7.8],[-.3,.3,.9],50],[P3-.01,[.45,5.4,7.1],[-.3,.3,.95],50],
+  [P3,[3.0,3.6,8.4],[-1.3,1.05,-3.2],52],[P4-.01,[2.5,3.4,7.4],[-1.3,1.1,-3.2],52],
+  [P4,[3.5,2.4,9.0],[0,1.0,0],52],[48,[4.6,7.2,12.4],[-1.2,.2,2.6],52]
 ];
-function pasangKamera(t){const [p,s,f]=kurvaKamera(KAM,t,{});if(Math.abs(kam.fov-f)>1e-4){kam.fov=f;kam.updateProjectionMatrix();}
+function pasangKamera(t){const [p,s,f]=kurvaKamera(KAM,t,{potong:[P1,P2,P3,P4]});if(Math.abs(kam.fov-f)>1e-4){kam.fov=f;kam.updateProjectionMatrix();}
   const g=.05;kam.position.set(p[0]+nz(t*.9,1)*g,p[1]+nz(t*.9,2)*g,p[2]+nz(t*.9,3)*g);
   kam.lookAt(s[0]+nz(t*.7,4)*g*.6,s[1]+nz(t*.7,5)*g*.6,s[2]);kam.updateMatrixWorld();}
 const _v=V(0,0,0);
 const keSkrin=(x,y,z)=>{_v.set(x,y,z).project(kam);return {x:(_v.x+1)/2*W,y:(1-_v.y)/2*H,depan:_v.z<1};};
+function whip(t){let k=0,sg=1;[P1,P2,P3,P4].forEach(tc=>{const kk=clamp(1-Math.abs(t-tc)/.16);if(kk>k){k=kk;sg=t<tc?-1:1;}});
+  REN.domElement.style.filter=k>0?`blur(${(14*k).toFixed(1)}px)`:'none';REN.domElement.style.transform=`translateX(${(sg*70*k).toFixed(1)}px)`;}
 
 /* == 9. TEKS ======================================================================== */
 const garisTeks=(r,hex)=>{const a=[];[r,r*.55].forEach(rr=>{for(let i=0;i<16;i++){const q=i/16*PI*2;a.push(`${(Math.cos(q)*rr).toFixed(1)}px ${(Math.sin(q)*rr).toFixed(1)}px 0 ${hex}`);}});
   a.push(`0 ${r*1.9}px 0 ${hex}`,`0 ${r*3.2}px ${r*3}px rgba(20,24,51,.35)`);return a.join(',');};
 const FON={tajuk:"400 VARpx 'Lilita One'",label:"800 50px 'Baloo 2'",sub:"800 56px 'Baloo 2'"};
-const JUD=$('#tJudul'),LJ=$('#lJam'),LU=$('#lUkur');
+const JUD=$('#tJudul'),JAW=$('#tJawab'),ANG=$('#tAngka'),RUM=$('#tRumus'),LJ=$('#lJam'),LU=$('#lUkur'),LT=$('#lTinggi'),LB=$('#lBayang'),LS=$('#lSudut'),LHn=$('#lHantu'),LP=$('#lPendek');
 JUD.innerHTML='<span class="b1">Kenapa bayang</span><span class="plat">makin panjang?</span>';
-{const uk=104;JUD.style.font=FON.tajuk.replace('VAR',uk);JUD.style.textShadow=garisTeks(uk*.075,WARNA.tinta);JUD.querySelector('.plat').style.background=WARNA.aksen;
- JUD.style.left='0';JUD.style.width=W+'px';JUD.style.textAlign='center';JUD.style.top=(AMAN.atas+40)+'px';}
-[LJ,LU].forEach(el=>el.style.font=FON.label);LU.style.setProperty('--aksen','#0E9C86');LJ.style.setProperty('--aksen','#E0336F');
+JAW.innerHTML='<span class="b1">Bayang = jam</span><span class="plat">semula jadi!</span>';
+[[JUD,104,WARNA.aksen],[JAW,104,WARNA.emas],[ANG,96,WARNA.emas],[RUM,80,WARNA.mint]].forEach(([el,uk,pl])=>{el.style.font=FON.tajuk.replace('VAR',uk);el.style.textShadow=garisTeks(uk*.075,WARNA.tinta);el.dataset.plat=pl;
+  el.style.left='0';el.style.width=W+'px';el.style.textAlign='center';el.style.top=(AMAN.atas+40)+'px';});
+const platkan=el=>el.querySelectorAll('.plat').forEach(p=>p.style.background=el.dataset.plat);platkan(JUD);platkan(JAW);
+[LJ,LU,LT,LB,LS,LHn,LP].forEach(el=>el.style.font=FON.label);
+LU.style.setProperty('--aksen','#0E9C86');LJ.style.setProperty('--aksen','#E0336F');LT.style.setProperty('--aksen','#C98A00');LB.style.setProperty('--aksen','#E0336F');
+LS.style.setProperty('--aksen','#0E9C86');LHn.style.setProperty('--aksen','#0E9C86');LP.style.setProperty('--aksen','#E0336F');
 function pop(el,t,a,b,id){const kin=seg(t,a,a+.45),kout=b!=null?seg(t,b,b+.25):0,s=E.back(kin)*(1-E.in(kout));
   el.style.opacity=s>.01?1:0;return `translateY(${(1-kin)*40}px) scale(${Math.max(s,.001)}) rotate(${(nz(t*1.3,id)*.8).toFixed(2)}deg)`;}
-function pil3(el,t,a,b,p3,id,bawah=false){const tr=pop(el,t,a,b,id);if(el.style.opacity==='0')return;const s=keSkrin(...p3),w=el.offsetWidth,h=el.offsetHeight;
-  el.classList.toggle('bawah',bawah);
-  el.style.left=clamp(s.x-w/2,AMAN.kiri,AMAN.kanan-w)+'px';el.style.top=clamp(bawah?s.y+34:s.y-h-34,AMAN.atas,AMAN.bawah-h)+'px';el.style.transformOrigin=bawah?'50% -20%':'50% 120%';el.style.transform=tr;}
-const fJam=j=>{let h=Math.floor(j),m=Math.round((j-h)*60);if(m===60){h++;m=0;}return `${h>12?h-12:h}:${String(m).padStart(2,'0')} <b>ptg</b>`;};
+// pilih tetingkap [a,b] yang aktif (untuk teks yang muncul dalam beberapa babak)
+const tetingkap=(t,L)=>L.find(([a,b])=>t>=a-.01&&t<b+.3)||null;
+function papar(el,t,L,id){const w=tetingkap(t,L);if(!w){el.style.opacity=0;return false;}el.style.transform=pop(el,t,w[0],w[1],id);return el.style.opacity!=='0';}
+function pil3(el,t,L,p3,id,bawah=false){const w=tetingkap(t,L);if(!w){el.style.opacity=0;return;}const tr=pop(el,t,w[0],w[1],id);if(el.style.opacity==='0')return;
+  const s=keSkrin(...p3),wd=el.offsetWidth,h=el.offsetHeight;el.classList.toggle('bawah',bawah);
+  el.style.left=clamp(s.x-wd/2,AMAN.kiri,AMAN.kanan-wd)+'px';el.style.top=clamp(bawah?s.y+34:s.y-h-34,AMAN.atas,AMAN.bawah-h)+'px';el.style.transformOrigin=bawah?'50% -20%':'50% 120%';el.style.transform=tr;}
+const fJam=j=>{let h=Math.floor(j),m=Math.round((j-h)*60);if(m===60){h++;m=0;}return `${h>12?h-12:h}:${String(m).padStart(2,'0')} <b>${h>=12?'ptg':'pg'}</b>`;};
+const fM=(x,d=1)=>x.toFixed(d);
 
 /* == 10. SCENE ====================================================================== */
-const WAKTU={judul:.2,judulKeluar:2.25,jam:2.6,ukur:.9,ukurPil:3.2,lapseA:2.4,lapseB:7.2,jamA:13.17,jamB:17.0,akhir:8};
+const VO=[{src:'assets/audio/vo1.mp3',at:.35,teks:'Tengah hari, bayang kita kecil di bawah kaki. Petang, masa balik sekolah, ia memanjang. Kenapa?'},
+  {src:'assets/audio/vo2.mp3',at:8.2,teks:'Badan kita tak berubah. Yang berubah ialah sudut matahari.'},
+  {src:'assets/audio/vo3.mp3',at:13.1,teks:'Bayangkan segi tiga: tinggi badan, panjang bayang, dan sinar matahari. Sudut tinggi, bayang pendek. Sudut rendah, bayang panjang.'},
+  {src:'assets/audio/vo4.mp3',at:23.8,teks:'Di Kuala Lumpur, Disember: matahari enam puluh tiga darjah, bayang kurang satu meter. Pukul lima petang, dua puluh lapan darjah, lebih tiga meter.'},
+  {src:'assets/audio/vo5.mp3',at:35.2,teks:'Satu lagi: tengah hari matahari di Malaysia bukan pukul dua belas, tapi sekitar pukul satu suku petang.'},
+  {src:'assets/audio/vo6.mp3',at:43.1,teks:'Jadi, bayang kita sebenarnya jam semula jadi.'}];
+// semua saat penting (ikut masa perkataan VO)
+const WAKTU={judul:.2,judulKeluar:2.25,jam:2.6,ukur:.9,ukurPil:3.2,lapseA:2.4,lapseB:7.2,
+  arka:8.6,badan:8.3,sudut2:11.2,sinar2:10.6,
+  tinggi3:14.85,bayang3:15.9,sinar3:17.25,rumus:16.2,tinggiSudut:18.7,rendahSudut:21.0,
+  kl:23.95,lapse4A:30.5,lapse4B:32.2,
+  bukan12:37.0,tapi:40.0,lapse5B:41.6,pendek:41.7,
+  jawab:43.85,akhir:48};
+const JAM_KUNING=C('#FFC98A'),JAM_PUTIH=C(P.matahari);
+// keadaan matahari pada saat t → {alt, az, jam(boleh null)}
+function suriaT(t){const W8=WAKTU;let j=null,s;
+  if(t<P1){j=t<8?lerp(13.17,17,E.io(seg(t,W8.lapseA,W8.lapseB))):17;}
+  else if(t<P2){const k=E.io(seg(t,W8.tinggiSudut-.1,W8.tinggiSudut+.9))*(1-E.io(seg(t,W8.rendahSudut-.1,W8.rendahSudut+.9)));
+    return {alt:lerp(S_5.alt,S_NOON.alt,k),az:S_5.az,jam:null};}
+  else if(t<P3)j=lerp(13.183,17,E.io(seg(t,W8.lapse4A,W8.lapse4B)));
+  else if(t<P4)j=lerp(12,13.25,E.io(seg(t,W8.tapi,W8.lapse5B)));
+  else j=lerp(17.2,17.95,seg(t,P4,47.8));
+  s=suriaPada(j);return {alt:s.alt,az:s.az,jam:j};}
 const SCENE={
   dur:WAKTU.akhir,
-  kulit:5.5,
+  kulit:7.4,
   babak1:8,
   kata:[],
-  sub:{gaya:'pil',font:FON.sub,warna:'#FFFFFF',aksen:'#FF7AA8',aktif:'#FFC23A',kunci:['bayang','memanjang.','Kenapa?'],y:.8},
-  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.35,teks:'Tengah hari, bayang kita kecil di bawah kaki. Petang, masa balik sekolah, ia memanjang. Kenapa?',vol:1}],sfx:[],music:null},
+  sub:{gaya:'pil',font:FON.sub,warna:'#FFFFFF',aksen:'#FF7AA8',aktif:'#FFC23A',y:.8,
+       kunci:['bayang','memanjang','Kenapa','sudut','matahari','tinggi','rendah','pendek','panjang','darjah','meter','belas','suku','jam']},
+  audio:{vo:VO.map(v=>({...v,vol:1})),
+    sfx:[...[[2.6,.32],[30.5,.22],[40.0,.22]].map(([at,vol])=>({src:'assets/audio/detik.mp3',at,vol})),
+         ...[12.65,23.35,34.75,42.65].map(at=>({src:'assets/audio/whoosh.mp3',at,vol:.5})),
+         ...[.2,3.2,8.3,11.2,14.85,15.9,17.85,23.95,30.8,37.0,40.0].map(at=>({src:'assets/audio/pop.mp3',at,vol:.35})),
+         {src:'assets/audio/ting.mp3',at:41.7,vol:.6},{src:'assets/audio/ting.mp3',at:43.85,vol:.55}],
+    loops:[{src:'assets/audio/suasana.mp3',a:0,b:48,vol:.12}],music:null},
   muat(){return Promise.all([document.fonts.load("400 60px 'Lilita One'"),document.fonts.load("800 40px 'Baloo 2'")]);},
   frame(t){
-    const W8=WAKTU;pasangKamera(t);
-    const jam=lerp(W8.jamA,W8.jamB,E.io(seg(t,W8.lapseA,W8.lapseB)));
-    const L=arahSuria(jam);
+    const W8=WAKTU;pasangKamera(t);whip(t);
+    const S=suriaT(t),L=arahDari(S.alt,S.az),panjang=TINGGI/Math.tan(S.alt);
     matahari.position.copy(L).multiplyScalar(60);matahari.target.position.set(0,0,0);
+    const emas=seg(t,P4,46);matahari.color.copy(JAM_PUTIH).lerp(JAM_KUNING,emas);
     langit.position.copy(kam.position);suria.position.copy(kam.position).addScaledVector(L,500);suria.scale.setScalar(150);
-    // bayang unjuran: pelajar, tiang, bendera
-    aturUnjur(L,.116);budak.position.set(0,.1,0);unjur(bayangBudak,budak);unjur(bayangTiang,tiangB);
-    kibar(t);unjur(bayangBendera,bendera);
-    // hujung bayang = kepala diunjur
-    const hj=TINGGI/Math.tan(Math.asin(L.y)),hujung=V(-L.x,0,-L.z).normalize().multiplyScalar(hj);
-    aturUkur(hujung,seg(t,W8.ukur,W8.ukur+.3));
+    SURIA.position.copy(kam.position).addScaledVector(L,390);SURIA.scale.setScalar(13);SURIA.quaternion.copy(kam.quaternion);
+    aturArka(t>=8&&t<P1?E.io(seg(t,W8.arka,W8.arka+2)):t>=P4?1:0);ARKA.visible=(t>=8&&t<P1)||t>=P4;
+    // bayang unjuran
+    aturUnjur(L,.116);budak.position.set(0,.1,0);unjur(bayangBudak,budak);unjur(bayangTiang,tiangB);kibar(t);unjur(bayangBendera,bendera);
+    const hujung=V(-L.x,0,-L.z).normalize().multiplyScalar(panjang);
+    // bayang hantu tengah hari (babak 4)
+    const hantuAda=t>=W8.lapse4A&&t<P3;bayangHantu.visible=hantuAda;
+    const LN=arahDari(S_NOON.alt,S_NOON.az),hujungN=V(-LN.x,0,-LN.z).normalize().multiplyScalar(TINGGI/Math.tan(S_NOON.alt));
+    if(hantuAda){MUNJUR2.set(LN.y,-LN.x,0,LN.x*.114, 0,0,0,LN.y*.114, 0,-LN.z,LN.y,LN.z*.114, 0,0,0,LN.y);budak.updateMatrixWorld();bayangHantu.matrix.multiplyMatrices(MUNJUR2,budak.matrixWorld);bayangHantu.matrixWorldNeedsUpdate=true;}
+    // pita ukur: babak 1, 4, 5
+    const kU=t<P1?seg(t,W8.ukur,W8.ukur+.3)*(1-seg(t,8.0,8.3)):(t>=P2&&t<P3)?seg(t,P2+.2,P2+.6):0;
+    aturUkur(hujung,kU);
+    // sinar matahari: babak 2 (dari hujung ke matahari) & 3 (hipotenus)
+    const kS=t<P1?E.io(seg(t,W8.sinar2,W8.sinar2+.8)):t<P2?E.io(seg(t,W8.sinar3,W8.sinar3+.7)):0;aturSinar(L,hujung,t>=8?kS:0,t<P1?24:2.2);
+    // segi tiga (babak 3)
+    const b3=t>=P1&&t<P2,kTg=b3?E.io(seg(t,W8.tinggi3,W8.tinggi3+.5)):0,kBy=b3?E.io(seg(t,W8.bayang3,W8.bayang3+.5)):0;
+    aturBatang(SG_TINGGI,V(0,.14,0),V(0,TINGGI,0),kTg);aturBatang(SG_BAYANG,V(0,.15,0),hujung.clone().setY(.15),kBy);
+    aturLengkung(hujung,S.alt,b3?E.io(seg(t,W8.sinar3+.4,W8.sinar3+1)):0);
+    // jam pentas
+    aturJam(S.jam??17);
+    // cincin pop: bayang paling pendek (babak 5)
+    aturCincin(t,W8.pendek,V(0,.2,0));
     POKOK.forEach((g,i)=>{const m=g.userData.mahkota;if(m)m.rotation.set(Math.sin(t*1.3+g.userData.fasa)*.05,0,Math.sin(t*1.1+g.userData.fasa)*.07);else g.rotation.z=Math.sin(t*1.2+i)*.015;});
     AWAN.forEach((a,i)=>a.g.position.x=a.x0+t*(1.6+i*.25));
     REN.clearStencil();REN.render(DUNIA,kam);
-    JUD.style.transform=pop(JUD,t,W8.judul,W8.judulKeluar,1);
-    LJ.innerHTML=fJam(jam);pil3(LJ,t,W8.jam,null,[0,TINGGI+.8,0],2);
-    LU.innerHTML=`bayang <b>${hj.toFixed(1)} m</b>`;{const n=hujungUkur[1].position;pil3(LU,t,W8.ukurPil,null,[n.x,.1,n.z],3,true);}
+
+    // ---- teks ----
+    papar(JUD,t,[[W8.judul,W8.judulKeluar]],1);
+    papar(JAW,t,[[W8.jawab,99]],2);
+    const darjah=Math.round(S.alt/DEG);
+    if(t>=P1&&t<P2){RUM.innerHTML=`<span class="b1">bayang =</span>tinggi ÷ tan(<span class="plat">sudut</span>)`;platkan(RUM);}
+    papar(RUM,t,[[W8.rumus,P2-.35]],3);
+    if(t>=P2&&t<P3)ANG.innerHTML=`<span class="b1" style="font-size:.46em">Kuala Lumpur · 21 Dis · ${fJam(S.jam).replace(/<\/?b>/g,'')}</span>Matahari <span class="plat">${darjah}°</span>`;
+    else if(t>=P3&&t<P4)ANG.innerHTML=t<W8.tapi?`<span class="b1" style="font-size:.5em">Tengah hari matahari</span>bukan <span class="plat">12:00</span>`
+                                              :`<span class="b1" style="font-size:.5em">Tengah hari matahari</span>±<span class="plat">1:15 ptg</span>`;
+    platkan(ANG);papar(ANG,t,[[W8.kl,P3-.3],[W8.bukan12,W8.tapi-.28],[W8.tapi,P4-.3]],4);
+    if(S.jam!=null)LJ.innerHTML=fJam(S.jam);
+    pil3(LJ,t,[[W8.jam,8.0]],[0,TINGGI+.8,0],5);
+    LU.innerHTML=`bayang <b>${fM(panjang,t>=P2?2:1)} m</b>`;
+    {const n=hujungUkur[1].position;pil3(LU,t,[[W8.ukurPil,8.0],[P2+.5,W8.lapse4A-.05],[W8.lapse4A+1.3,P3-.3]],[n.x,.1,n.z],6,true);}
+    LT.innerHTML=t<P1?'badan <b>tetap 1.70 m</b>':'tinggi <b>1.70 m</b>';
+    pil3(LT,t,[[W8.badan,P1-.3],[W8.tinggi3,P2-.3]],[0,TINGGI+.45,0],7);
+    if(t>=P1&&t<P2){LB.innerHTML=`bayang <b>${fM(panjang,2)} m</b>`;pil3(LB,t,[[W8.bayang3,P2-.3]],[hujung.x*.5,.1,hujung.z*.5],8,true);}else LB.style.opacity=0;
+    LS.innerHTML=t<P1?'sudut <b>matahari</b>':`sudut <b>${darjah}°</b>`;
+    {const ps=t<P1?SURIA.position:hujung.clone().add(V(hujung.x,0,hujung.z).normalize().multiplyScalar(.5)).setY(.35);
+     pil3(LS,t,[[W8.sudut2,P1-.3],[W8.sinar3+.6,P2-.3]],[ps.x,ps.y-(t<P1?18:0),ps.z],9,t<P1);}
+    LHn.innerHTML='1:11 ptg · <b>0.85 m</b>';pil3(LHn,t,[[W8.lapse4A+.3,P3-.3]],[hujungN.x+.55*hujungN.z/hujungN.length(),.1,hujungN.z-.55*hujungN.x/hujungN.length()],10,true);
+    LP.innerHTML=t<W8.pendek?`bayang <b>${fM(panjang,2)} m</b>`:`paling pendek · <b>${fM(panjang,2)} m</b>`;pil3(LP,t,[[P3+.5,P4-.3]],[0,TINGGI+.45,0],11);
   }
 };
 sembunyiIkutAlamat(DUNIA);
