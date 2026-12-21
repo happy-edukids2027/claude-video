@@ -1,5 +1,5 @@
 # Skrip: Kenapa bayang pendek waktu tengah hari, panjang waktu petang?
-Suara: (dipilih selepas skrip dipersetujui) · lelaki, tenang & berwibawa · model eleven_v4 · Bahasa Melayu · laluan: alat AI (VO + SFX), API key (muzik)
+Suara: Dr Hareth Zubedi (2MZEPZSU7lxSiszFVZv6) · model eleven_v4 · Bahasa Melayu · laluan: alat AI (VO + SFX), API key (muzik)
 
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|

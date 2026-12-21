@@ -435,14 +435,14 @@ function pil3(el,t,a,b,p3,id,bawah=false){const tr=pop(el,t,a,b,id);if(el.style.
 const fJam=j=>{let h=Math.floor(j),m=Math.round((j-h)*60);if(m===60){h++;m=0;}return `${h>12?h-12:h}:${String(m).padStart(2,'0')} <b>ptg</b>`;};
 
 /* == 10. SCENE ====================================================================== */
-const WAKTU={judul:.2,judulKeluar:2.6,jam:2.45,ukur:.9,lapseA:2.4,lapseB:7.2,jamA:13.17,jamB:17.0,akhir:8};
+const WAKTU={judul:.2,judulKeluar:2.25,jam:2.6,ukur:.9,ukurPil:3.2,lapseA:2.4,lapseB:7.2,jamA:13.17,jamB:17.0,akhir:8};
 const SCENE={
   dur:WAKTU.akhir,
   kulit:5.5,
   babak1:8,
   kata:[],
-  sub:{gaya:'pil',font:FON.sub,warna:'#FFFFFF',aksen:'#FF7AA8',aktif:'#FFC23A'},
-  audio:{vo:[],sfx:[],music:null},
+  sub:{gaya:'pil',font:FON.sub,warna:'#FFFFFF',aksen:'#FF7AA8',aktif:'#FFC23A',kunci:['bayang','memanjang.','Kenapa?'],y:.8},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.35,teks:'Tengah hari, bayang kita kecil di bawah kaki. Petang, masa balik sekolah, ia memanjang. Kenapa?',vol:1}],sfx:[],music:null},
   muat(){return Promise.all([document.fonts.load("400 60px 'Lilita One'"),document.fonts.load("800 40px 'Baloo 2'")]);},
   frame(t){
     const W8=WAKTU;pasangKamera(t);
@@ -461,7 +461,7 @@ const SCENE={
     REN.clearStencil();REN.render(DUNIA,kam);
     JUD.style.transform=pop(JUD,t,W8.judul,W8.judulKeluar,1);
     LJ.innerHTML=fJam(jam);pil3(LJ,t,W8.jam,null,[0,TINGGI+.8,0],2);
-    LU.innerHTML=`bayang <b>${hj.toFixed(1)} m</b>`;{const n=hujungUkur[1].position;pil3(LU,t,W8.ukur+.2,null,[n.x,.1,n.z],3,true);}
+    LU.innerHTML=`bayang <b>${hj.toFixed(1)} m</b>`;{const n=hujungUkur[1].position;pil3(LU,t,W8.ukurPil,null,[n.x,.1,n.z],3,true);}
   }
 };
 sembunyiIkutAlamat(DUNIA);
