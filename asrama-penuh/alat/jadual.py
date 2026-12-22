@@ -17,7 +17,7 @@ for i,t in enumerate(teks):
     hujung=at+k[-1][2]
     vo.append(dict(src=f'assets/audio/vo{i+1}.mp3',at=round(at,3),hujung=round(hujung,3),teks=t,ada=ada))
     kata+=[dict(w=w,t0=round(at+a,3),t1=round(at+b,3)) for w,a,b in k]
-dur=round(hujung+1.9,2)
+dur=round(hujung+5.9,2)
 (P/'kata.js').write_text('/* masa sebenar perkataan daripada ElevenLabs */\nwindow.KATA='+json.dumps(kata,ensure_ascii=False)+';\n')
 f=P/'babak.html';s=f.read_text()
 s=re.sub(r'/\*JADUAL\*/.*?/\*TAMAT\*/',lambda _:'/*JADUAL*/const DUR=%s,VO=%s;/*TAMAT*/'%(dur,json.dumps(vo,ensure_ascii=False)),s,flags=re.S)

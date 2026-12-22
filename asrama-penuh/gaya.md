@@ -7,3 +7,7 @@
 - Sari kata: per perkataan, putih + kata kunci kuning, y .755.
 - Tandatangan gerak: bumbung terangkat, satah cahaya membelah dinding, tingkat terpisah macam kek lapis.
 - Beza daripada video lain: jam digital besar jadi penunjuk babak (bukan angka zoom); pelajar patung maket tanpa wajah (resipi asal tanpa manusia).
+
+
+## Jenama
+- Tajuk intro 0-2 saat, 'Happy Edukids' kecil di penjuru kanan atas sepanjang video, ajakan follow pada 5 saat terakhir.

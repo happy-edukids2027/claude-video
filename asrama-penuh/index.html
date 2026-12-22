@@ -30,6 +30,14 @@
 #jam b{font:900 104px/1 var(--fj);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #jam span{font:700 40px/1 var(--fm);margin-left:14px;color:var(--ta)}
 #bab{position:absolute;left:70px;top:316px;z-index:12;font:900 96px/1 var(--fj);letter-spacing:-.02em;color:var(--ta);opacity:0;text-shadow:0 3px 4px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5)}
+#jenama{position:absolute;right:64px;top:146px;z-index:13;font:800 36px/1 var(--fj);color:#fff;opacity:.92;text-shadow:0 2px 3px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.55)}
+#intro,#tutup{position:absolute;left:70px;right:70px;top:236px;z-index:12;color:#fff;text-shadow:0 3px 4px rgba(0,0,0,.6),0 0 30px rgba(0,0,0,.5)}
+#intro div{font:900 110px/1.06 var(--fj);letter-spacing:-.025em}
+#intro .k,#tutup .k{color:var(--ta)}
+#tutup{opacity:0}#tutup div{will-change:transform}
+#tutup .f{font:900 84px/1 var(--fj);letter-spacing:-.02em}
+#tutup .k{font:900 112px/1.14 var(--fj);letter-spacing:-.03em;white-space:nowrap}
+#tutup .u{font:800 52px/1.28 var(--fj);margin-top:16px}
 #bab em{font-style:normal;color:#fff;margin-right:20px}
 </style>
 <style>
@@ -54,6 +62,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <svg id="garis" viewBox="0 0 1080 1920"></svg>
 <div id="tanda"></div>
 <div id="jam"></div><div id="bab"></div>
+<div id="intro"><div>Kelebihan</div><div class="k">Asrama Penuh</div></div>
+<div id="tutup"><div class="f">Follow</div><div class="k">Happy Edukids</div><div class="u">untuk tips dan info menarik<br><span style="white-space:nowrap">berkaitan pendidikan anak-anak</span></div></div>
+<div id="jenama">Happy Edukids</div>
 <svg id="mlLab" viewBox="0 0 1080 1920"></svg>
 <div id="mlSub"></div>
 <div id="grain"></div>
@@ -200,11 +211,12 @@ function subFrame(t){keduaFrame(t);if(!SUB.frasa.length)return;const c=SUB.cfg;S
 /* ASRAMA PENUH: satu bangunan, satu kamera ortografik. 1 unit = 50 cm, depan bangunan z=0, lantai bawah y=0. */
 const PAL={alir:'#ffc94d'};
 /* ---------- WAKTU: semua saat penting ---------- */
-/*JADUAL*/const DUR=45.34,VO=[{"src": "assets/audio/vo1.mp3", "at": 0.4, "hujung": 5.28, "teks": "Apa budak asrama penuh dapat, yang tak ada dalam buku teks? Jom kita buka!", "ada": true}, {"src": "assets/audio/vo2.mp3", "at": 6.03, "hujung": 11.63, "teks": "Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual.", "ada": true}, {"src": "assets/audio/vo3.mp3", "at": 12.33, "hujung": 17.77, "teks": "Dua, berdikari. Baju basuh sendiri, duit belanja pun urus sendiri.", "ada": true}, {"src": "assets/audio/vo4.mp3", "at": 18.47, "hujung": 22.31, "teks": "Tiga, bakat. Petang turun padang, bersukan.", "ada": true}, {"src": "assets/audio/vo5.mp3", "at": 23.01, "hujung": 28.21, "teks": "Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama.", "ada": true}, {"src": "assets/audio/vo6.mp3", "at": 28.91, "hujung": 34.19, "teks": "Lima, fokus belajar. Malam ada kelas prep, kawan boleh ajar kawan.", "ada": true}, {"src": "assets/audio/vo7.mp3", "at": 34.88, "hujung": 43.44, "teks": "Memang rindu rumah. Tapi yang dibawa balik nanti, lebih daripada sekeping sijil. Kalau korang, sanggup masuk asrama?", "ada": true}];/*TAMAT*/
+/*JADUAL*/const DUR=49.34,VO=[{"src": "assets/audio/vo1.mp3", "at": 0.4, "hujung": 5.28, "teks": "Apa budak asrama penuh dapat, yang tak ada dalam buku teks? Jom kita buka!", "ada": true}, {"src": "assets/audio/vo2.mp3", "at": 6.03, "hujung": 11.63, "teks": "Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual.", "ada": true}, {"src": "assets/audio/vo3.mp3", "at": 12.33, "hujung": 17.77, "teks": "Dua, berdikari. Baju basuh sendiri, duit belanja pun urus sendiri.", "ada": true}, {"src": "assets/audio/vo4.mp3", "at": 18.47, "hujung": 22.31, "teks": "Tiga, bakat. Petang turun padang, bersukan.", "ada": true}, {"src": "assets/audio/vo5.mp3", "at": 23.01, "hujung": 28.21, "teks": "Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama.", "ada": true}, {"src": "assets/audio/vo6.mp3", "at": 28.91, "hujung": 34.19, "teks": "Lima, fokus belajar. Malam ada kelas prep, kawan boleh ajar kawan.", "ada": true}, {"src": "assets/audio/vo7.mp3", "at": 34.88, "hujung": 43.44, "teks": "Memang rindu rumah. Tapi yang dibawa balik nanti, lebih daripada sekeping sijil. Kalau korang, sanggup masuk asrama?", "ada": true}];/*TAMAT*/
 /* B[i] = saat babak ke-i bermula (kamera sampai semasa ayat bermula) */
 const B=VO.map((v,i)=>i?VO[i-1].hujung+.1:0),AT=VO.map(v=>v.at),Z=AT[6];
 const TT=(w,i)=>{const n=w.toLowerCase(),k=KATA.filter(k=>k.t0>=AT[i]-.01&&k.t0<=VO[i].hujung).find(k=>k.w.toLowerCase().startsWith(n));if(!k)throw Error('kata tiada: '+w);return k.t0;};
-const WAKTU={bumbung:[2.2,3.3],belah:[3.1,4.7],pisah:[4.4,5.6],padang:[B[3]-.05,B[4]+.9],cantum:[Z+1.5,Z+3.0],tutup:[Z+2.6,Z+4.2],atap:[Z+3.6,Z+4.8],padam:[Z+4.8,DUR-.5]};
+const AKHIR=VO[6].hujung,KAD=AKHIR+.9;/* KAD = ajakan follow muncul */
+const WAKTU={bumbung:[2.2,3.3],belah:[3.1,4.7],pisah:[4.4,5.6],padang:[B[3]-.05,B[4]+.9],cantum:[Z+1.5,Z+3.0],tutup:[Z+2.6,Z+4.2],atap:[Z+3.6,Z+4.8],padam:[Z+4.8,AKHIR+1.4]};
 /* ---------- 1. ALAT 3D ---------- */
 const C=h=>new THREE.Color(h).convertSRGBToLinear(),DEG=Math.PI/180;
 const POT=new THREE.Plane(new THREE.Vector3(0,0,-1),99);   // bidang potong studio: kekalkan bahagian z <= POT.constant
@@ -497,13 +509,13 @@ const AZ_D=36*DEG,EL_D=28*DEG,ARAH=new THREE.Vector3(Math.sin(AZ_D)*Math.cos(EL_
 /* [saat, sasaran, tinggi bingkai] */
 const JRK=6;/* jarak pisah antara tingkat */
 const Y2=HT+PLT+JRK,Y3=2*Y2;
-const KD_KUNCI=[[0,[1.2,6.5,-2],55],[2.6,[.6,9,-3],48],[5.4,[0,17,-3],62],
+const KD_KUNCI=[[0,[1.2,15.5,-2],58],[2.6,[.6,9,-3],48],[5.4,[0,17,-3],62],
   [AT[1]+.35,[-5.3,Y3+1.6,-5],20],[B[2]-.05,[-4.9,Y3+1.6,-5],17.6],
   [AT[2]+.35,[-5.4,1.5,-5],19.5],[B[3]-.05,[-4.6,1.5,-4.8],17.4],
   [AT[3]+.35,[1.2,.6,11],27],[B[4]-.05,[.2,.6,11.6],23.5],
   [AT[4]+.35,[5.8,1.5,-4],19.5],[B[5]-.05,[5.8,1.4,-4],17.4],
   [AT[5]+.35,[5.2,Y2+1.7,-4.6],19.5],[B[6]-.05,[5.0,Y2+1.7,-4.6],17.4],
-  [AT[6]+1.4,[0,16.5,-3],62],[AT[6]+4.6,[.6,9.6,-3],55],[DUR,[.8,9.8,-3],51]];
+  [AT[6]+1.4,[0,16.5,-3],62],[AT[6]+4.6,[.6,9.6,-3],55],[AKHIR+.4,[.8,9.8,-3],52],[KAD+.9,[.6,20,-3],62],[DUR,[.6,20.4,-3],59]];
 const KAM=t=>{let i=0;while(i<KD_KUNCI.length-2&&t>KD_KUNCI[i+1][0])i++;const A=KD_KUNCI[i],B=KD_KUNCI[i+1],k=E.io(clamp((t-A[0])/(B[0]-A[0])));return{tg:A[1].map((v,j)=>lerp(v,B[1][j],k)),h:Math.exp(lerp(Math.log(A[2]),Math.log(B[2]),k))};};
 function kamera(t){let{tg,h}=KAM(t);h*=1-.012*Math.sin(t*.9);tg=[tg[0]+nz(t*.35,1)*h*.006,tg[1]+nz(t*.27,4)*h*.004,tg[2]+nz(t*.3,2)*h*.006];const w=h*W/H,oy=.03*h;
   Object.assign(KD,{left:-w/2,right:w/2,top:h/2-oy,bottom:-h/2-oy});KD.updateProjectionMatrix();_v.set(...tg);KD.position.copy(_v).addScaledVector(ARAH,150);KD.lookAt(_v);KD.updateMatrixWorld();
@@ -529,8 +541,11 @@ tanda({t:'Kawan ajar kawan',s:'cepat faham',g:L2,p:[6.7,2.6,-2.5],xy:[930,1330,1
 
 /* ---------- JAM & TAJUK BAB ---------- */
 /* jam berpusing laju semasa kamera berpindah: minit sejak tengah malam */
-const JAM=[[0,300],[5.3,300],[5.4,301],[B[2]-.2,302],[AT[2]+.3,870],[B[3]-.2,872],[AT[3]+.3,1050],[B[4]-.2,1052],[AT[4]+.3,1110],[B[5]-.2,1112],[AT[5]+.3,1260],[B[6]-.2,1262],[AT[6]+1.2,1380],[DUR,1381]];
-const BAB=[['1','Disiplin'],['2','Berdikari'],['3','Bakat'],['4','Kawan'],['5','Fokus']].map(([n,s],i)=>[AT[i+1]-.05,B[i+2],n,s]);BAB.push([TT('sanggup',6)-.1,DUR+9,'','Sanggup?']);
+const JAM=[[0,300],[5.3,300],[5.4,301],[B[2]-.2,302],[AT[2]+.3,870],[B[3]-.2,872],[AT[3]+.3,1050],[B[4]-.2,1052],[AT[4]+.3,1110],[B[5]-.2,1112],[AT[5]+.3,1260],[B[6]-.2,1262],[AT[6]+1.2,1380],[AKHIR+1.9,1381]];
+const BAB=[['1','Disiplin'],['2','Berdikari'],['3','Bakat'],['4','Kawan'],['5','Fokus']].map(([n,s],i)=>[AT[i+1]-.05,B[i+2],n,s]);BAB.push([TT('sanggup',6)-.1,KAD,'','Sanggup?']);
+function teksLuar(t){const u=1-E.io(seg(t,1.75,2.1));$('#intro').style.opacity=u;$('#intro').style.transform=`translateY(${(1-u)*-50}px)`;
+  $('#jam').style.opacity=t<KAD?seg(t,2.1,2.4):1-seg(t,KAD-.0,KAD+.25);
+  $('#tutup').style.opacity=t>=KAD?1:0;[...$('#tutup').children].forEach((e,i)=>{const k=E.out(seg(t,KAD+.25+i*.22,KAD+.7+i*.22));e.style.opacity=k;e.style.transform=`translateY(${(1-k)*46}px)`;});}
 function papan(t){let i=0;while(i<JAM.length-2&&t>JAM[i+1][0])i++;const k=E.io(clamp((t-JAM[i][0])/(JAM[i+1][0]-JAM[i][0]))),mn=Math.floor(lerp(JAM[i][1],JAM[i+1][1],k)+.001),j24=Math.floor(mn/60),ja=(j24+11)%12+1,mm=String(mn%60).padStart(2,'0');
   $('#jam').innerHTML=`<b>${ja}<i style="font-style:normal;opacity:${(t%1)<.55?1:.35}">:</i>${mm}</b><span>${j24<12?'PAGI':j24<14?'TENGAH HARI':mn<1110?'PETANG':'MALAM'}</span>`;
   let o=0;BAB.forEach(([a,b,n,s])=>{if(t>=a&&t<b){const k=E.out(seg(t,a,a+.45))*(1-seg(t,b-.25,b));o=k;$('#bab').innerHTML=(n?`<em>${n}</em>`:'')+s;$('#bab').style.transform=`translateX(${(1-E.out(seg(t,a,a+.45)))*-60}px)`;}});$('#bab').style.opacity=o;}
@@ -553,13 +568,13 @@ function gerakOrang(t){const mn=t>=WAKTU.padang[0]&&t<WAKTU.padang[1];BOLA.visib
   const w=t*.55+.18,x=Math.cos(w)*3.9,z=13+Math.sin(w)*2.8;BOLA.position.set(x,-PLT+.48+Math.abs(Math.sin(t*4))*.25,z);BOLA.rotation.set(t*5,0,t*3);}
 
 /* ---------- SCENE ---------- */
-const SCENE={dur:DUR,babak1:6,kulit:4.1,
+const SCENE={dur:DUR,babak1:6,kulit:.39,
   sub:{font:"900 72px 'Archivo'",warna:'#ffffff',aksen:'#ffc94d',y:.755,maks:4,kunci:['asrama','penuh','buka','disiplin','berdikari','bakat','adik-beradik','fokus','sijil','sanggup','sendiri']},
   audio:{vo:VO.filter(v=>v.ada).map(({src,at,teks})=>({src,at,teks})),music:null,sfx:[
     ['suis',.12,.3],['belah',3.0,.32],['hentak',5.35,.4],
     ['jam-loceng',AT[1]-.95,.3],['desir-turun',VO[1].hujung+.08,.32],['mesin-basuh',VO[1].hujung+.45,.3],
     ['desir',VO[2].hujung+.05,.3],['wisel',AT[3]-.6,.22],['desir',VO[3].hujung+.05,.3],['sudu',AT[4]-.55,.3],
-    ['desir',VO[4].hujung+.05,.3],['pensel',AT[5]-.65,.3],['desir-turun',VO[5].hujung+.1,.3],['hentak',WAKTU.atap[1]-.12,.3],['cengkerik',DUR-3.2,.16]
+    ['desir',VO[4].hujung+.05,.3],['pensel',AT[5]-.65,.3],['desir-turun',VO[5].hujung+.1,.3],['hentak',WAKTU.atap[1]-.12,.3],['cengkerik',AKHIR-1.3,.16],['desir',KAD-.1,.3],['cengkerik',DUR-3.2,.16]
   ].map(([n,at,vol])=>({src:`assets/audio/sfx-${n}.mp3`,at:Math.max(0,+at.toFixed(3)),vol}))},
   frame(t){
     const ct=E.io(seg(t,...WAKTU.cantum)),bb=E.io(seg(t,...WAKTU.bumbung))*(1-E.io(seg(t,...WAKTU.atap))),ps=E.io(seg(t,...WAKTU.pisah))*(1-ct),bl=E.io(seg(t,...WAKTU.belah))*(1-E.io(seg(t,...WAKTU.tutup)));
@@ -570,7 +585,7 @@ const SCENE={dur:DUR,babak1:6,kulit:4.1,
     KIPAS.forEach((k,i)=>k.rotation.z=t*9+i);TABUNG.forEach((d,i)=>d.rotation.z=-t*4-i);JEMUR.forEach((o,i)=>o.rotation.x=Math.sin(t*1.6+i)*.09);
     const dr=sstep(AT[1]-1,AT[1]-.8,t)*(1-sstep(AT[1]+1.2,AT[1]+1.6,t));JAMB.rotation.z=Math.sin(t*55)*.16*dr;JAMB.scale.setScalar(1.55+.12*dr*Math.abs(Math.sin(t*9)));
     SYILING.forEach((o,i)=>{const u=seg(t,TT('duit',2)-.15+i*.16,TT('duit',2)+.2+i*.16);o.visible=u>0;o.position.y=lerp(4.4,1.72+(i+6)*.1,u*u);});
-    RD.render(SD,KD);gambarTanda(t);papan(t);
+    RD.render(SD,KD);gambarTanda(t);papan(t);teksLuar(t);
   }};
 </script>
 <script>
