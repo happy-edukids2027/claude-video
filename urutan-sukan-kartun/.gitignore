@@ -1,0 +1,8 @@
+.potret/
+.sandaran/
+semak-8-saat.mp4
+*-gagal.mp4
+.env
+draf-tanpa-suara*.mp4
+assets/audio/*.wav
+*.m4a
