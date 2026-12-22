@@ -494,8 +494,8 @@ function gambarTanda(t){DAFTAR.forEach(L=>{const k=sstep(L.a,L.a+.35,t)*(1-sstep
   const [x,y]=keLayar([L.p[0],L.p[1]+(L.g?L.g.position.y:0),L.p[2]]);L.dot.style.left=x+'px';L.dot.style.top=y+'px';L.dot.style.opacity=k;const ew=L.el.offsetWidth,eh=L.el.offsetHeight,[tx,ty,kn]=L.xy;
   L.el.style.left=(kn?tx-ew:tx)+'px';L.el.style.top=(ty-eh)+'px';L.el.style.opacity=k*sstep(L.a+.12,L.a+.4,t);L.el.lastChild.style.transform=`scaleX(${sstep(L.a+.1,L.a+.45,t)})`;
   const g=sstep(L.a,L.a+.35,t),ex=kn?tx-ew:tx,dk=Math.abs(x-ex)<Math.abs(x-(ex+ew))?ex:ex+ew;L.ln.setAttribute('points',`${x},${y} ${lerp(x,dk,g)},${lerp(y,ty,g)}`);L.ln.style.opacity=k;});}
-tanda({t:'Jam loceng',s:'bangun awal',g:L3,p:[-1.5,3.5,-1.4],xy:[920,640,1],a:7.0,b:9.8});
-tanda({t:'Katil kemas',s:'setiap pagi',g:L3,p:[-3.3,1.42,-5.2],xy:[930,1330,1],a:7.5,b:9.8});
+tanda({t:'Jam loceng',s:'bangun awal',g:L3,p:[-1.2,2.35,-1.35],xy:[930,1330,1],a:7.0,b:9.8});
+tanda({t:'Katil kemas',s:'setiap pagi',g:L3,p:[-3.5,3.62,-5.6],xy:[930,600,1],a:7.5,b:9.8});
 
 /* ---------- JAM & TAJUK BAB ---------- */
 const JAM=[[0,'5:28','PAGI'],[2.4,'5:29','PAGI'],[5,'5:30','PAGI']];
