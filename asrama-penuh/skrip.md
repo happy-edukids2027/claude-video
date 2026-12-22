@@ -1,5 +1,5 @@
 # Skrip: Kelebihan bersekolah asrama penuh
-Suara: Hadi - Animation Narrator (J7ugyyiFOUHAEhlwZk7R) · model eleven_v4 · siap: babak 1, 5, 6 · belum: 2, 3, 4, 7
+Suara: Hadi - Animation Narrator (J7ugyyiFOUHAEhlwZk7R) · model eleven_v4 · 7 klip, 531 kredit
 Kesan bunyi: disintesis sendiri (alat/bunyi.py), bukan ElevenLabs
 
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
