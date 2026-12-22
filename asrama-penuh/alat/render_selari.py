@@ -7,7 +7,7 @@ def ml(path):
 def bahagian(x):
     mp,html,i0,i1,out=x;m=ml(mp);h=m.Halaman(pathlib.Path(html),'hemat=1')
     try:
-        e=subprocess.Popen([m.cari_ffmpeg(),'-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-vf','scale=720:1280','-c:v','libx264','-preset','medium','-crf','18','-maxrate','12M','-bufsize','24M','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
+        e=subprocess.Popen([m.cari_ffmpeg(),'-y','-loglevel','error','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-vf','scale=720:1280','-c:v','libx264','-preset','medium','-crf','23','-maxrate','6M','-bufsize','12M','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
         for i in range(i0,i1): h.ke(i/FPS);e.stdin.write(h.foto(95,2/3))
         e.stdin.close();assert e.wait()==0;r=h.ralat();assert not r,r
     finally:h.tutup()

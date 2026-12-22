@@ -478,7 +478,7 @@ const PADANG=[[-6,11,'#d9694c'],[-2,15,'#d9694c'],[2.4,11.5,'#3d6fa3'],[6,14.5,'
 /* [saat, langit atas, tengah, bawah, warna matahari, kuat, arah [x,y,z], hemi, lampu bilik 0..1, bintang, kaca] */
 const SG={subuh:['#0d1638','#3a3768','#b8674f','#8fa6ff',.55,[-26,24,22],.34,1,1,'#3a4775'],dorm:['#1b2d5c','#5d5286','#e0905f','#a9b4ff',.75,[-24,26,22],.42,1,.6,'#7b7aa0'],
   siang:['#5fa3d6','#b5dbe6','#f3ead2','#fff0d2',2.5,[20,36,26],.55,.1,0,'#dff0f6'],petang:['#5674b8','#eba978','#ffd394','#ffb768',2.7,[-26,20,22],.5,.25,0,'#ffdca8'],
-  senja:['#151d4c','#5e4080','#d5704f','#93a2ff',.6,[-22,26,22],.38,1,.55,'#4a4a7c'],malam:['#0a1130','#1a2452','#343d74','#8fa4f0',.5,[-20,28,22],.32,1,1,'#22305c']};
+  senja:['#151d4c','#5e4080','#d5704f','#93a2ff',.6,[-22,26,22],.42,1,.2,'#6a5f92'],malam:['#0a1130','#1a2452','#343d74','#8fa4f0',.5,[-20,28,22],.32,1,1,'#22305c']};
 const SUASANA=[[0,'subuh'],[4,'subuh'],[B[1]+1,'dorm'],[B[2]-.4,'dorm'],[B[2]+.9,'siang'],[B[3]-.3,'siang'],[B[3]+.9,'petang'],[B[4]-.3,'petang'],[B[4]+.9,'senja'],[B[5]-.3,'senja'],[B[5]+.9,'malam'],[999,'malam']].map(([t,k])=>[t,...SG[k]]);
 const _c1=new THREE.Color(),_c2=new THREE.Color(),camp=(a,b,k)=>'#'+_c1.set(a).lerp(_c2.set(b),k).getHexString();
 const BTG=kanvas(W,H,$('#bintang')),bx=BTG.getContext('2d');{const r=rng(5);for(let i=0;i<150;i++){bx.fillStyle=`rgba(255,250,230,${.25+r()*.7})`;bx.beginPath();bx.arc(r()*W,r()*1000,.8+r()*1.9,0,7);bx.fill();}}
@@ -530,10 +530,10 @@ tanda({t:'Kawan ajar kawan',s:'cepat faham',g:L2,p:[6.7,2.6,-2.5],xy:[930,1330,1
 
 /* ---------- JAM & TAJUK BAB ---------- */
 /* jam berpusing laju semasa kamera berpindah: minit sejak tengah malam */
-const JAM=[[0,300],[5.3,300],[5.4,301],[B[2]-.2,302],[AT[2]+.3,870],[B[3]-.2,872],[AT[3]+.3,1050],[B[4]-.2,1052],[AT[4]+.3,1170],[B[5]-.2,1172],[AT[5]+.3,1260],[B[6]-.2,1262],[AT[6]+1.2,1350],[DUR,1351]];
+const JAM=[[0,300],[5.3,300],[5.4,301],[B[2]-.2,302],[AT[2]+.3,870],[B[3]-.2,872],[AT[3]+.3,1050],[B[4]-.2,1052],[AT[4]+.3,1110],[B[5]-.2,1112],[AT[5]+.3,1260],[B[6]-.2,1262],[AT[6]+1.2,1380],[DUR,1381]];
 const BAB=[['1','Disiplin'],['2','Berdikari'],['3','Bakat'],['4','Kawan'],['5','Fokus']].map(([n,s],i)=>[AT[i+1]-.05,B[i+2],n,s]);BAB.push([TT('sanggup',6)-.1,DUR+9,'','Sanggup?']);
 function papan(t){let i=0;while(i<JAM.length-2&&t>JAM[i+1][0])i++;const k=E.io(clamp((t-JAM[i][0])/(JAM[i+1][0]-JAM[i][0]))),mn=Math.floor(lerp(JAM[i][1],JAM[i+1][1],k)+.001),j24=Math.floor(mn/60),ja=(j24+11)%12+1,mm=String(mn%60).padStart(2,'0');
-  $('#jam').innerHTML=`<b>${ja}<i style="font-style:normal;opacity:${(t%1)<.55?1:.35}">:</i>${mm}</b><span>${j24<12?'PAGI':j24<14?'TENGAH HARI':j24<19?'PETANG':'MALAM'}</span>`;
+  $('#jam').innerHTML=`<b>${ja}<i style="font-style:normal;opacity:${(t%1)<.55?1:.35}">:</i>${mm}</b><span>${j24<12?'PAGI':j24<14?'TENGAH HARI':mn<1110?'PETANG':'MALAM'}</span>`;
   let o=0;BAB.forEach(([a,b,n,s])=>{if(t>=a&&t<b){const k=E.out(seg(t,a,a+.45))*(1-seg(t,b-.25,b));o=k;$('#bab').innerHTML=(n?`<em>${n}</em>`:'')+s;$('#bab').style.transform=`translateX(${(1-E.out(seg(t,a,a+.45)))*-60}px)`;}});$('#bab').style.opacity=o;}
 
 /* ---------- GERAK ORANG ---------- */

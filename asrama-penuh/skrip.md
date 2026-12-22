@@ -8,6 +8,6 @@ Kesan bunyi: disintesis sendiri (alat/bunyi.py), bukan ElevenLabs
 | 2 | 5:01 pagi. Dorm: jam loceng berbunyi, katil dikemas | 7 | Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual. |
 | 3 | 2:30 petang. Bilik dobi: mesin berpusing, baju di ampaian | 7 | Dua, berdikari. Baju basuh sendiri, duit belanja pun urus sendiri. |
 | 4 | 5:30 petang. Gelanggang: pelajar bermain bola, cahaya petang | 6 | Tiga, bakat. Petang turun padang, bersukan dan berpersatuan. |
-| 5 | 7:30 malam. Dewan makan: rakan makan bersama | 7 | Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama. |
+| 5 | 6:30 malam. Dewan makan: rakan makan bersama | 7 | Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama. |
 | 6 | 9:00 malam. Bilik prep: guru di papan putih, pelajar fokus | 6 | Lima, fokus belajar. Malam ada kelas prep, kawan boleh ajar kawan. |
-| 7 | 10:30 malam. Bangunan bercantum semula, lampu padam satu demi satu | 8 | Memang rindu rumah. Tapi yang dibawa balik nanti, lebih daripada sekeping sijil. Kalau korang, sanggup masuk asrama? |
+| 7 | 11:00 malam. Bangunan bercantum semula, lampu padam satu demi satu | 8 | Memang rindu rumah. Tapi yang dibawa balik nanti, lebih daripada sekeping sijil. Kalau korang, sanggup masuk asrama? |
