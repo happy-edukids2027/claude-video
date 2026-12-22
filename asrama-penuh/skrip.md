@@ -4,8 +4,8 @@ Kesan bunyi: disintesis sendiri (alat/bunyi.py), bukan ElevenLabs
 
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|
-| 1 | 5:28 pagi. Lampu tingkap menyala, bumbung terangkat, dinding terbelah, tiga tingkat terpisah | 5 | Apa budak asrama penuh dapat, yang tak ada dalam buku teks? Jom kita buka! |
-| 2 | 5:30 pagi. Dorm: jam loceng berbunyi, katil dikemas | 7 | Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual. |
+| 1 | 5:00 pagi. Lampu tingkap menyala, bumbung terangkat, dinding terbelah, tiga tingkat terpisah | 5 | Apa budak asrama penuh dapat, yang tak ada dalam buku teks? Jom kita buka! |
+| 2 | 5:01 pagi. Dorm: jam loceng berbunyi, katil dikemas | 7 | Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual. |
 | 3 | 2:30 petang. Bilik dobi: mesin berpusing, baju di ampaian | 7 | Dua, berdikari. Baju basuh sendiri, duit belanja pun urus sendiri. |
 | 4 | 5:30 petang. Gelanggang: pelajar bermain bola, cahaya petang | 6 | Tiga, bakat. Petang turun padang, bersukan dan berpersatuan. |
 | 5 | 7:30 malam. Dewan makan: rakan makan bersama | 7 | Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama. |

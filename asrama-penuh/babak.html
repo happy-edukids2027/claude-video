@@ -257,7 +257,7 @@ const KIPAS=[kipas(L3,-4.3),kipas(L1,9.3),kipas(L2,9.3)];
 /* jam loceng besar di atas loker */
 const JAMB=new THREE.Group();JAMB.position.set(-1.5,2.75,-1.7);L3.add(JAMB);
 {const mr=BD('#e2473a',{roughness:.35});const b=pasang(new THREE.CylinderGeometry(.62,.62,.38,32),mr,JAMB);b.rotation.x=Math.PI/2;const m=pasang(new THREE.CylinderGeometry(.5,.5,.4,32),putih,JAMB,[0,0,.02]);m.rotation.x=Math.PI/2;
- batang([0,0,.24],[0,-.34,.24],.035,gelapM,JAMB);batang([0,0,.24],[.17,-.2,.24],.045,gelapM,JAMB);[-1,1].forEach(s=>{const l=pasang(new THREE.SphereGeometry(.26,16,10,0,6.283,0,1.6),krom,JAMB,[s*.4,.55,0]);l.rotation.z=-s*.6;batang([s*.3,-.5,0],[s*.48,-.72,0],.06,gelapM,JAMB);});}
+ batang([0,0,.24],[0,.36,.24],.035,gelapM,JAMB);batang([0,0,.24],[.13,-.225,.24],.045,gelapM,JAMB);[-1,1].forEach(s=>{const l=pasang(new THREE.SphereGeometry(.26,16,10,0,6.283,0,1.6),krom,JAMB,[s*.4,.55,0]);l.rotation.z=-s*.6;batang([s*.3,-.5,0],[s*.48,-.72,0],.06,gelapM,JAMB);});}
 /* permaidani, kasut, beg */
 kotak(-2.3,-.7,0,1.55,-2.4,-1,kayu,L3);kotak(-2.4,-.6,1.55,1.68,-2.5,-.9,kayuT,L3);[.35,.95].forEach(y=>kotak(-2.15,-.85,y,y+.42,-1,-.95,kayuT,L3));
 kotak(-8.6,-4.2,.01,.06,-3.4,-1.4,BD('#ffffff',{map:tKeset}),L3);
@@ -365,7 +365,7 @@ tanda({t:'Kawan ajar kawan',s:'cepat faham',g:L2,p:[6.7,2.6,-2.5],xy:[930,1330,1
 
 /* ---------- JAM & TAJUK BAB ---------- */
 /* jam berpusing laju semasa kamera berpindah: minit sejak tengah malam */
-const JAM=[[0,328],[2.2,328],[2.3,329],[5.3,329],[5.4,330],[B[2]-.2,331],[AT[2]+.3,870],[B[3]-.2,872],[AT[3]+.3,1050],[B[4]-.2,1052],[AT[4]+.3,1170],[B[5]-.2,1172],[AT[5]+.3,1260],[B[6]-.2,1262],[AT[6]+1.2,1350],[DUR,1351]];
+const JAM=[[0,300],[5.3,300],[5.4,301],[B[2]-.2,302],[AT[2]+.3,870],[B[3]-.2,872],[AT[3]+.3,1050],[B[4]-.2,1052],[AT[4]+.3,1170],[B[5]-.2,1172],[AT[5]+.3,1260],[B[6]-.2,1262],[AT[6]+1.2,1350],[DUR,1351]];
 const BAB=[['1','Disiplin'],['2','Berdikari'],['3','Bakat'],['4','Kawan'],['5','Fokus']].map(([n,s],i)=>[AT[i+1]-.05,B[i+2],n,s]);BAB.push([TT('sanggup',6)-.1,DUR+9,'','Sanggup?']);
 function papan(t){let i=0;while(i<JAM.length-2&&t>JAM[i+1][0])i++;const k=E.io(clamp((t-JAM[i][0])/(JAM[i+1][0]-JAM[i][0]))),mn=Math.floor(lerp(JAM[i][1],JAM[i+1][1],k)+.001),j24=Math.floor(mn/60),ja=(j24+11)%12+1,mm=String(mn%60).padStart(2,'0');
   $('#jam').innerHTML=`<b>${ja}<i style="font-style:normal;opacity:${(t%1)<.55?1:.35}">:</i>${mm}</b><span>${j24<12?'PAGI':j24<14?'TENGAH HARI':j24<19?'PETANG':'MALAM'}</span>`;
