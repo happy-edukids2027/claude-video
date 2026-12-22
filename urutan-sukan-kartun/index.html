@@ -12,6 +12,7 @@
 <!-- Gaya KARTUN CEL CERAH · font: Dela Gothic One (judul, label nama) + Kanit 600/800 (balon kata, chip) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Kanit:wght@600;800&display=swap">
 <!-- amplop.js = data buka-mulut daripada VO (rujuk resipi). Jika belum ada, mulut guna sinus per suku kata. -->
+<script src="kata.js"></script>
 <script src="amplop.js" onerror="window.AMPLOP=null"></script>
 <style>
 #stage{background:#CBF2E5}
@@ -524,9 +525,9 @@ function balonFrame(t){const f=FRASA.find(f=>t>=f.a&&t<f.b);balon.style.visibili
 
 /* == 8. MASA ========================================================================== */
 const TEKS=['Urutan sukan? Ingat untuk atlet je? Sebenarnya, untuk semua orang!','Otot kita tak kira siapa kita. Bila penat, ia tetap tegang.','Kerja depan komputer seharian? Leher dan bahu mula rasa ketat.','Berniaga, angkat barang, berdiri lama? Pinggang dan betis pula yang lenguh.','Urutan sukan fokus pada otot yang banyak bekerja. Tekan, lurut, dan regang, ikut keselesaan anda.','Badan rasa lebih ringan, dan otot lebih santai.','Tapi kalau cedera atau sakit melarat, jumpa doktor dulu.'];
-const MULA=[.4,5.9,10.9,16.1,22.4,30.4,34.5],TAMAT=[5.5,10.5,15.7,22.0,30.0,34.1,38.9];   /* <- ANGGARAN; tukar kepada masa suara sebenar */
+const MULA=[0.3, 6.36, 11.69, 17.17, 23.31, 31.35, 35.97],TAMAT=[5.71, 11.04, 16.52, 22.66, 30.7, 35.32, 40.41];   /* masa suara sebenar */
 const AKHIR=TAMAT[6]+3.4;
-const VO=[];   /* <- diisi selepas suara dijana */
+const VO=MULA.map((at,i)=>({src:`assets/audio/vo-${i+1}.mp3`,at}));
 const KATA0=TEKS.flatMap((s,i)=>{const w=s.split(' '),n=w.reduce((a,x)=>a+x.length+1,0);let c=0;return w.map(x=>{const a=c/n;c+=x.length+1;return {w:x,t0:lerp(MULA[i],TAMAT[i],a),t1:lerp(MULA[i],TAMAT[i],c/n)-.03};});});
 const KT=(Array.isArray(window.KATA)&&window.KATA.length)?window.KATA:KATA0;
 const saat=(w,i)=>{const L=KT.filter(k=>k.t0>=MULA[i]-.3&&k.t0<TAMAT[i]+.3);return (cariKata(w,1,L)||{t0:lerp(MULA[i],TAMAT[i],.5)}).t0;};
@@ -610,7 +611,7 @@ function B8(c,t){const cam=kam([[X.t8,540,1000,1.1],[X.t8+1,540,955,1.0],[AKHIR,
 function garisWhip(c,t,a){if(a<=0)return;c.setTransform(1,0,0,1,0,0);for(let i=0;i<34;i++){const y=hash(i*1.7)*H,h=5+hash(i*3)*26,x=(hash(i*5)*2400-((t*6000)%2400)+2400)%2400-700;c.fillStyle=i%3?`rgba(255,255,255,${.8*a})`:`rgba(43,155,244,${.6*a})`;c.beginPath();c.roundRect(x,y,620+hash(i)*500,h,h/2);c.fill();}}
 function siapkanBalon2(){KATA=KT;siapkanBalon();}
 const JD=[['jd1',0,X.semua-.2],['jd2',X.semua,X.t2-.05],['jd3',X.t8+.3,1e9]].map(([id,a,b])=>({el:$('#'+id),a,b}));
-const SCENE={dur:AKHIR,kulit:X.semua+1.7,babak1:5.2,kata:KATA0,sub:{gaya:'mati',font:"800 56px 'Kanit'"},
+const SCENE={dur:AKHIR,kulit:X.semua+1.7,babak1:5.2,kata:KT,sub:{gaya:'mati',font:"800 56px 'Kanit'"},
   audio:{vo:VO,music:null,sfx:[['lari',0,.28],['ting',X.semua-.12,.32],['whoosh',X.t3-.36,.45],['whoosh',X.t4-.36,.4],['whoosh',X.t5-.36,.45],['lurut',X.lurut+.25,.3],['whoosh',X.t6-.36,.45],['whoosh',X.t7-.36,.35],['denyut',X.t7+.1,.45],['penutup',X.t8+.25,.45]].map(([n,at,vol])=>({src:`assets/audio/sfx-${n}.mp3`,at:+Math.max(0,at).toFixed(2),vol}))},
   muat(){return Promise.all([document.fonts.load("800 40px Kanit"),document.fonts.load("40px 'Dela Gothic One'")]).then(siapkanBalon2);},
   frame(t){const c=X2,BB=[[0,B1],[X.t3,B3],[X.t4,B4],[X.t5,B5],[X.t6,B6],[X.t7,B7],[X.t8,B8]];let i=0;while(i<BB.length-1&&t>=BB[i+1][0])i++;
