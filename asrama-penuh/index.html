@@ -200,7 +200,7 @@ function subFrame(t){keduaFrame(t);if(!SUB.frasa.length)return;const c=SUB.cfg;S
 /* ASRAMA PENUH: satu bangunan, satu kamera ortografik. 1 unit = 50 cm, depan bangunan z=0, lantai bawah y=0. */
 const PAL={alir:'#ffc94d'};
 /* ---------- WAKTU: semua saat penting ---------- */
-/*JADUAL*/const DUR=46.38,VO=[{"src": "assets/audio/vo1.mp3", "at": 0.4, "hujung": 5.28, "teks": "Apa budak asrama penuh dapat, yang tak ada dalam buku teks? Jom kita buka!", "ada": true}, {"src": "assets/audio/vo2.mp3", "at": 6.03, "hujung": 11.63, "teks": "Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual.", "ada": true}, {"src": "assets/audio/vo3.mp3", "at": 12.33, "hujung": 17.77, "teks": "Dua, berdikari. Baju basuh sendiri, duit belanja pun urus sendiri.", "ada": true}, {"src": "assets/audio/vo4.mp3", "at": 18.47, "hujung": 23.35, "teks": "Tiga, bakat. Petang turun padang, bersukan dan berpersatuan.", "ada": true}, {"src": "assets/audio/vo5.mp3", "at": 24.05, "hujung": 29.25, "teks": "Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama.", "ada": true}, {"src": "assets/audio/vo6.mp3", "at": 29.95, "hujung": 35.23, "teks": "Lima, fokus belajar. Malam ada kelas prep, kawan boleh ajar kawan.", "ada": true}, {"src": "assets/audio/vo7.mp3", "at": 35.92, "hujung": 44.48, "teks": "Memang rindu rumah. Tapi yang dibawa balik nanti, lebih daripada sekeping sijil. Kalau korang, sanggup masuk asrama?", "ada": true}];/*TAMAT*/
+/*JADUAL*/const DUR=45.16,VO=[{"src": "assets/audio/vo1.mp3", "at": 0.4, "hujung": 5.28, "teks": "Apa budak asrama penuh dapat, yang tak ada dalam buku teks? Jom kita buka!", "ada": true}, {"src": "assets/audio/vo2.mp3", "at": 6.03, "hujung": 11.63, "teks": "Satu, disiplin. Bangun awal, kemas katil, semuanya ikut jadual.", "ada": true}, {"src": "assets/audio/vo3.mp3", "at": 12.33, "hujung": 17.77, "teks": "Dua, berdikari. Baju basuh sendiri, duit belanja pun urus sendiri.", "ada": true}, {"src": "assets/audio/vo4.mp3", "at": 18.47, "hujung": 22.13, "teks": "Tiga, bakat. Petang turun padang, bersukan.", "ada": true}, {"src": "assets/audio/vo5.mp3", "at": 22.83, "hujung": 28.03, "teks": "Empat, kawan macam adik-beradik. Makan sama, susah senang pun sama.", "ada": true}, {"src": "assets/audio/vo6.mp3", "at": 28.73, "hujung": 34.01, "teks": "Lima, fokus belajar. Malam ada kelas prep, kawan boleh ajar kawan.", "ada": true}, {"src": "assets/audio/vo7.mp3", "at": 34.7, "hujung": 43.26, "teks": "Memang rindu rumah. Tapi yang dibawa balik nanti, lebih daripada sekeping sijil. Kalau korang, sanggup masuk asrama?", "ada": true}];/*TAMAT*/
 /* B[i] = saat babak ke-i bermula (kamera sampai semasa ayat bermula) */
 const B=VO.map((v,i)=>i?VO[i-1].hujung+.1:0),AT=VO.map(v=>v.at),Z=AT[6];
 const TT=(w,i)=>{const n=w.toLowerCase(),k=KATA.filter(k=>k.t0>=AT[i]-.01&&k.t0<=VO[i].hujung).find(k=>k.w.toLowerCase().startsWith(n));if(!k)throw Error('kata tiada: '+w);return k.t0;};
@@ -470,7 +470,7 @@ const MAKAN=[];[-5.1,-1.9].forEach((z,r)=>{kotak(1.5,10.2,1.42,1.56,z-.65,z+.65,
 /* kawan ajar kawan */
 const AJAR=orang(L2,[6.85,0,-2.75],{put:-1.75,k:0,tunduk:.35});
 /* PADANG: bola + pemain + barisan badan beruniform */
-const KADET=[0,1,2,3].map(i=>{const P=orang(SD,[-.2+i*1.65,-PLT,5.3],{put:.35,k:i,baju:'#b9a36c',seluar:'#4b4a34'});const s=pasang(new THREE.CylinderGeometry(.33,.36,.3,20),BD('#15171c'),P.kepala,[0,.78,-.03]);return P;});
+const KADET=[].map(i=>{const P=orang(SD,[-.2+i*1.65,-PLT,5.3],{put:.35,k:i,baju:'#b9a36c',seluar:'#4b4a34'});const s=pasang(new THREE.CylinderGeometry(.33,.36,.3,20),BD('#15171c'),P.kepala,[0,.78,-.03]);return P;});
 const BOLA=pasang(new THREE.IcosahedronGeometry(.34,2),BD('#ffffff',{roughness:.5,flatShading:true}),SD,[0,0,13]);
 const PADANG=[[-6,11,'#d9694c'],[-2,15,'#d9694c'],[2.4,11.5,'#3d6fa3'],[6,14.5,'#3d6fa3'],[-.5,12.4,'#d9694c']].map(([x,z,c],i)=>orang(SD,[x,-PLT+.14,z],{k:i,baju:c,seluar:'#f4f2ec'}));
 
@@ -522,8 +522,7 @@ tanda({t:'Jam loceng',s:'bangun awal',g:L3,p:[-1.2,2.35,-1.35],xy:[930,1330,1],a
 tanda({t:'Katil kemas',s:'setiap pagi',g:L3,p:[-3.5,3.62,-5.6],xy:[930,600,1],a:TT('kemas',1)-.1,b:B[2]-.2});
 tanda({t:'Baju sendiri',s:'basuh, jemur, lipat',g:L1,p:[-7.5,1.1,-7.9],xy:[80,1330],a:TT('baju',2)-.1,b:B[3]-.2});
 tanda({t:'Duit belanja',s:'urus sendiri',g:L1,p:[-1.7,2.7,-1.5],xy:[930,1330,1],a:TT('duit',2)-.1,b:B[3]-.2});
-tanda({t:'Sukan',s:'setiap petang',p:[0,1.6,13],xy:[90,1330],a:TT('bersukan',3)-.1,b:B[4]-.2});
-tanda({t:'Persatuan',s:'badan beruniform',p:[3.1,3.35,5.3],xy:[930,330,1],a:TT('berpersatuan',3)-.1,b:B[4]-.2});
+tanda({t:'Sukan',s:'setiap petang',p:[0,1.6,13],xy:[90,1330],a:TT('petang',3)-.1,b:B[4]-.2});
 tanda({t:'Makan semeja',s:'macam keluarga',g:L1,p:[6.8,1.6,-1.9],xy:[930,1330,1],a:TT('makan',4)-.1,b:B[5]-.2});
 tanda({t:'Kelas prep',s:'setiap malam',g:L2,p:[6.6,5.2,-8.8],xy:[930,330,1],a:TT('malam',5)-.1,b:B[6]-.2});
 tanda({t:'Kawan ajar kawan',s:'cepat faham',g:L2,p:[6.7,2.6,-2.5],xy:[930,1330,1],a:TT('kawan',5)-.1,b:B[6]-.2});
