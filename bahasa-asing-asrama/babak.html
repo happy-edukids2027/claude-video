@@ -332,7 +332,7 @@ function pasangKamera(t){const [p,s,f]=kurvaKamera(KAM,t,{potong:POTONG});if(Mat
 const _v=V(0,0,0);
 const keSkrin=(x,y,z)=>{_v.set(x,y,z).project(kam);return {x:(_v.x+1)/2*W,y:(1-_v.y)/2*H,depan:_v.z<1};};
 // whip: kabur + anjak mendatar 0,3 s di sekeliling potongan
-function whip(t,tc){const k=clamp(1-Math.abs(t-tc)/.16),s=t<tc?-1:1;const f=k>0?`blur(${(14*k).toFixed(1)}px)`:'none',tr=`translateX(${(s*70*k).toFixed(1)}px)`;
+function whip(t,tc){const k=clamp(1-Math.abs(t-tc)/.16),s=t<tc?-1:1;const f=k>0?`blur(${(14*k).toFixed(1)}px)`:'none',tr=`translateX(${(s*70*k).toFixed(1)}px) scale(${1+.2*k})`;
   [REN.domElement].forEach(e=>{if(e){e.style.filter=f;e.style.transform=tr;}});}
 
 /* == TEKS == */
