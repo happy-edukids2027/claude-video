@@ -14,7 +14,7 @@ if any([p.wait() for p in ps]): sys.exit('ada bahagian gagal')
 (P/'.senarai.txt').write_text(''.join(f"file '.bhg{i}.mp4'\n" for i in range(K)))
 assert ml.mix_audio(P,plan,dur,P/'.mix.m4a',ff)
 out=P/f'{P.name}.mp4'
-subprocess.run([ff,'-y','-loglevel','error','-f','concat','-i',str(P/'.senarai.txt'),'-i',str(P/'.mix.m4a'),'-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',str(out)],check=True)
+subprocess.run([ff,'-y','-loglevel','error','-f','concat','-safe','0','-i',str(P/'.senarai.txt'),'-i',str(P/'.mix.m4a'),'-map','0:v','-map','1:a','-c','copy','-movflags','+faststart',str(out)],check=True)
 for f in P.glob('.bhg*.mp4'): f.unlink()
 (P/'.senarai.txt').unlink(); (P/'.mix.m4a').unlink()
 print(out, n,'bingkai sasaran')
