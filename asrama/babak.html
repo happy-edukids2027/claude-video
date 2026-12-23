@@ -346,7 +346,7 @@ function s5b(c,t,ts){const S=C.s5b,R=C.rupanya,f=seg(ts,R-.05,R+.4),lepas=f>.5,g
   if(gelap){labelTangan(c,'01X-XXX XXXX',150,275,66,seg(ts,S,S+.3),{benih:36,r:-.02});jalur(c,'Scammer?!',-20,-580,128,{k:seg(ts,C.scammer-.1,C.scammer+.2),r:-.03,benih:37,isi:COP,maks:760});}
   else{jalur(c,'Rupanya anak!',-20,-580,112,{k:seg(ts,R+.25,R+.55),r:.015,benih:38,isi:STABILO,maks:800});belon(c,185,330,420,130,[190,190],seg(ts,R+.45,R+.75),39,()=>tulis(c,'“Mak, ni adik!”',185,336,60,{tangan:1}));}}
 // STESEN 6: bulan berganti, no news is good news
-const BLN=['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGO'];
+const BLN=['JAN','FEB','MAC','APR','MEI','JUN','JUL','OGOS'];
 function s6(c,t,ts){const S=C.s6,J=C.jangan,N=C.no;alas(c,-20,110,1000,1090,.008,ts>J?'#FBE3B5':'#D6DCE8',141);
   // kalendar selak
   const p=clamp((ts-S)/(C.telefon6-S+.3)*7,0,6.999),m=Math.floor(p),fr=E.io(clamp((p-m)*1.6)),x=-20,y=-290,w=460,h=390;
