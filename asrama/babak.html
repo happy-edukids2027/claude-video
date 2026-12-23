@@ -383,7 +383,7 @@ const VO=/*@VO*/[
  [9.9,'Dua. Bekalkan syiling juga. Telefon yang guna kad, selalunya ramai yang beratur.'],
  [16.7,'Tiga. Pastikan handphone sentiasa di sisi. Senang nak angkat bila anak call.'],
  [23.1,'Empat. Save nombor public phone asrama setiap kali anak telefon. Nombornya macam nombor handphone biasa. Ingatkan scammer… rupanya anak!'],
- [34.3,'Hari berlalu, bulan berganti bulan. Telefon pun makin jarang berbunyi. Jangan risau. No news is good news.']
+ [35.3,'Hari berlalu, bulan berganti bulan. Telefon pun makin jarang berbunyi. Jangan risau. No news is good news.']
 ]/*VO@*/;
 const KT=(window.KATA&&window.KATA.length)?window.KATA:VO.flatMap(([at,x])=>{let t=at;return x.split(' ').map(w=>{const d=w.length/13,o={w,t0:t,t1:t+d};t+=d+(/[.?…!]$/.test(w)?.3:.07);return o;});});
 const T=(w,n)=>cariKata(w,n,KT).t0,dekat=(w,a)=>T(w,1+KT.filter(k=>k.t0<a&&k.w.toLowerCase().replace(/[^a-z]/g,'')===w).length);
