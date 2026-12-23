@@ -9,3 +9,5 @@
 - Tandatangan gerak: lencana bernombor 1–7 meletup keluar setiap babak
 - Jenama: "Happy Edukids" kecil di tengah atas, sepanjang video
 - Audio: ElevenLabs untuk VO sahaja; kesan bunyi disintesis dengan kod
+- Peralihan antara babak: sapuan sisi pantas (whip) + garis laju
+- Pakaian Adam ikut aktiviti: seragam, baju tidur kuning, baju Melayu + songkok, baju sukan merah

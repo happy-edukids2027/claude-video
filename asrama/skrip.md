@@ -12,3 +12,5 @@ Suara: DakStone (A25nd4FfvMM8RUpuDPmV) · model eleven_v4 · Bahasa Melayu · la
 | 7 | kawan-kawan berkongsi makanan di dorm | 5 | Enam, hidup dengan kawan. Berkongsi, bertolak ansur, saling bantu. |
 | 8 | anak telefon rumah pada waktu malam | 4 | Tujuh, hargai keluarga. Bila jauh, baru tahu nilai rumah. |
 | 9 | anak berdiri yakin, kawan melambai | 6 | Asrama bukan sekadar tempat tidur. Di situlah anak belajar jadi matang. |
+
+**Status:** semua babak siap. Video 47.3 saat (suara sebenar lebih panjang daripada anggaran). Masa perkataan ada dalam `kata.js`.

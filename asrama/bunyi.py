@@ -30,4 +30,29 @@ def roda():
     for i in range(n):
         t=i/R; k=(t*9)%1; o.append(a[i]*(.45+math.exp(-k*9))*min(1,t*12)*min(1,(1.6-t)*3))
     return o
-for f in (pop,letup,ting,whoosh,roda): simpan('sfx-'+f.__name__,f())
+def campur(L,dur):
+    o=[0]*int(dur*R)
+    for t,x,v in L:
+        i0=int(t*R)
+        for i,y in enumerate(x):
+            if i0+i<len(o): o[i0+i]+=y*v
+    return o
+def nada(f,d,k,h=.3): n=int(d*R); return [(math.sin(2*math.pi*f*i/R)+h*math.sin(4*math.pi*f*i/R))*math.exp(-i/R*k)*min(1,i/90) for i in range(n)]
+def loceng(): return campur([(i*.055,nada(1900 if i%2 else 2350,.12,30),1) for i in range(12)],.8)
+def tik(): return campur([(i*.19,nada(2600 if i%2 else 2100,.05,110),1) for i in range(2)],.42)
+def klik():
+    h=lulus(hingar(int(.05*R),2),lambda u:6000); return campur([(0,[v*math.exp(-i/R*90) for i,v in enumerate(h)],1.2),(.07,[v*math.exp(-i/R*70) for i,v in enumerate(h)],1.6),(.07,nada(420,.12,38),.6)],.25)
+def buih():
+    r=random.Random(4); L=[]
+    for i in range(7):
+        n=int(.09*R); f0=r.uniform(380,900); f=0; x=[]
+        for j in range(n): f+=2*math.pi*f0*(1+2.2*j/n)/R; x.append(math.sin(f)*math.sin(math.pi*j/n))
+        L.append((i*.055+r.uniform(0,.03),x,r.uniform(.5,1)))
+    return campur(L,.5)
+def syiling(): return campur([(0,nada(3100,.5,11),1),(.05,nada(4150,.5,10),.8),(.13,nada(3600,.4,13),.5)],.6)
+def tepuk():
+    h=lulus(hingar(int(.09*R),6),lambda u:3800); x=[v*math.exp(-i/R*45) for i,v in enumerate(h)]; return campur([(0,x,1),(.012,x,.7),(.1,ting(),.35)],1.0)
+def cengkerik():
+    n=int(5.4*R); return [math.sin(2*math.pi*4300*i/R)*max(0,math.sin(2*math.pi*26*i/R))*(1 if (i/R)%.75<.32 else 0)*min(1,i/R)*min(1,(5.4-i/R)*1.5) for i in range(n)]
+def meriah(): return campur([(i*.09,nada(f,.9,4.5),1) for i,f in enumerate((523,659,784,1047))]+[(.36,nada(1319,1,4),.8),(.36,nada(784,1,4),.6)],1.5)
+for f in (pop,letup,ting,whoosh,roda,loceng,tik,klik,buih,syiling,tepuk,cengkerik,meriah): simpan('sfx-'+f.__name__,f())
