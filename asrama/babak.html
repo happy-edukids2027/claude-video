@@ -292,7 +292,7 @@ function vinyet(c){c.setTransform(1,0,0,1,0,0);const g=c.createRadialGradient(W/
 
 /* == 9. SARI KATA: kotak putih bergaris dakwat (narator di luar skrin) ================ */
 let KATA=[],FRASA=[],frasaAktif=null;const sari=$('#sari'),kt=$('#sari .kt'),KUNCI=['tujuh','belajar'];
-function siapkanSari(){KATA=(window.KATA&&window.KATA.length?window.KATA:SCENE.kata)||[];let cur=[];const tutup=()=>{if(cur.length)FRASA.push(cur);cur=[];};
+function siapkanSari(){KATA=(window.KATA&&window.KATA.length?window.KATA:SCENE.kata)||[];KATA=KATA.filter(k=>k.t0>WAKTU.judulKeluar);let cur=[];const tutup=()=>{if(cur.length)FRASA.push(cur);cur=[];};
   KATA.forEach((k,i)=>{const pv=KATA[i-1];if(cur.length&&(cur.length>=4||cur.reduce((s,x)=>s+x.w.length+1,0)+k.w.length>24||/[.!?,]$/.test(pv.w)||k.t0-pv.t1>.6))tutup();cur.push(k);});tutup();
   FRASA=FRASA.map((ws,i)=>{const nx=FRASA[i+1];return{ws,a:ws[0].t0-.1,b:Math.min(ws[ws.length-1].t1+.45,nx?nx[0].t0-.1:1e9)};});}
 function sariFrame(t){const f=FRASA.find(f=>t>=f.a&&t<f.b);sari.style.visibility=f?'visible':'hidden';if(!f)return;
@@ -301,9 +301,9 @@ function sariFrame(t){const f=FRASA.find(f=>t>=f.a&&t<f.b);sari.style.visibility
   kt.style.transform=`scale(${.85+.15*E.back(seg(t,f.a,f.a+.25))})`;}
 
 /* == 10. SCENE ======================================================================= */
-const WAKTU={tiba:1.7,judulKeluar:2.0,gegar:2.05,tujuh:2.5,perkara:2.95,belajar:4.3,akhir1:5.4};
+const WAKTU={tiba:1.45,judulKeluar:1.72,gegar:1.85,tujuh:2.32,perkara:2.83,belajar:3.87,akhir1:4.85};
 GEGAR=[WAKTU.tujuh];
-const KAM1=[[0,575,1090,1.24],[1.7,545,1005,1.07],[2.4,540,1005,1.08],[2.75,548,990,1.18],[3.4,540,992,1.06],[5.4,540,985,1.1]];
+const KAM1=[[0,575,1090,1.24],[1.45,545,1005,1.07],[2.22,540,1005,1.08],[2.55,548,990,1.18],[3.15,540,992,1.06],[4.85,540,985,1.1]];
 const POSE_JALAN={...POSE.diri,jauh:[190,-560],dekat:[-200,-600],miring:.06};
 function babak1(c,t,cam){const tj=WAKTU.tujuh,riang=seg(t,tj+.6,tj+.9);
   langit(c,cam,t);asrama(c,cam,t,riang);halaman(c,cam,t);pasang(c,cam,1);
@@ -322,7 +322,7 @@ function babak1(c,t,cam){const tj=WAKTU.tujuh,riang=seg(t,tj+.6,tj+.9);
     for(let i=0;i<8;i++){const a=i*TAU/8+t*.35;c.save();c.translate(zx,zy);c.rotate(a);c.fillStyle=`rgba(255,244,170,${.55*k7})`;jalur(c,[[0,0],[340*k7,-46],[340*k7,46]]);c.fill();c.restore();}
     c.save();c.translate(zx,zy);c.rotate(-.08+Math.sin(t*2.4)*.03);const sc=E.back(k7)*(1+.025*Math.sin(t*5));c.scale(sc,sc);c.font="400 380px 'Dela Gothic One'";c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
     c.strokeStyle=P.tinta;c.lineWidth=52;c.strokeText('7',8,16);c.strokeText('7',0,0);c.strokeStyle='#FFFFFF';c.lineWidth=26;c.strokeText('7',0,0);c.fillStyle=cel(c,['#FFE98A','#FFC62E','#FF9A2E'],-120,-150,240,300,.4,.78);c.fillText('7',0,0);c.restore();
-    [[95,800],[85,652],[108,506],[190,398],[318,372],[452,396],[552,496]].forEach(([u,v],i)=>{const a=tj+.4+i*.12,kk=seg(t,a,a+.35);if(kk>0)ikon(c,i+1,lerp(zx,u,E.out(kk)),lerp(zy,v,E.out(kk))+Math.sin(t*3+i)*6,.92*E.back(kk),Math.sin(t*2+i)*.1);});
+    [[135,800],[122,652],[135,510],[200,398],[318,372],[452,396],[552,496]].forEach(([u,v],i)=>{const a=tj+.4+i*.12,kk=seg(t,a,a+.35);if(kk>0)ikon(c,i+1,lerp(zx,u,E.out(kk)),lerp(zy,v,E.out(kk))+Math.sin(t*3+i)*6,.92*E.back(kk),Math.sin(t*2+i)*.1);});
     const kc=E.back(seg(t,WAKTU.perkara,WAKTU.perkara+.3));if(kc>0){c.save();c.translate(345,880);c.rotate(-.05);chip(c,0,0,'PERKARA',P.aksen,'#FFFFFF',66,kc);c.restore();}
     if(t<tj+.8)for(let i=0;i<9;i++){const a=i*.7+.3,f=seg(t,tj,tj+.8);bintang(c,ox+Math.cos(a)*(90+f*360),oy-Math.abs(Math.sin(a))*(80+f*420),44*(1-f),f*3,i%2?P.kuning:'#FFFFFF');}}
   tandaSeru(c,t,ax+190,640,tj+.02);
@@ -330,7 +330,9 @@ function babak1(c,t,cam){const tj=WAKTU.tujuh,riang=seg(t,tj+.6,tj+.9);
 const JADUAL=[{a:0,b:WAKTU.akhir1,kam:KAM1,f:babak1}];
 const SCENE={dur:WAKTU.akhir1,kulit:4.5,babak1:WAKTU.akhir1,
   kata:[{w:'Ini',t0:2.2,t1:2.45},{w:'tujuh',t0:2.5,t1:2.9},{w:'perkara',t0:2.95,t1:3.4},{w:'yang',t0:3.45,t1:3.6},{w:'dia',t0:3.62,t1:3.85},{w:'akan',t0:3.88,t1:4.2},{w:'belajar!',t0:4.25,t1:4.95}],
-  sub:{gaya:'mati',font:"800 56px 'Kanit'"},audio:{vo:[],sfx:[],music:null},
+  sub:{gaya:'mati',font:"800 56px 'Kanit'"},audio:{music:null,
+    vo:[{src:'assets/audio/vo1.mp3',at:.35,teks:'Anak nak masuk asrama? Ini tujuh perkara yang dia akan belajar!'}],
+    sfx:[{src:'assets/audio/sfx-roda.wav',at:0,vol:.16},{src:'assets/audio/sfx-letup.wav',at:2.29,vol:.4},{src:'assets/audio/sfx-ting.wav',at:4.3,vol:.22}]},
   muat(){return Promise.all([document.fonts.load("800 40px Kanit"),document.fonts.load("40px 'Dela Gothic One'")]).then(siapkanSari);},
   build(tl){const J=$('#judul');wIn(tl,J,.02,{y:80,st:.07,b:8,ease:'back.out(2.2)'});wOut(tl,J,WAKTU.judulKeluar);},
   frame(t){let i=JADUAL.findIndex(j=>t<j.b);if(i<0)i=JADUAL.length-1;const J=JADUAL[i],c=X;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);J.f(c,t,kamera(J.kam,t));sariFrame(t);}
