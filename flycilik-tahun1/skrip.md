@@ -11,3 +11,4 @@ Sepanjang video: logo Fly High + "Happy Edukids" kecil di atas. Kesan bunyi: buk
 | 5 | Skrin kelas live, butang main rakaman, kemudian modul bertimbun. Tiga label muncul ikut suara | 7 | Kelas live di Zoom. Terlepas? Rakaman ada. Modul dan latihan pun disediakan. |
 | 6 | Tanda harga gergasi dihentak, konfeti. Teks: "4 SUBJEK · RM99 SAHAJA" | 5 | Empat subjek, sembilan puluh sembilan ringgit sahaja! |
 | 7 | Telefon naik, jari tekan butang. Teks besar: "WhatsApp 017-396 1538", ditahan beberapa saat | 7 | Jom daftarkan anak anda sekarang. WhatsApp kami di nombor ini, ya! |
+| 8 | Poster penuh terbang masuk, butang hijau "WhatsApp sekarang 017-396 1538" berdenyut | 5 | (tiada suara, kesan bunyi kilau) |

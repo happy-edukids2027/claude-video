@@ -3,3 +3,7 @@
 .env
 uji-*.mp4
 *-gagal.mp4
+.bhg*
+.mix*
+.senarai.txt
+__pycache__/

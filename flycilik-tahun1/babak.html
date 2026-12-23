@@ -15,19 +15,46 @@
 .pop span{display:inline-block;paint-order:stroke fill;-webkit-text-stroke:20px #0B1B5E;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 12px 0 rgba(4,16,80,.45))}
 #a1{top:318px;font-size:112px;color:#fff}
 #a2{top:422px;font-size:196px;color:#FFCB05}
+.satu{top:330px;font-size:132px;color:#fff}
+.dua{top:462px;color:#FFCB05}
+#tajuk{position:absolute;left:150px;top:284px;width:700px;z-index:20;opacity:0;filter:drop-shadow(0 16px 18px rgba(4,16,80,.45))}
+#pilOn{position:absolute;left:190px;top:636px;width:620px;text-align:center;z-index:21;opacity:0;font:800 46px/86px 'Poppins';color:#0B1B5E;background:linear-gradient(90deg,#FFA51E,#FFDC4A);border-radius:50px;box-shadow:0 10px 24px rgba(4,16,80,.35)}
+.senarai{position:absolute;left:110px;z-index:20;opacity:0;display:flex;align-items:center;gap:24px;font:800 60px/1 'Poppins';color:#fff;text-shadow:0 4px 0 #0B1B5E,0 0 18px rgba(4,16,80,.8);white-space:nowrap}
+.senarai i{width:76px;height:76px;border-radius:50%;background:#12BC5E;display:block;box-shadow:0 6px 14px rgba(4,16,80,.4)}
+.senarai i svg{width:76px;height:76px;display:block}
+#tirai{position:absolute;inset:0;z-index:30;opacity:0;background:radial-gradient(ellipse at 50% 42%,rgba(10,42,150,.35),rgba(4,16,80,.82))}
+#poster{position:absolute;left:62px;top:292px;width:956px;height:1105px;z-index:36;opacity:0;border-radius:34px;overflow:hidden;box-shadow:0 0 0 9px #fff,0 40px 80px rgba(2,8,50,.65)}
+#poster img{width:100%;display:block}
+#poster b{position:absolute;top:-20%;left:0;width:170px;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-400px) rotate(16deg)}
+#wa{position:absolute;left:62px;top:1432px;width:868px;height:172px;z-index:37;opacity:0;border-radius:90px;background:linear-gradient(180deg,#25D366,#12A84C);box-shadow:0 0 0 8px #fff,0 24px 50px rgba(2,8,50,.6);display:flex;align-items:center;gap:26px;padding-left:28px;box-sizing:border-box;color:#fff}
+#wa svg{width:120px;height:120px;flex:none}
+#wa div{font:700 38px/1 'Poppins'}#wa div b{display:block;font:400 100px/1 'Lilita One';margin-top:4px;white-space:nowrap}
 </style>
 <!--@BODY-->
 <canvas id="daun" width="1080" height="1920"></canvas><div id="vig"></div>
 <div id="jenama"><img src="assets/gambar/logo.png"><i></i><b>Happy Edukids</b></div>
 <div class="pop" id="a1"><span>Anak masuk</span></div>
 <div class="pop" id="a2"><span>TAHUN 1?</span></div>
+<img id="tajuk" src="assets/gambar/tajuk.png"><div id="pilOn">KELAS TUISYEN ONLINE</div>
+<div class="pop satu" id="c1" style="font-size:134px"><span>JADUAL KELAS</span></div>
+<div class="pop satu" id="d1" style="font-size:160px;color:#FFCB05;top:310px"><span>8.00 – 9.00</span></div><div class="pop dua" id="d2" style="top:486px;font-size:120px;color:#fff"><span>MALAM</span></div>
+<div class="pop satu" id="d3" style="font-size:112px"><span>MULA</span></div><div class="pop dua" id="d4" style="top:438px;font-size:118px"><span>4 JANUARI 2027</span></div>
+<div class="senarai" id="e1" style="top:310px"><i><svg viewBox="0 0 76 76"><path d="M20 39l13 13 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Kelas live di Zoom</div><div class="senarai" id="e2" style="top:412px"><i><svg viewBox="0 0 76 76"><path d="M20 39l13 13 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Rakaman disediakan</div><div class="senarai" id="e3" style="top:514px"><i><svg viewBox="0 0 76 76"><path d="M20 39l13 13 24-27" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Modul &amp; latihan</div>
+<div class="pop satu" id="g1" style="font-size:138px"><span>JOM DAFTAR!</span></div>
+<div class="pop satu" id="g2" style="font-size:112px;top:310px"><span>WhatsApp</span></div><div class="pop dua" id="g3" style="top:424px;font-size:138px"><span>017-396 1538</span></div>
+<div id="tirai"></div><div id="poster"><img src="assets/gambar/poster.jpg"><b></b></div>
+<div id="wa"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="#fff"/><path d="M43 30c-7 2-12 9-10 19 4 20 19 36 39 41 9 2 17-3 19-11 1-3 0-5-3-7l-11-6c-2-1-5-1-6 1l-4 5c-9-4-16-11-20-20l5-5c2-2 2-4 1-6l-5-10c-1-2-3-2-5-1z" fill="#12A84C"/></svg><div>WhatsApp sekarang<b>017-396 1538</b></div></div>
 <!--@SCRIPT-->
 /* ===== Semua saat penting di sini ===== */
-const WAKTU = {jatuh: .62, buka: .8, a1: .12, a2: .95, dur: 5.4};
+const VO = {1: .45, 2: 5.35, 3: 11.15, 4: 19.25, 5: 25, 6: 31.55, 7: 35.3};
+/* p = saat kamera menyapu ke set seterusnya */
+const WAKTU = {jatuh: .62, buka: .8, a1: .12, a2: .95, p: [5.12, 10.98, 19.02, 24.76, 31.36, 35.06],
+  laptop: 5.35, online: 7.55, rumah: 10.0, hari: [11.15, 13.23, 15.15, 16.83], lapan: 20.65, sembilan: 21.6, mula: 22.88,
+  live: 25.3, rakam: 27.6, modul: 28.95, empat: 31.55, harga: 32.72, sahaja: 34.08, telefon: 35.2, nombor: 37.55, poster: 39.55, dur: 45};
 const T = WAKTU;
 const C = h => new THREE.Color(h).convertSRGBToLinear(), V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;
 const REN = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
-REN.setPixelRatio(1); REN.setSize(W, H); REN.domElement.id = 'gl'; $('#stage').prepend(REN.domElement);
+REN.setPixelRatio(1); REN.setSize(720, 1280, false); REN.domElement.style.cssText = 'width:1080px;height:1920px'; REN.domElement.id = 'gl'; $('#stage').prepend(REN.domElement);
 REN.outputEncoding = THREE.sRGBEncoding; REN.shadowMap.enabled = true; REN.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); scene.background = C('#1463E8');
 const cam = new THREE.PerspectiveCamera(36, W / H, .1, 200);
@@ -40,10 +67,10 @@ envT.mapping = THREE.EquirectangularReflectionMapping;
 const PM = new THREE.PMREMGenerator(REN); scene.environment = PM.fromEquirectangular(envT).texture;
 
 const kunci = new THREE.DirectionalLight(C('#FFF3DC'), 1.9); kunci.position.set(-6, 13, 9); kunci.castShadow = true;
-kunci.shadow.mapSize.set(2048, 2048); kunci.shadow.radius = 5; kunci.shadow.bias = -.0006; kunci.shadow.normalBias = .02;
+kunci.shadow.mapSize.set(1536, 1536); kunci.shadow.radius = 5; kunci.shadow.bias = -.0006; kunci.shadow.normalBias = .02;
 Object.assign(kunci.shadow.camera, {left: -9, right: 9, top: 11, bottom: -5, near: 1, far: 40});
 const tepi = new THREE.DirectionalLight(C('#8FC0FF'), .7); tepi.position.set(7, 5, -4);
-scene.add(kunci, tepi, new THREE.HemisphereLight(C('#ffffff'), C('#3B6FE0'), .35));
+const langit = new THREE.HemisphereLight(C('#ffffff'), C('#3B6FE0'), .35); scene.add(kunci, kunci.target, tepi, langit);
 
 const bahan = (w, o) => new THREE.MeshStandardMaterial(Object.assign({color: C(w), roughness: .42, metalness: 0, envMapIntensity: .55}, o));
 const B = {biru: bahan('#1E7BFF'), tua: bahan('#0B2E9E'), kuning: bahan('#FFC400'), merah: bahan('#E8304C'), ungu: bahan('#7E42F5'), hijau: bahan('#12BC5E'), putih: bahan('#F6F7FB'), kertas: bahan('#FFF9EA', {roughness: .9}), jingga: bahan('#FF8A1E'), kayu: bahan('#F1C590', {roughness: .8}), hitam: bahan('#1A2140'), beg: bahan('#F0304E'), tudung: bahan('#C4163A', {roughness: .7, envMapIntensity: .3}), sisi: bahan('#FFC400'), pink: bahan('#FF8FAE'), coklat: bahan('#7A4520')};
@@ -58,14 +85,15 @@ function licin(g) { const p = g.attributes.position, n = g.attributes.normal, M 
 const plat = (w, h, tex, p, x, y, z) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({map: tex, transparent: true, roughness: .5, envMapIntensity: .4, polygonOffset: true, polygonOffsetFactor: -2})); o.position.set(x, y, z); p.add(o); return o; };
 const hurufTex = (s, warna, garis) => tekstur(256, 256, (x, w, h) => { x.font = "200px 'Lilita One'"; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round'; if (garis) { x.lineWidth = 26; x.strokeStyle = garis; x.strokeText(s, w / 2, h / 2 + 10); } x.fillStyle = warna; x.fillText(s, w / 2, h / 2 + 10); });
 
+let studio;
 /* ---------- studio: lantai melengkung naik jadi dinding, grid macam poster ---------- */
 { const grid = tekstur(256, 256, (x, w, h) => { x.fillStyle = '#1A6CF0'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(170,210,255,.5)'; x.lineWidth = 5; x.strokeRect(0, 0, w, h); });
-  grid.wrapS = grid.wrapT = THREE.RepeatWrapping; grid.repeat.set(30, 30);
-  const g = new THREE.PlaneGeometry(60, 60, 1, 120), p = g.attributes.position, R = 5, z0 = -5;
+  grid.wrapS = grid.wrapT = THREE.RepeatWrapping; grid.repeat.set(75, 30);
+  const g = new THREE.PlaneGeometry(150, 60, 1, 120), p = g.attributes.position, R = 5, z0 = -5;
   for (let i = 0; i < p.count; i++) { const s = p.getY(i) + 30, L = 25; let y, z;
     if (s < L) { z = z0 + (L - s); y = 0; } else if (s < L + R * PI / 2) { const a = (s - L) / R; z = z0 - Math.sin(a) * R; y = R - Math.cos(a) * R; } else { z = z0 - R; y = R + (s - L - R * PI / 2); }
-    p.setXYZ(i, p.getX(i), y, z); }
-  g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: grid, roughness: .75, envMapIntensity: .35})); m.receiveShadow = true; m.name = 'studio'; scene.add(m); }
+    p.setXYZ(i, p.getX(i) + 36, y, z); }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: grid, roughness: .75, envMapIntensity: .35})); m.receiveShadow = true; m.name = 'studio'; scene.add(m); studio = m; }
 
 /* ---------- beg sekolah ---------- */
 const beg = new THREE.Group(); beg.name = 'beg'; scene.add(beg);
@@ -103,46 +131,165 @@ const NK = 150, RK = rng(11), KW = ['#FFCB05', '#E8304C', '#ffffff', '#12BC5E', 
 const KF = new THREE.InstancedMesh(new THREE.BoxGeometry(.15, .09, .015), new THREE.MeshStandardMaterial({roughness: .5}), NK); KF.frustumCulled = false; KF.name = 'konfeti'; scene.add(KF);
 const KD = Array.from({length: NK}, (_, i) => { KF.setColorAt(i, KW[i % 6]); const a = RK() * 6.28, v = 1 + RK() * 3.4; return {vx: Math.cos(a) * v, vz: Math.sin(a) * v * .7, vy: 7 + RK() * 6, r: RK() * 9, w: 3 + RK() * 6, j: RK() * 6}; });
 const mm = new THREE.Matrix4(), qq = new THREE.Quaternion(), ee = new THREE.Euler(), s1 = V(1, 1, 1), pp = V(0, 0, 0);
-function konfeti(t, t0) { KD.forEach((d, i) => { const u = t - t0; if (u <= 0) { mm.makeScale(0, 0, 0); } else { const k = 1.5, e = (1 - Math.exp(-k * u)) / k;
-    const y = 3.3 + (d.vy + 2) * e - 2.0 * u + 0; pp.set(d.vx * e * 1.6 + Math.sin(u * 2 + d.j) * .2, Math.max(.03, y), d.vz * e * 1.6 + .3); ee.set(d.r + u * d.w, d.j, d.r * 2 + u * d.w * .6); if (y < .03) ee.set(PI / 2, 0, d.j); qq.setFromEuler(ee); mm.compose(pp, qq, s1); } KF.setMatrixAt(i, mm); }); KF.instanceMatrix.needsUpdate = true; }
+function konfeti(t, t0, X = 0) { KD.forEach((d, i) => { const u = t - t0; if (u <= 0) { mm.makeScale(0, 0, 0); } else { const k = 1.5, e = (1 - Math.exp(-k * u)) / k;
+    const y = 3.3 + (d.vy + 2) * e - 2.0 * u + 0; pp.set(X + d.vx * e * 1.6 + Math.sin(u * 2 + d.j) * .2, Math.max(.03, y), d.vz * e * 1.6 + .3); ee.set(d.r + u * d.w, d.j, d.r * 2 + u * d.w * .6); if (y < .03) ee.set(PI / 2, 0, d.j); qq.setFromEuler(ee); mm.compose(pp, qq, s1); } KF.setMatrixAt(i, mm); }); KF.instanceMatrix.needsUpdate = true; }
 
 /* ---------- kelopak hijau kabur di depan lensa (dari poster) ---------- */
 const DX = $('#daun').getContext('2d');
 const kelopak = kanvas(700, 700); { const x = kelopak.getContext('2d'); x.filter = 'blur(16px)'; for (let i = 0; i < 6; i++) { x.save(); x.translate(350, 350); x.rotate(i * PI / 3); const g = x.createLinearGradient(0, 0, 0, -280); g.addColorStop(0, '#5FB52A'); g.addColorStop(1, '#C9E86A'); x.fillStyle = g; x.beginPath(); x.ellipse(0, -160, 62, 135, 0, 0, 7); x.fill(); x.restore(); } }
-function daun(t) { DX.clearRect(0, 0, W, H); [[-90, 1390, .85, .1, 0], [1120, 230, .8, -.12, 2]].forEach(([x, y, s, w, b]) => { DX.save(); DX.globalAlpha = .92; DX.translate(x + nz(t * .5, b + 3) * 26, y + nz(t * .4, b + 9) * 34 - t * 6); DX.rotate(b + t * w); DX.scale(s, s); DX.drawImage(kelopak, -350, -350); DX.restore(); }); }
+function daun(t) { DX.clearRect(0, 0, W, H); [[-175, 1390, .85, .1, 0], [1120, 230, .8, -.12, 2]].forEach(([x, y, s, w, b]) => { DX.save(); DX.globalAlpha = .92; DX.translate(x + nz(t * .5, b + 3) * 26, y + nz(t * .4, b + 9) * 34 - t * 6); DX.rotate(b + t * w); DX.scale(s, s); DX.drawImage(kelopak, -350, -350); DX.restore(); }); }
 
 /* gerak jatuh beg: jatuh → himpit → lantun → tenang */
 function gerakBeg(t) { const j = T.jatuh; if (t < j) { const k = t / j; return {y: 4.3 * (1 - k * k) , sq: 1 + .06 * k, r: .32 * (1 - k)}; }
   const u = t - j, h = .42; let y = 0; if (u < h) y = 4 * .75 * (u / h) * (1 - u / h); else if (u < h + .24) { const v = (u - h) / .24; y = 4 * .16 * v * (1 - v); }
   return {y, sq: 1 - .26 * Math.exp(-7 * u) * Math.cos(u * 17), r: -.05 * Math.exp(-4 * u) * Math.sin(u * 14)}; }
 
+/* ================= SET 2–7: setiap set duduk 12 unit ke kanan ================= */
+const LEBAR = 8.6, SET = [null]; for (let i = 0; i < 7; i++) { const g = new THREE.Group(); g.position.x = i * LEBAR; g.name = 'set' + (i + 1); scene.add(g); SET.push(g); }
+const muncul = (o, t, a, s = 1, d = .5) => { const k = seg(t, a, a + d); o.visible = k > 0; if (k > 0) o.scale.setScalar(s * Math.max(.01, E.back(k))); return k; };
+const jatuhKe = (t, a, y, tinggi = 6, d = .34) => { if (t < a) return y + tinggi; const k = Math.min(1, (t - a) / d); if (k < 1) return y + tinggi * (1 - k * k); const u = t - a - d; return y + (u < .22 ? 2.2 * u * (1 - u / .22) : 0); };
+
+/* wajah kartun ringkas untuk kelas online */
+function wajah(x, cx, cy, r, o, t) { x.save(); x.translate(cx, cy + Math.sin(t * 3 + o.f) * r * .05); x.rotate(Math.sin(t * 1.7 + o.f) * .05);
+  x.fillStyle = o.baju; x.beginPath(); x.ellipse(0, r * 1.55, r * 1.25, r * .8, 0, 0, 7); x.fill();
+  if (o.tudung) { x.fillStyle = o.tudung; x.beginPath(); x.ellipse(0, r * .12, r * 1.2, r * 1.32, 0, 0, 7); x.fill(); x.beginPath(); x.ellipse(0, r * 1.2, r * 1.05, r * .6, 0, 0, 7); x.fill(); }
+  else { x.fillStyle = '#2A1B18'; x.beginPath(); x.ellipse(0, -r * .22, r * 1.06, r * 1.0, 0, 0, 7); x.fill(); }
+  x.fillStyle = '#F6C9A2'; x.beginPath(); x.ellipse(0, r * .08, r * .88, r * .92, 0, 0, 7); x.fill();
+  if (!o.tudung) { x.fillStyle = '#2A1B18'; x.beginPath(); x.ellipse(-r * .15, -r * .72, r * .8, r * .36, -.15, 0, 7); x.fill(); }
+  const kelip = ((t + o.f) % 2.7) < .12 ? .15 : 1; x.fillStyle = '#23202E'; [-1, 1].forEach(s => { x.beginPath(); x.ellipse(s * r * .34, r * .05, r * .11, r * .15 * kelip, 0, 0, 7); x.fill(); });
+  x.fillStyle = 'rgba(255,110,110,.35)'; [-1, 1].forEach(s => { x.beginPath(); x.arc(s * r * .55, r * .34, r * .15, 0, 7); x.fill(); });
+  x.fillStyle = '#A32C3A'; x.beginPath(); x.ellipse(0, r * .42, r * .26, r * (.1 + .1 * Math.abs(Math.sin(t * (o.cakap ? 9 : 2) + o.f))), 0, 0, PI); x.fill();
+  if (o.cermin) { x.strokeStyle = '#222'; x.lineWidth = r * .07; [-1, 1].forEach(s => { x.beginPath(); x.arc(s * r * .34, r * .05, r * .25, 0, 7); x.stroke(); }); x.beginPath(); x.moveTo(-r * .1, r * .05); x.lineTo(r * .1, r * .05); x.stroke(); }
+  x.restore(); }
+const ORANG = [{baju: '#2F6FE8', f: 0, cermin: 1, cakap: 1, bg: '#FFE39A'}, {baju: '#fff', tudung: '#FFB7C6', f: 1.3, bg: '#BFE6FF'}, {baju: '#E8304C', f: 2.4, bg: '#CFF3D2'}, {baju: '#fff', tudung: '#8AC6FF', f: 3.9, bg: '#FFD5E4'}];
+/* skrin kelas; rakam = 0 live, 1 rakaman */
+function skrinKelas(x, w, h, t, rakam) { x.fillStyle = '#131A33'; x.fillRect(0, 0, w, h); const g = 12, bw = (w - g * 3) / 2, bh = (h - 84 - g * 3) / 2;
+  ORANG.forEach((o, i) => { const X = g + (i % 2) * (bw + g), Y = g + (i > 1) * (bh + g); x.save(); x.beginPath(); x.rect(X, Y, bw, bh); x.clip(); x.fillStyle = o.bg; x.fillRect(X, Y, bw, bh);
+    if (!i) { x.fillStyle = '#1C7A4E'; x.fillRect(X + bw * .56, Y + 26, bw * .4, bh * .52); x.fillStyle = '#fff'; x.font = "54px 'Lilita One'"; x.textAlign = 'center'; x.fillText('1+2=3', X + bw * .76, Y + bh * .38); }
+    wajah(x, X + bw * (i ? .5 : .3), Y + bh * .5, bh * .27, o, rakam ? 1.05 : t); x.restore(); if (!i) { x.strokeStyle = '#FFCB05'; x.lineWidth = 8; x.strokeRect(X + 4, Y + 4, bw - 8, bh - 8); } });
+  const by = h - 78; x.textAlign = 'left';
+  if (!rakam) { x.fillStyle = Math.sin(t * 6) > -.4 ? '#FF2E4C' : '#A01F35'; x.beginPath(); x.arc(46, by + 38, 15, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = "800 40px 'Poppins'"; x.fillText('LIVE', 74, by + 52); ['#3B4670', '#3B4670', '#12BC5E'].forEach((c, i) => { x.fillStyle = c; x.beginPath(); x.arc(w / 2 - 20 + i * 76, by + 38, 28, 0, 7); x.fill(); }); x.fillStyle = '#FF2E4C'; x.fillRect(w - 170, by + 12, 140, 52); }
+  else { x.fillStyle = 'rgba(8,12,40,.45)'; x.fillRect(0, 0, w, h - 84); x.fillStyle = '#465180'; x.fillRect(40, by + 30, w - 80, 16); const k = .12 + seg(t, T.rakam + .5, T.rakam + 4) * .6; x.fillStyle = '#FF2E4C'; x.fillRect(40, by + 30, (w - 80) * k, 16); x.beginPath(); x.arc(40 + (w - 80) * k, by + 38, 18, 0, 7); x.fill(); } }
+const skrinBaharu = (w, h) => { const c = kanvas(w, h), t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return {c, x: c.getContext('2d'), t, m: new THREE.MeshBasicMaterial({map: t})}; };
+const bulatKotak = (x, X, Y, w, h, r) => { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); };
+const tulis = (x, s, X, Y, font, warna, garis, tebal = 20) => { x.font = font; x.lineJoin = 'round'; if (garis) { x.strokeStyle = garis; x.lineWidth = tebal; x.strokeText(s, X, Y); } x.fillStyle = warna; x.fillText(s, X, Y); };
+const perak = bahan('#D5DCEC', {roughness: .3, envMapIntensity: .9}), BG = {};
+
+function bintang(m, s = 1) { const sh = new THREE.Shape(); for (let i = 0; i < 10; i++) { const r = i % 2 ? .24 : .5, a = PI / 2 + i * PI / 5; sh[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); } sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, {depth: .1, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, bevelSegments: 4}); const o = jala(g, m); o.scale.setScalar(s); const w = new THREE.Group(); w.add(o); return w; }
+function kelalang() { const g = new THREE.Group(), v = a => a.map(q => new THREE.Vector2(...q)); jala(new THREE.LatheGeometry(v([[0, 0], [.72, 0], [.8, .1], [.74, .26], [.26, 1.05], [.24, 1.5], [.34, 1.56]]), 32), new THREE.MeshStandardMaterial({color: C('#DDF1FF'), transparent: true, opacity: .42, roughness: .08, side: THREE.DoubleSide, envMapIntensity: 1.2}), g).castShadow = false;
+  jala(new THREE.LatheGeometry(v([[0, .04], [.68, .04], [.73, .13], [.68, .26], [.43, .66], [0, .66]]), 32), B.ungu, g); [[.1, .9, .1], [-.08, 1.25, .07], [.05, 1.75, .11]].forEach(q => jala(new THREE.SphereGeometry(q[2], 14, 10), B.pink, g, q[0], q[1], 0)); g.children.forEach(o => o.position.y -= .8); return g; }
+
+function binaSet() {
+  /* --- 2: laptop + rumah --- */ { const g = SET[2];
+    const b1 = jala(kotak(5.0, .5, 3.4, .1, .06), B.merah, g, 0, .25, 0), b2 = jala(kotak(4.8, .34, 3.2, .08, .05), B.kuning, g, .1, .68, 0); b2.rotation.y = .05;
+    const l = new THREE.Group(); l.position.set(0, .87, -.1); g.add(l); const d = jala(kotak(4.5, 2.9, .2, .22, .08), perak, l, 0, .1, .2); d.rotation.x = -PI / 2;
+    const kk = plat(3.9, 1.35, tekstur(780, 270, (x, w, h) => { x.fillStyle = '#222B4A'; bulatKotak(x, 0, 0, w, h, 20); x.fill(); x.fillStyle = '#4B5A8C'; for (let r = 0; r < 4; r++) for (let c = 0; c < 13; c++) x.fillRect(14 + c * 58, 14 + r * 62, 48, 52); }), l, 0, .21, -.1); kk.rotation.x = -PI / 2;
+    const tp = plat(1.3, .6, tekstur(64, 32, (x, w, h) => { x.fillStyle = '#AEBAD6'; x.fillRect(0, 0, w, h); }), l, 0, .21, 1.05); tp.rotation.x = -PI / 2;
+    const s = new THREE.Group(); s.position.set(0, .2, -1.2); l.add(s); jala(kotak(4.5, 2.95, .16, .2, .07), perak, s, 0, 1.5, 0); BG.s2 = skrinBaharu(1000, 640); const pl = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.66), BG.s2.m); pl.position.set(0, 1.5, .085); s.add(pl);
+    BG.lid = s; BG.laptop = [b1, b2, l];
+    const r = new THREE.Group(); r.position.set(1.7, 0, -3.3); g.add(r); jala(kotak(3.0, 2.9, 2.2, .12, .08), B.putih, r, 0, 1.45, 0); const at = new THREE.Shape(); at.moveTo(-1.95, 0); at.lineTo(0, 1.6); at.lineTo(1.95, 0); at.closePath(); const ag = new THREE.ExtrudeGeometry(at, {depth: 2.4, bevelEnabled: true, bevelSize: .1, bevelThickness: .1, bevelSegments: 3}); ag.translate(0, 0, -1.2); jala(ag, B.merah, r, 0, 2.95, 0); jala(kotak(.5, 1.2, .5, .06, .05), B.jingga, r, 1.05, 4.0, -.2);
+    [-.75, .75].forEach(X => { jala(kotak(.8, .8, .12, .08, .04), B.kuning, r, X, 1.9, 1.12); }); BG.rumah = r;
+    BG.ap2 = epal(); BG.ap2.position.set(-2.35, .5, 2.4); g.add(BG.ap2); }
+  /* --- 3: jadual --- */ { const g = SET[3], D = [['ISNIN', 'BAHASA', 'MELAYU', '#1465F0', () => buku(B.biru, 'BM'), .5], ['SELASA', 'MATEMATIK', '', '#E1304A', () => { const q = new THREE.Group(), a = kubus('1', B.merah), b = kubus('2', B.kuning), c = kubus('3', B.biru); a.position.set(-.55, -.5, 0); b.position.set(.6, -.5, .1); c.position.set(0, .52, 0); a.rotation.y = .3; b.rotation.y = -.3; q.add(a, b, c); return q; }, .38], ['RABU', 'SAINS', '', '#7A3DF0', kelalang, .62], ['KHAMIS', 'BAHASA', 'INGGERIS', '#0FAE55', () => { const q = new THREE.Group(); [['A', B.merah, -.95, -.1], ['B', B.kuning, 0, .25], ['C', B.hijau, .95, -.1]].forEach(a => { const o = kubus(a[0], a[1]); o.scale.setScalar(.85); o.position.set(a[2], a[3], 0); o.rotation.y = a[2] * -.3; q.add(o); }); return q; }, .42]];
+    BG.kad = D.map((d, i) => { const k = new THREE.Group(); k.position.set(-.25, 4.72 - i * 1.27, 0); g.add(k); jala(kotak(5.5, 1.14, .26, .24, .08), B.putih, k); jala(kotak(1.95, 1.14, .34, .24, .08), bahan(d[3]), k, -1.78, 0, .02);
+      plat(1.85, 1.0, tekstur(462, 250, (x, w, h) => { x.textAlign = 'center'; x.textBaseline = 'middle'; tulis(x, d[0], w / 2, h / 2 + 6, "104px 'Lilita One'", '#fff'); }), k, -1.78, 0, .195);
+      plat(2.5, 1.0, tekstur(625, 250, (x, w, h) => { x.textBaseline = 'middle'; x.textAlign = 'left'; if (d[2]) { tulis(x, d[1], 10, 76, "92px 'Lilita One'", '#0B1B5E'); tulis(x, d[2], 10, 172, "92px 'Lilita One'", d[3]); } else tulis(x, d[1], 10, h / 2 + 4, "90px 'Lilita One'", d[3]); }), k, .5, 0, .135);
+      const ik = new THREE.Group(); ik.add(d[4]()); ik.position.set(2.24, .08, .65); k.add(ik); k.ik = ik; k.is = d[5]; return k; }); }
+  /* --- 4: jam + kalendar --- */ { const g = SET[4], j = new THREE.Group(); g.add(j); BG.jam = j; const bd = jala(new THREE.CylinderGeometry(1.75, 1.75, .9, 48).rotateX(PI / 2), B.kuning, j); jala(new THREE.TorusGeometry(1.7, .2, 16, 60), B.kuning, j, 0, 0, .45);
+    const mk2 = new THREE.Mesh(new THREE.CircleGeometry(1.56, 60), new THREE.MeshStandardMaterial({roughness: .5, envMapIntensity: .3, map: tekstur(640, 640, (x, w, h) => { x.fillStyle = '#FFFDF4'; x.fillRect(0, 0, w, h); x.translate(w / 2, h / 2); x.textAlign = 'center'; x.textBaseline = 'middle'; for (let i = 1; i <= 12; i++) { const a = i * PI / 6; tulis(x, i, Math.sin(a) * 245, -Math.cos(a) * 245 + 4, "78px 'Lilita One'", i === 8 || i === 9 ? '#E1304A' : '#0B1B5E'); } })})); mk2.position.z = .47; j.add(mk2);
+    const jr = (w, h, m, z) => { const q = new THREE.Group(); const o = jala(kotak(w, h, .08, .05, .03), m, q, 0, h / 2 - .15, 0); q.position.z = z; j.add(q); return q; }; BG.jm = jr(.2, .95, B.hitam, .55); BG.mn = jr(.14, 1.35, B.merah, .63); jala(new THREE.CylinderGeometry(.16, .16, .16, 20).rotateX(PI / 2), B.hitam, j, 0, 0, .68);
+    [-1, 1].forEach(s => { const l = jala(new THREE.SphereGeometry(.62, 28, 14, 0, 6.3, 0, PI / 2), B.merah, j, s * 1.12, 1.62, 0); l.rotation.z = -s * .6; const kk = jala(new THREE.CylinderGeometry(.12, .16, .8, 12), B.jingga, j, s * 1.05, -1.75, 0); kk.rotation.z = s * .45; }); BG.pk = jala(kotak(.16, .75, .16, .05, .03), perak, j, 0, 2.05, 0);
+    const kl = new THREE.Group(); g.add(kl); BG.kal = kl; jala(kotak(2.5, 2.8, .3, .2, .08), B.putih, kl); jala(kotak(2.5, .85, .36, .2, .08), B.merah, kl, 0, 1.0, .01); [-.7, .7].forEach(X => jala(new THREE.TorusGeometry(.17, .05, 10, 24), perak, kl, X, 1.45, .05));
+    plat(2.3, .75, tekstur(460, 150, (x, w, h) => { x.textAlign = 'center'; x.textBaseline = 'middle'; tulis(x, 'JANUARI', w / 2, h / 2 + 6, "92px 'Lilita One'", '#fff'); }), kl, 0, .98, .2); plat(2.3, 1.8, tekstur(460, 360, (x, w, h) => { x.textAlign = 'center'; x.textBaseline = 'middle'; tulis(x, '4', w / 2, 150, "270px 'Lilita One'", '#1465F0'); tulis(x, 'ISNIN', w / 2, 322, "64px 'Lilita One'", '#0B1B5E'); }), kl, 0, -.42, .16);
+    const bl = new THREE.Group(); const sm = new THREE.Shape(); sm.absarc(0, 0, 1, PI * .32, PI * 1.68, false); sm.absarc(.52, 0, .86, PI * 1.6, PI * .4, true); jala(new THREE.ExtrudeGeometry(sm, {depth: .2, bevelEnabled: true, bevelSize: .06, bevelThickness: .06, curveSegments: 40}), bahan('#FFE27A', {emissive: C('#FFC93A'), emissiveIntensity: .5}), bl); g.add(bl); BG.bulan = bl; const rr = rng(4);
+    BG.bin = Array.from({length: 16}, (_, i) => { const b = bintang(bahan('#FFF0A8', {emissive: C('#FFD860'), emissiveIntensity: .7}), .3 + rr() * .35); b.position.set(rr() * 11 - 5.5, 4 + rr() * 6.5, -4 - rr() * 3); b.traverse(o => { o.castShadow = false; }); g.add(b); return b; }); }
+  /* --- 5: skrin live → rakaman → modul --- */ { const g = SET[5], m = new THREE.Group(); g.add(m); BG.mon = m; jala(kotak(5.3, 3.5, .3, .25, .09), B.hitam, m, 0, 3.05, 0); BG.s5 = skrinBaharu(1000, 640); const pl = new THREE.Mesh(new THREE.PlaneGeometry(4.95, 3.16), BG.s5.m); pl.position.set(0, 3.05, .155); m.add(pl); jala(kotak(.7, 1.3, .3, .1, .06), perak, m, 0, .8, -.15); jala(kotak(2.4, .2, 1.4, .1, .06), perak, m, 0, .1, 0);
+    const mn = new THREE.Group(); jala(new THREE.CylinderGeometry(.95, .95, .3, 48).rotateX(PI / 2), B.merah, mn); jala(new THREE.TorusGeometry(.93, .12, 14, 48), B.putih, mn, 0, 0, .1); const sg = new THREE.Shape(); sg.moveTo(-.28, -.42); sg.lineTo(.5, 0); sg.lineTo(-.28, .42); sg.closePath(); jala(new THREE.ExtrudeGeometry(sg, {depth: .12, bevelEnabled: true, bevelSize: .06, bevelThickness: .05, bevelSegments: 3}), B.putih, mn, 0, 0, .15); g.add(mn); BG.main = mn;
+    BG.mod = [[B.biru, 'MODUL BM'], [B.merah, 'MODUL MATEMATIK'], [B.ungu, 'MODUL SAINS'], [B.hijau, 'MODUL BI']].map((q, i) => { const b = new THREE.Group(); jala(kotak(2.9, .46, 1.9, .08, .05), q[0], b); jala(new THREE.BoxGeometry(2.7, .32, 1.86), B.kertas, b, .13, 0, .03); jala(kotak(2.9, .09, 1.96, .03, .03), q[0], b, 0, .2, .02); plat(2.5, .3, tekstur(750, 90, (x, w, h) => { x.fillStyle = 'rgba(255,255,255,.96)'; bulatKotak(x, 4, 4, w - 8, h - 8, 26); x.fill(); x.textAlign = 'center'; x.textBaseline = 'middle'; tulis(x, q[1], w / 2, h / 2 + 4, "66px 'Lilita One'", '#0B1B5E'); }), b, 0, 0, 1.0); g.add(b); b.rotation.y = [.08, -.1, .05, -.05][i]; return b; });
+    BG.pn = pensel(B.kuning); g.add(BG.pn); }
+  /* --- 6: harga --- */ { const g = SET[6], h = new THREE.Group(); g.add(h); BG.hrg = h; jala(kotak(5.7, 3.3, .5, .6, .14), B.merah, h); plat(5.4, 3.0, tekstur(1080, 600, (x, w, H2) => { x.setLineDash([38, 24]); x.lineWidth = 10; x.strokeStyle = '#fff'; bulatKotak(x, 16, 16, w - 32, H2 - 32, 90); x.stroke(); x.setLineDash([]); x.textAlign = 'center'; x.textBaseline = 'middle'; x.save(); x.shadowColor = 'rgba(80,0,20,.55)'; x.shadowOffsetY = 16; tulis(x, 'RM99', w / 2, H2 / 2 + 22, "390px 'Lilita One'", '#fff'); x.restore(); }), h, 0, 0, .27);
+    const pil = (s, w) => { const q = new THREE.Group(); jala(kotak(w, .95, .4, .45, .1), B.sisi, q); plat(w * .94, .85, tekstur(w * 200 | 0, 170, (x, W2, H2) => { x.textAlign = 'center'; x.textBaseline = 'middle'; tulis(x, s, W2 / 2, H2 / 2 + 8, "142px 'Lilita One'", '#0B1B5E'); }), q, 0, 0, .215); g.add(q); return q; }; BG.p4 = pil('4 SUBJEK', 3.2); BG.p4.traverse(o => { o.castShadow = false; }); BG.pS = pil('SAHAJA', 2.8);
+    BG.em = [buku(B.biru, 'BM'), kubus('1', B.merah), kelalang(), buku(B.hijau, 'BI')].map((o, i) => { g.add(o); o.s = [.68, 1.0, .85, .68][i]; return o; }); BG.bt = Array.from({length: 7}, (_, i) => { const b = bintang(B.kuning, .75); g.add(b); return b; }); }
+  /* --- 7: telefon --- */ { const g = SET[7], p = new THREE.Group(); g.add(p); BG.tel = p; jala(kotak(2.95, 5.3, .36, .42, .12), B.hitam, p); BG.s7 = skrinBaharu(540, 1000); const pl = new THREE.Mesh(new THREE.PlaneGeometry(2.66, 4.92), BG.s7.m); pl.position.z = .19; p.add(pl);
+    const tp = new THREE.Mesh(new THREE.TorusGeometry(.3, .05, 10, 40), new THREE.MeshBasicMaterial({color: C('#ffffff'), transparent: true})); g.add(tp); BG.riak = tp; const jr = jala(new THREE.SphereGeometry(.24, 24, 16), B.putih, g); BG.jari = jr;
+    const bb = new THREE.Group(); jala(new THREE.SphereGeometry(.8, 36, 24), B.hijau, bb).scale.set(1.15, .95, .6); const ek = jala(new THREE.ConeGeometry(.26, .6, 16), B.hijau, bb, -.55, -.72, 0); ek.rotation.z = 2.6; [-.38, 0, .38].forEach(X => jala(new THREE.SphereGeometry(.12, 16, 12), B.putih, bb, X, 0, .46)); g.add(bb); BG.belon = bb; BG.bk7 = buku(B.biru, 'BM'); g.add(BG.bk7); BG.ep7 = epal(); g.add(BG.ep7); BG.kb7 = kubus('1', B.kuning); g.add(BG.kb7); }
+}
+function skrinChat(x, w, h, t) { x.fillStyle = '#EAF6EC'; x.fillRect(0, 0, w, h); x.fillStyle = '#0E9A4A'; x.fillRect(0, 0, w, 150); x.fillStyle = '#FFCB05'; x.beginPath(); x.arc(74, 92, 40, 0, 7); x.fill(); x.textAlign = 'center'; tulis(x, 'F', 74, 110, "52px 'Lilita One'", '#0B1B5E'); x.textAlign = 'left'; tulis(x, 'FlyCilik Tahun 1', 130, 108, "800 38px 'Poppins'", '#fff');
+  const gel = (Y, H2, kanan, teks, a) => { const k = E.back(seg(t, a, a + .3)); if (t < a) return; x.save(); const W2 = 420, X = kanan ? w - W2 - 24 : 24; x.translate(kanan ? w - 24 : 24, Y + H2); x.scale(k, k); x.translate(-(kanan ? w - 24 : 24), -(Y + H2)); x.fillStyle = kanan ? '#C9F5B8' : '#fff'; bulatKotak(x, X, Y, W2, H2, 30); x.fill(); teks.forEach((s, i) => tulis(x, s, X + 28, Y + 58 + i * 50, "700 38px 'Poppins'", '#1A2140')); x.restore(); };
+  gel(200, 150, true, ['Hai, saya nak', 'daftar Tahun 1'], T.telefon + .75); gel(385, 100, false, ['Boleh! 😊'], T.telefon + 1.5);
+  x.fillStyle = '#12BC5E'; const tk = 1 - .07 * Math.exp(-Math.pow((t - T.nombor) * 7, 2)); x.save(); x.translate(w / 2, 850); x.scale(tk, tk); bulatKotak(x, -220, -65, 440, 130, 65); x.fill(); x.textAlign = 'center'; tulis(x, 'WhatsApp', 0, 22, "66px 'Lilita One'", '#fff'); x.restore(); }
+
+/* kamera setiap set: [sudut, jarak, tinggi, titik pandang y] */
+const MULA = [0, ...WAKTU.p, WAKTU.dur];
+function kam(i, t) { const u = E.s(clamp((t - MULA[i - 1]) / (MULA[i] - MULA[i - 1]), 0, 1)), L = (a, b) => lerp(a, b, u);
+  if (i === 1) { const m = E.out(seg(t, .3, 1.3)), n = E.s(seg(t, 1.3, 5.2)); return [lerp(lerp(-.34, .1, m), -.1, n), lerp(lerp(12.5, 20.4, m), 19, n), lerp(1.6, 5.2, m), lerp(4.0, 3.3, m)]; }
+  return [null, null, [L(-.26, .16), L(19.4, 17.8), L(5.4, 4.6), 2.65], [L(.16, -.12), L(18.4, 17.4), L(4.4, 3.8), 3.15], [L(-.2, .16), L(18.6, 17), L(2.4, 3.6), 3.35], [L(.2, -.16), L(19.6, 18.2), L(4.8, 4.2), 2.6], [L(-.2, .14), L(18, 16), L(3.4, 3.8), 3.3], [L(.2, -.1), L(18.4, 17), L(3.6, 3.9), 3.0]][i]; }
+const hentak = (t, a, k) => t > a ? k * Math.exp(-7 * (t - a)) : 0;
+
 const SCENE = {
-  dur: T.dur, babak1: 5.2, kulit: 3,
-  muat: () => Promise.all([document.fonts.load("200px 'Lilita One'"), document.fonts.load("800 60px 'Poppins'")]).then(binaBarang),
-  sub: {font: "800 66px 'Poppins'", aksen: '#FFCB05', y: .815, maks: 3, kunci: ['yakin!', '1?', 'Tahun'], bayang: '0 4px 0 #0B1B5E,0 0 20px rgba(4,16,80,.9),0 0 6px rgba(4,16,80,.9)'},
-  /* masa contoh sahaja; diganti kata.js selepas suara dijana */
-  kata: [['Anak', .5], ['masuk', .8], ['Tahun', 1.1], ['1?', 1.45], ['Jom,', 2.3], ['bantu', 2.65], ['dia', 2.95], ['mula', 3.15], ['dengan', 3.45], ['yakin!', 3.75]].map(([w, a]) => ({w, t0: a, t1: a + .3})),
-  audio: {vo: [], sfx: [], music: null},
+  dur: T.dur, babak1: 5, kulit: 33.6,
+  muat: () => Promise.all([document.fonts.load("200px 'Lilita One'"), document.fonts.load("800 60px 'Poppins'"), document.fonts.load("700 60px 'Poppins'")]).then(() => { binaBarang(); binaSet(); }),
+  sub: {font: "800 68px 'Poppins'", aksen: '#FFCB05', y: .822, maks: 3, kunci: ['yakin!', '1?', 'FlyCilik', 'online,', 'rumah.', 'Melayu.', 'Matematik.', 'Sains.', 'Inggeris.', '8', '9', 'Januari!', 'live', 'Zoom.', 'Rakaman', 'Modul', 'latihan', 'RM99', 'WhatsApp', 'sekarang.'], bayang: '0 4px 0 #0B1B5E,0 0 20px rgba(4,16,80,.9),0 0 6px rgba(4,16,80,.9)'},
+  audio: {vo: [1, 2, 3, 4, 5, 6, 7].map(n => ({src: `assets/audio/vo${n}.mp3`, at: VO[n], teks: '-'})), music: null,
+    sfx: [['whoosh', .05, .3], ['gedebuk', T.jatuh, .55], ['pop', T.buka + .1, .3], ...WAKTU.p.map(p => ['whoosh', p - .3, .38]), ['ting', T.online + .7, .16], ['pop', T.hari[0] - .06, .3], ['pop', T.hari[1] - .08, .3], ['pop', T.hari[2] - .08, .3], ['pop', T.hari[3] - .08, .3], ['jam', T.mula - .3, .16], ['ketik', T.rakam - .1, .35], ['gedebuk', T.modul + .3, .22], ['harga', T.harga - .02, .42], ['ketik', T.nombor, .4], ['whoosh', T.poster - .1, .4], ['kilau', T.poster + .45, .38]].map(([n, at, vol]) => ({src: `assets/audio/sfx-${n}.mp3`, at, vol}))},
   build(tl) {
+    const masuk = (q, a, r = -4) => tl.fromTo(q, {opacity: 0, scale: 1.9, rotation: r + 9}, {opacity: 1, scale: 1, rotation: r, duration: .28, ease: 'power3.in', immediateRender: false}, a - .1), keluar = (q, a) => tl.to(q, {opacity: 0, x: -700, duration: .24, ease: 'power2.in'}, a);
     tl.fromTo('#a1', {opacity: 0, y: -120, rotation: -9, scale: .7}, {opacity: 1, y: 0, rotation: -4, scale: 1, duration: .38, ease: 'back.out(2)'}, T.a1);
     tl.fromTo('#a2', {opacity: 0, scale: 2.4, rotation: 6}, {opacity: 1, scale: 1, rotation: -4, duration: .26, ease: 'power3.in'}, T.a2 - .26);
-    tl.to('#a2', {scale: 1.07, duration: .1, yoyo: true, repeat: 1, ease: 'sine.inOut'}, T.a2);
-    tl.to('#a2', {rotation: -2, scale: 1.03, duration: 3, ease: 'sine.inOut'}, T.a2 + .3);
+    tl.to('#a2', {scale: 1.07, duration: .1, yoyo: true, repeat: 1, ease: 'sine.inOut'}, T.a2); tl.to('#a2', {rotation: -2, scale: 1.03, duration: 3, ease: 'sine.inOut'}, T.a2 + .3);
+    keluar(['#a1', '#a2'], T.p[0] - .2);
+    tl.fromTo('#tajuk', {opacity: 0, scale: .3, rotation: -16}, {opacity: 1, scale: 1, rotation: 0, duration: .5, ease: 'back.out(1.8)'}, 5.65); tl.to('#tajuk', {scale: 1.05, duration: 4, ease: 'sine.inOut'}, 6.2);
+    tl.fromTo('#pilOn', {opacity: 0, scaleX: .2}, {opacity: 1, scaleX: 1, duration: .35, ease: 'back.out(2)'}, T.online); keluar(['#tajuk', '#pilOn'], T.p[1] - .22);
+    masuk('#c1', T.p[1] + .28, -2); keluar('#c1', T.p[2] - .22);
+    masuk('#d1', T.lapan - .35, -3); masuk('#d2', T.sembilan + .5, -3); tl.to(['#d1', '#d2'], {opacity: 0, y: -260, duration: .2, ease: 'power2.in'}, T.mula - .3); masuk('#d3', T.mula, -3); masuk('#d4', T.mula + .5, -3); keluar(['#d3', '#d4'], T.p[3] - .2);
+    [['#e1', T.live], ['#e2', T.rakam], ['#e3', T.modul]].forEach(([q, a]) => tl.fromTo(q, {opacity: 0, x: -260}, {opacity: 1, x: 0, duration: .36, ease: 'back.out(1.6)'}, a - .05)); keluar(['#e1', '#e2', '#e3'], T.p[4] - .2);
+    masuk('#g1', T.telefon + .25, -4); tl.to('#g1', {opacity: 0, y: -260, duration: .2, ease: 'power2.in'}, T.nombor - .35); masuk('#g2', T.nombor, -3); masuk('#g3', T.nombor + .22, -3); tl.to(['#g2', '#g3'], {opacity: 0, duration: .2}, T.poster - .1);
+    tl.to('#tirai', {opacity: 1, duration: .4}, T.poster - .1); tl.fromTo('#poster', {opacity: 1, y: 1700, rotation: 14, scale: .8}, {y: 0, rotation: 0, scale: 1, duration: .6, ease: 'back.out(1.25)', immediateRender: false}, T.poster); tl.to('#poster', {scale: 1.018, duration: 4.4, ease: 'sine.inOut'}, T.poster + .7);
+    tl.fromTo('#poster b', {x: -400}, {x: 1300, duration: 1, ease: 'sine.inOut'}, T.poster + 1.2); tl.fromTo('#poster b', {x: -400}, {x: 1300, duration: 1, ease: 'sine.inOut', immediateRender: false}, T.poster + 3.6);
+    tl.fromTo('#wa', {opacity: 0, scale: .3}, {opacity: 1, scale: 1, duration: .42, ease: 'back.out(1.9)'}, T.poster + .5); tl.to('#wa', {scale: 1.045, duration: .38, yoyo: true, repeat: 9, ease: 'sine.inOut'}, T.poster + 1.1);
   },
   frame(t) {
-    const g = gerakBeg(t); beg.position.set(0, g.y, 0); beg.scale.set(1 / Math.sqrt(g.sq), g.sq, 1 / Math.sqrt(g.sq)); beg.rotation.set(0, -.24 + .1 * Math.sin(t * .8) + (t < T.jatuh ? (T.jatuh - t) * 1.6 : 0), g.r);
-    tutup.rotation.x = -2.1 * E.pegas(seg(t, T.buka, T.buka + 1.1));
-    BARANG.forEach(b => { const a = T.buka + .06 + b.d, k = seg(t, a, a + .85), e = E.back(k), f = E.out(k); b.g.visible = k > 0;
-      const lantai = b.y < 1, bob = lantai ? 0 : nz(t * .55, b.i * 7 + 1) * .16 * k, y0 = 3.0;
-      const arc = Math.sin(PI * k) * (lantai ? 3.0 : 1.1), y = lantai ? lerp(y0, b.y, k * k) + arc : lerp(y0, b.y, e) + arc * .4;
-      b.g.position.set(lerp(0, b.x, f), y + bob, lerp(0, b.z, f)); b.g.scale.setScalar(b.s * lerp(.35, 1, E.out(seg(k, 0, .5))));
-      const p = (1 - f) * 5; b.g.rotation.set(b.r[0] + p * .8 + (lantai ? 0 : nz(t * .4, b.i + 20) * .12), b.r[1] + p + (lantai ? 0 : nz(t * .4, b.i + 40) * .3), b.r[2] + (lantai ? 0 : p * .3 + nz(t * .35, b.i + 60) * .1)); });
-    konfeti(t, T.buka + .05);
-    /* kamera: rapat dari bawah semasa jatuh, undur bila mendarat, kemudian menolak masuk */
-    const m = E.out(seg(t, .3, 1.3)), n = E.s(seg(t, 1.3, T.dur)), gg = Math.max(0, t - T.jatuh), gegar = t > T.jatuh ? .16 * Math.exp(-6 * gg) : 0;
-    const th = lerp(lerp(-.34, .1, m), -.1, n), R = lerp(lerp(12.5, 20.4, m), 19, n);
-    cam.position.set(Math.sin(th) * R + nz(t * 9, 1) * gegar, lerp(1.6, 5.2, m) + nz(t * .5, 5) * .12 + nz(t * 11, 2) * gegar, Math.cos(th) * R);
-    cam.lookAt(nz(t * .4, 8) * .06, lerp(4.0, 3.3, m), 0);
+    /* --- kamera: menyapu antara set --- */
+    let i = 1; while (i < 7 && t >= T.p[i - 1]) i++;
+    let k = kam(i, t), X = (i - 1) * LEBAR; const D = .3; const lihat = new Set([i]);
+    for (let j = 0; j < 6; j++) { const q = seg(t, T.p[j] - D, T.p[j] + D); if (q > 0 && q < 1) { const e = E.io(q), a = kam(j + 1, t), b = kam(j + 2, t); k = a.map((v, n) => lerp(v, b[n], e)); X = (j + e) * LEBAR; k[1] += Math.sin(PI * q) * 1.5; lihat.add(j + 1); lihat.add(j + 2); } }
+    const gg = hentak(t, T.jatuh, .16) + hentak(t, T.harga + .02, .22) + hentak(t, T.modul + .34, .06), [th, R, cy, ly] = k;
+    cam.position.set(X + Math.sin(th) * R + nz(t * 9, 1) * gg, cy + nz(t * .5, 5) * .12 + nz(t * 11, 2) * gg, Math.cos(th) * R); cam.lookAt(X + nz(t * .4, 8) * .06, ly, 0);
+    kunci.position.x = X - 6; kunci.target.position.x = X; tepi.position.x = X + 7;
+    const mlm = seg(t, 19.1, 19.9) * (1 - seg(t, 24.5, 25.0)); studio.material.color.setRGB(lerp(1, .2, mlm), lerp(1, .2, mlm), lerp(1, .5, mlm)); kunci.intensity = lerp(1.9, 1.35, mlm); studio.material.envMapIntensity = lerp(.35, .12, mlm); langit.intensity = lerp(.35, .28, mlm);
+    for (let n = 1; n <= 7; n++) SET[n].visible = lihat.has(n);
+    const s1 = lihat.has(1); beg.visible = s1;
+    /* --- 1 --- */
+    if (s1) { const g = gerakBeg(t); beg.position.set(0, g.y, 0); beg.scale.set(1 / Math.sqrt(g.sq), g.sq, 1 / Math.sqrt(g.sq)); beg.rotation.set(0, -.24 + .1 * Math.sin(t * .8) + (t < T.jatuh ? (T.jatuh - t) * 1.6 : 0), g.r); tutup.rotation.x = -2.1 * E.pegas(seg(t, T.buka, T.buka + 1.1)); }
+    BARANG.forEach(b => { const a = T.buka + .06 + b.d, k = seg(t, a, a + .85), e = E.back(k), f = E.out(k); b.g.visible = s1 && k > 0; if (!b.g.visible) return;
+      const lantai = b.y < 1, bob = lantai ? 0 : nz(t * .55, b.i * 7 + 1) * .16 * k, arc = Math.sin(PI * k) * (lantai ? 3.0 : 1.1), y = lantai ? lerp(3, b.y, k * k) + arc : lerp(3, b.y, e) + arc * .4;
+      b.g.position.set(lerp(0, b.x, f), y + bob, lerp(0, b.z, f)); b.g.scale.setScalar(b.s * lerp(.35, 1, E.out(seg(k, 0, .5)))); const p = (1 - f) * 5; b.g.rotation.set(b.r[0] + p * .8 + (lantai ? 0 : nz(t * .4, b.i + 20) * .12), b.r[1] + p + (lantai ? 0 : nz(t * .4, b.i + 40) * .3), b.r[2] + (lantai ? 0 : p * .3 + nz(t * .35, b.i + 60) * .1)); });
+    KF.visible = s1 || lihat.has(6) || t > T.poster - .1; if (t < 8) konfeti(t, T.buka + .05); else if (t < 36) konfeti(t, T.harga + .02, 5 * LEBAR); else konfeti(t, T.poster + .3, 6 * LEBAR);
+    /* --- 2 --- */
+    if (lihat.has(2)) { const a = T.laptop; BG.laptop.forEach((o, n) => { o.position.y = jatuhKe(t, a - .3 + n * .13, [.25, .68, .87][n], 7); }); BG.lid.rotation.x = lerp(PI / 2 - .04, -.22, E.pegas(seg(t, a + .4, a + 1.4))); skrinKelas(BG.s2.x, 1000, 640, t, 0); BG.s2.t.needsUpdate = true;
+      const r = muncul(BG.rumah, t, T.rumah - .5, .5, .55); BG.rumah.position.set(2.0, 0, 2.7); BG.rumah.rotation.y = -.35; BG.rumah.scale.y *= 1 + .15 * Math.sin(r * PI * 3) * (1 - r); muncul(BG.ap2, t, a + .9, .85); BG.ap2.position.set(-2.2, .48, 2.3); }
+    /* --- 3 --- */
+    if (lihat.has(3)) BG.kad.forEach((c, n) => { const a = T.hari[n], k = seg(t, a - .22, a + .3), z = E.back(k), akhir = n < 3 ? T.hari[n + 1] - .1 : T.p[2], on = E.s(seg(t, a, a + .25)) * (1 - E.s(seg(t, akhir - .1, akhir + .2))); c.visible = k > 0; c.position.x = -.14 + (1 - z) * (n % 2 ? 7 : -7); c.position.z = on * .45; c.scale.setScalar(1 + on * .015); c.rotation.set(0, (1 - z) * (n % 2 ? 1 : -1) * 1.2 + nz(t * .5, n + 3) * .05, nz(t * .4, n) * .012);
+      const q = E.back(seg(t, a + .22, a + .65)); c.ik.visible = q > 0; c.ik.scale.setScalar(Math.max(.01, c.is * q * (1 + on * .22))); c.ik.rotation.set(.12, Math.sin(t * 1.6 + n) * .35 + (1 - q) * 5, Math.sin(t * 2.1 + n) * .06); });
+    /* --- 4 --- */
+    if (lihat.has(4)) { const sl = E.io(seg(t, T.mula - .35, T.mula + .15)), j = BG.jam, ring = Math.max(0, 1 - Math.abs(t - T.mula + .05) / .55); j.position.set(lerp(0, -1.25, sl), 2.25 + jatuhKe(t, 19.05, 0, 0) + Math.abs(Math.sin(t * 16)) * .12 * ring, 0); j.scale.setScalar(lerp(1.12, .82, sl)); if (sl) j.position.y -= .45 * sl; j.rotation.set(0, lerp(-.25, .15, seg(t, 19, 24.8)) , Math.sin(t * 46) * .07 * ring); BG.pk.rotation.z = Math.sin(t * 60) * .5 * ring;
+      const jam = t < T.sembilan ? lerp(3, 8, E.out(seg(t, 19.1, T.lapan + .15))) : 8 + E.io(seg(t, T.sembilan, T.sembilan + .75)); BG.jm.rotation.z = -jam * PI / 6; BG.mn.rotation.z = -(jam % 1) * 2 * PI;
+      muncul(BG.kal, t, T.mula + .1, .95, .5); BG.kal.position.set(1.45, 1.75 + nz(t * .6, 4) * .06, .8); BG.kal.rotation.set(-.05, -.28 + .5 * (1 - E.out(seg(t, T.mula + .1, T.mula + .8))), .05); BG.bulan.position.set(-3.0, 5.35 + nz(t * .3, 2) * .15, -3); BG.bulan.rotation.z = -.4 + Math.sin(t) * .06; BG.bulan.scale.setScalar(.62);
+      BG.bin.forEach((b, n) => { b.rotation.y = t * .9 + n; b.scale.setScalar(.8 + .35 * Math.sin(t * 3 + n * 1.7)); }); }
+    /* --- 5 --- */
+    if (lihat.has(5)) { const rk = t > T.rakam - .05; skrinKelas(BG.s5.x, 1000, 640, t, rk ? 1 : 0); BG.s5.t.needsUpdate = true; const nk = E.io(seg(t, T.modul - .2, T.modul + .3)); BG.mon.position.set(0, 0, -1.6 * nk); BG.mon.rotation.set(0, Math.sin(t * .7) * .05, Math.sin((t - T.live) * 22) * hentak(t, T.live, .02));
+      const q = muncul(BG.main, t, T.rakam - .05, 1, .5); BG.main.position.set(0, 3.25, .75 - 1.6 * nk); BG.main.scale.multiplyScalar(1 + .06 * Math.sin(t * 5)); BG.main.rotation.y = (1 - E.out(q)) * 4 + Math.sin(t * 1.4) * .2;
+      BG.mod.forEach((b, n) => { const a = T.modul - .1 + n * .24; b.visible = t > a - .02; b.position.set([.05, -.08, .1, 0][n], jatuhKe(t, a, .23 + n * .46, 6), 2.0); b.scale.setScalar(.92); }); const a = T.modul + 1.15; BG.pn.visible = t > a; BG.pn.position.set(2.15, jatuhKe(t, a, 1.45, 6), 2.4); BG.pn.rotation.set(0, .4, .16 + .1 * Math.sin((t - a) * 9) * Math.exp(-3 * Math.max(0, t - a))); }
+    /* --- 6 --- */
+    if (lihat.has(6)) { BG.em.forEach((o, n) => { const k = muncul(o, t, T.empat + n * .1, o.s, .45); o.position.set(-2.1 + n * 1.4, lerp(3.4, 6.35 - Math.abs(n - 1.5) * .3, E.out(k)) + Math.sin(t * 2.4 + n) * .08, .2); o.rotation.set(.1, Math.sin(t * 1.3 + n) * .4 + (1 - E.out(k)) * 4, (1.5 - n) * .1); });
+      muncul(BG.p4, t, T.empat + .3, 1.05, .4); BG.p4.position.set(-.1, lerp(3.4, 4.75, E.io(seg(t, T.harga - .25, T.harga))), .75); BG.p4.rotation.z = .05 + Math.sin(t * 2) * .012;
+      const k = seg(t, T.harga - .2, T.harga + .02); BG.hrg.visible = k > 0; const z = 1 + 2.2 * (1 - k * k), dn = t > T.harga ? .1 * Math.exp(-6 * (t - T.harga)) * Math.cos((t - T.harga) * 24) : 0; BG.hrg.scale.setScalar((z - dn) * 1.0); BG.hrg.position.set(0, 2.85, 5 * (1 - k)); BG.hrg.rotation.set(0, Math.sin(t * 1.3) * .1, .05 + (1 - k) * .4);
+      muncul(BG.pS, t, T.sahaja - .05, 1.05, .4); BG.pS.position.set(.5, .98, .8); BG.pS.rotation.z = .05; BG.bt.forEach((b, n) => { const k = seg(t, T.harga + .02, T.harga + .7), a = -.3 + n * (PI + .6) / 6; b.visible = k > 0; b.position.set(Math.cos(a) * 3.4 * E.out(k), 2.7 + Math.sin(a) * 3.9 * E.out(k), -1.2); b.rotation.set(0, t * 2 + n, n); }); }
+    /* --- 7 --- */
+    if (lihat.has(7)) { const e = E.back(seg(t, T.telefon - .1, T.telefon + .55)); BG.tel.position.set(0, lerp(-5, 2.75, e) + nz(t * .5, 3) * .08, .3); BG.tel.rotation.set(-.04, lerp(1.6, -.12, E.out(seg(t, T.telefon - .1, T.telefon + .9))) + Math.sin(t * .9) * .12, .03); BG.tel.scale.setScalar(.94); skrinChat(BG.s7.x, 540, 1000, t); BG.s7.t.needsUpdate = true;
+      const j = seg(t, T.nombor - .55, T.nombor), jl = E.io(seg(t, T.nombor + .15, T.nombor + .6)); BG.jari.visible = j > 0 && jl < 1; BG.jari.position.set(lerp(2.6, .1, E.out(j)) + jl * 2, lerp(-.2, 1.05, E.out(j)) - jl, 1.0 + .5 * (1 - j) + jl); BG.jari.scale.set(1, 1, .5);
+      const r = seg(t, T.nombor, T.nombor + .6); BG.riak.visible = r > 0 && r < 1; BG.riak.position.set(.1, 1.05, .85); BG.riak.scale.setScalar(1 + r * 4); BG.riak.material.opacity = 1 - r;
+      muncul(BG.belon, t, T.telefon + .55, 1); BG.belon.position.set(2.0, 4.6 + Math.sin(t * 2) * .12, .9); BG.belon.rotation.y = -.25 + Math.sin(t * 1.6) * .2; muncul(BG.bk7, t, T.telefon + .7, .72); BG.bk7.position.set(-2.15, 4.1 + Math.sin(t * 1.7) * .12, -.3); BG.bk7.rotation.set(0, .4, .2); muncul(BG.ep7, t, T.telefon + .85, .85); BG.ep7.position.set(-2.1, .48, 1.8); muncul(BG.kb7, t, T.telefon + .95, .8); BG.kb7.position.set(2.15, .4, 1.8); BG.kb7.rotation.y = -.5; }
     daun(t); REN.render(scene, cam);
   }
 };
