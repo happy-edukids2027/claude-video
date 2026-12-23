@@ -450,7 +450,7 @@ function s3a(c,t,ts){const S=C.s3;alas(c,-20,110,1000,1090,-.012,'#DDEBC9',91);
   keping(c,koyak(kotakP(x-170,y+100,340,96,8),2,92,10),{isi:KRIM,bayang:.6});tulis(c,'duit call',x,y+152,68,{tangan:1});c.restore();
   kepala(c,2,'Bekalkan syiling',ts,S);}
 // STESEN 3b: semua beratur di telefon kad
-function s3b(c,t,ts){const S=C.s3b,id=C.beratur+.15;alas(c,-20,110,1000,1090,.012,'#CFE3E8',101);
+function s3b(c,t,ts){const S=C.s3b,id=C.beratur-.15;alas(c,-20,110,1000,1090,.012,'#CFE3E8',101);
   keping(c,koyak(kotakP(-520,430,1000,215),5,102,12),{isi:'#D9B98A'});
   telefonAwam(c,-345,60,1.02,{gagangLepas:true,skrin:'KAD',tiang:230});
   // jam: masa berlalu
@@ -543,25 +543,67 @@ function tanda(c,ts){c.save();c.setTransform(1,0,0,1,0,0);const x=W/2-40,y=222,p
 /* == 9. SCENE ======================================================================= */
 // Suara: teks + saat mula. Semua masa babak diambil daripada perkataan (kata.js), jadi gambar ikut suara.
 const VO=/*@VO*/[
- [0.4,'Ibu ayah, anak baru masuk asrama? Simpan nasihat ni.'],
- [4.9,'Satu. Daftarkan kad telefon anak, dan jangan lupa topup.'],
- [9.9,'Dua. Bekalkan syiling juga. Telefon yang guna kad, selalunya ramai yang beratur.'],
- [16.7,'Tiga. Pastikan handphone sentiasa di sisi. Senang nak angkat bila anak call.'],
- [23.1,'Empat. Save nombor public phone asrama setiap kali anak telefon. Nombornya macam nombor handphone biasa. Ingatkan scammer… rupanya anak!'],
- [34.3,'Hari berlalu, bulan berganti bulan. Telefon pun makin jarang berbunyi. Jangan risau. No news is good news.']
+ [
+  0.285,
+  "Ibu ayah, anak baru masuk asrama? Simpan nasihat ni."
+ ],
+ [
+  4.837,
+  "Satu. Daftarkan kad telefon anak, dan jangan lupa topup."
+ ],
+ [
+  10.132,
+  "Dua. Bekalkan syiling juga."
+ ],
+ [
+  12.432,
+  "Telefon yang guna kad, selalunya ramai yang beratur."
+ ],
+ [
+  16.535,
+  "Tiga. Pastikan handphone sentiasa di sisi."
+ ],
+ [
+  19.641,
+  "Senang nak angkat bila anak call."
+ ],
+ [
+  22.068,
+  "Empat. Save nombor public phone asrama setiap kali anak telefon. Nombornya macam nombor handphone biasa."
+ ],
+ [
+  28.884,
+  "Ingatkan scammer…"
+ ],
+ [
+  30.431,
+  "rupanya anak!"
+ ],
+ [
+  32.964,
+  "Hari berlalu, bulan berganti bulan. Telefon pun makin jarang berbunyi."
+ ],
+ [
+  38.532,
+  "Jangan risau."
+ ],
+ [
+  39.603,
+  "No news is good news."
+ ]
 ]/*VO@*/;
 const KT=(window.KATA&&window.KATA.length)?window.KATA:VO.flatMap(([at,x])=>{let t=at;return x.split(' ').map(w=>{const d=w.length/13,o={w,t0:t,t1:t+d};t+=d+(/[.?…!]$/.test(w)?.3:.07);return o;});});
 const T=(w,n)=>cariKata(w,n,KT).t0,dekat=(w,a)=>T(w,1+KT.filter(k=>k.t0<a&&k.w.toLowerCase().replace(/[^a-z]/g,'')===w).length);
-const C={s1:0,simpan:T('simpan'),s2:T('satu'),daftar:T('daftarkan'),topup:T('topup'),s3:T('dua'),s4:T('tiga'),sisi:T('sisi'),senang:T('senang'),angkat:T('angkat'),s5:T('empat'),save:T('save'),setiap:T('setiap'),nombornya:T('nombornya'),s5b:T('ingatkan'),scammer:T('scammer'),rupanya:T('rupanya'),s6:T('hari'),jangan:T('risau')-.35,no:T('no')};
+const C={s1:0,simpan:T('simpan'),s2:T('satu'),daftar:T('daftarkan'),topup:T('lupa')-.1,s3:T('dua'),s4:T('tiga'),sisi:T('sisi'),senang:T('senang')-.45,angkat:T('angkat'),s5:T('empat'),save:T('save'),setiap:T('setiap'),nombornya:T('nombornya'),s5b:T('ingatkan'),scammer:T('scammer'),rupanya:T('rupanya'),s6:T('hari'),jangan:T('risau')-.35,no:T('no')};
 C.s3b=dekat('telefon',C.s3);C.beratur=T('beratur');C.telefon4=dekat('telefon',C.setiap);C.telefon6=dekat('telefon',C.s6);
-const AKHIR=KT[KT.length-1].t1+2.2,WAKTU={simpan:C.simpan};
+const AKHIR=KT[KT.length-1].t1+2.9,WAKTU={simpan:C.simpan};
 const ST=[[s1,-1,0,0],[s2,C.s2,1300,0],[s3a,C.s3,1300,1750],[s3b,C.s3b,2600,1750],[s4,C.s4,2600,0],[s5a,C.s5,3900,0],[s5b,C.s5b,3900,1750],[s6,C.s6,5200,1750]];
 KAM=[[0,0,30,1.07],[2.2,0,0,1.0]];
 ST.forEach(([,a,x,y],i)=>{if(i){const p=ST[i-1];KAM.push([a-.55,p[2],p[3]+8,1.035],[a+.18,x,y,1.0]);}});KAM.push([C.jangan,5200,1752,1.02],[AKHIR,5200,1730,1.0]);
-const ADA_VO=/*@ADA*/false/*ADA@*/;
+const ADA_VO=/*@ADA*/true/*ADA@*/;
 const bunyi=(n,at,vol)=>({src:`assets/audio/sfx-${n}.mp3`,at:Math.max(0,at),vol});
 const SFX=[bunyi('tampal',.15,.4),bunyi('tampal',.6,.5),...ST.slice(1).map(s=>bunyi('luncur',s[1]-.6,.3)),
-  bunyi('ting',C.daftar+1,.25),bunyi('topup',C.topup+.15,.3),bunyi('syiling',C.s3-.1,.35),bunyi('dering',C.senang-.35,.32),bunyi('pop',C.angkat+.4,.35),
+  bunyi('ting',C.daftar+1,.25),bunyi('topup',C.topup+.15,.3),bunyi('syiling',C.s3-.1,.35),bunyi('dering',C.senang,.3),bunyi('pop',C.angkat+.4,.35),
   bunyi('pop',C.save,.25),bunyi('pop',C.setiap,.22),bunyi('pop',C.telefon4,.22),bunyi('dering',C.s5b-.45,.22),bunyi('debar',C.scammer-.1,.45),bunyi('ceria',C.rupanya+.05,.35),
   bunyi('selak',C.s6+.35,.35),bunyi('selak',C.s6+1.35,.3),bunyi('tampal',C.jangan+.1,.45),bunyi('cop',C.no+.3,.55),bunyi('ceria',AKHIR-1.7,.3)];
 const SCENE={

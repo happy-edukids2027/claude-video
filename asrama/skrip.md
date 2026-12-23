@@ -1,5 +1,5 @@
 # Skrip: Nasihat ibu ayah, anak baru masuk asrama
-Suara: DakStone (A25nd4FfvMM8RUpuDPmV) · model eleven_v4 · Bahasa Melayu · laluan: alat AI (kesan bunyi: dijana sendiri, bukan ElevenLabs)
+Suara: DakStone (A25nd4FfvMM8RUpuDPmV) · model eleven_v4 · Bahasa Melayu · laluan: alat AI · 512 kredit (kesan bunyi: dijana sendiri, bukan ElevenLabs)
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|
 | 1 | keluarga di depan asrama, anak melambai | 4 | Ibu ayah, anak baru masuk asrama? Simpan nasihat ni. |
