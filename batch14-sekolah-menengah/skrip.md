@@ -1,5 +1,5 @@
 # Skrip: Geng Batch 14 dah bersedia ke sekolah menengah?
-Suara: Hadi (J7ugyyiFOUHAEhlwZk7R) · model eleven_v4 · Bahasa Melayu · laluan: alat AI (CADANGAN, belum dijana)
+Suara: Hadi (J7ugyyiFOUHAEhlwZk7R) · model eleven_v4 · Bahasa Melayu · laluan: alat AI (dipersetujui, 7 klip dijana)
 Kesan bunyi: dibuat sendiri dengan kod (bukan ElevenLabs)
 
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
