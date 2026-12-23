@@ -1,11 +1,11 @@
-# Gaya: Kartun Rata Comel · palet "Halaman Asrama"
-- Varian: lembut (tanpa garis, tanpa grain/vinyet)
-- Palet: langit #BFE6F5→#FFF1D6 · navy #2F4F6B · teal #1F8A8C · koral #EE7355 · emas #F7BE4B · kunci #FFD23F · krim #FFF6E2
-- Watak: Anak = blob kuning oren, tali leher sekolah biru, beg galas, jambul. Kawan = blob mint, lilac, merah jambu
-- Objek bermuka: beg roda, jam loceng, loker, baldi, tabung
-- Fon: Fredoka 700 (tajuk) + Baloo 2 800 (sari kata, label)
-- Kamera: zum 1.08–1.3 dalam satu pentas, potong + alih 96 px
-- Sari kata: pil navy, kata kunci kuning, y .815
-- Tandatangan gerak: lencana bernombor 1–7 meletup keluar pada setiap babak
+# Gaya: Kartun Cel Cerah · "Halaman Asrama Pagi"
+- Garis dakwat #2B1A3F pada watak & benda; bayang cel 3 nada; latar tanpa garis
+- Palet: langit #2B9BF4→#D4F1FF · dinding #FFE3BC · koral #FF4F64 · teal #1CB5A5 · biru #2F6BE0 · kunci #FFD23F
+- Watak utama: Adam, pelajar lelaki, seragam baju putih + seluar hijau + tali leher biru, beg galas teal. Kawan: baju oren, baju ungu
+- Fon: Dela Gothic One (tajuk) + Kanit 800 (sari kata, cip)
+- Kamera: sentiasa bergerak, paralaks berlapis, satu zoom kejut + garis fokus
+- Suara = narator di luar skrin (skrip menyebut "dia"), jadi mulut watak tak ikut suara
+- Sari kata: kotak putih bergaris dakwat, y 1512, kata kunci koral
+- Tandatangan gerak: lencana bernombor 1–7 meletup keluar setiap babak
 - Jenama: "Happy Edukids" kecil di tengah atas, sepanjang video
 - Audio: ElevenLabs untuk VO sahaja; kesan bunyi disintesis dengan kod
