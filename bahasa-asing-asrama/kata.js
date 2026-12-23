@@ -1,0 +1,2 @@
+/* dibuat ml.py kata: anggaran masa perkataan VO (±0.15 saat). Boleh dibetulkan dengan tangan. */
+window.KATA=[{"w": "Masuk", "t0": 0.3, "t1": 0.651}, {"w": "asrama,", "t0": 0.652, "t1": 1.285}, {"w": "boleh", "t0": 1.537, "t1": 1.805}, {"w": "belajar", "t0": 1.806, "t1": 2.208}, {"w": "bahasa", "t0": 2.209, "t1": 2.611}, {"w": "asing?", "t0": 2.612, "t1": 2.96}, {"w": "Boleh!", "t0": 3.359, "t1": 3.916}];

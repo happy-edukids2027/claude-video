@@ -396,7 +396,7 @@ for(let i=0;i<90;i++)KF.setColorAt(i,C(['#FF4F8B','#3FE0C5','#FFC23A','#5DB2FF',
 
 /* == 8. KAMERA ====================================================================== */
 const POTONG=[];
-const KAM=[[0,[1.9,2.7,12.2],[0,3.0,-2.4],52],[1.4,[.7,3.1,11.4],[0,2.75,-2],52],[4.3,[-.7,3.3,10.6],[0,2.65,-1.6],52]];
+const KAM=[[0,[1.9,2.7,12.2],[0,3.0,-2.4],52],[1.4,[.7,3.1,11.4],[0,2.75,-2],52],[4.9,[-.8,3.3,10.4],[0,2.65,-1.6],52]];
 function pasangKamera(t){const [p,s,f]=kurvaKamera(KAM,t,{potong:POTONG});if(Math.abs(kam.fov-f)>1e-4){kam.fov=f;kam.updateProjectionMatrix();}
   const g=.06;kam.position.set(p[0]+nz(t*.9,1)*g,p[1]+nz(t*.9,2)*g,p[2]+nz(t*.9,3)*g);kam.lookAt(s[0]+nz(t*.7,4)*g*.6,s[1]+nz(t*.7,5)*g*.6,s[2]);kam.updateMatrixWorld();
   matahari.target.position.set(s[0],0,s[2]);matahari.position.set(s[0]-14,30,s[2]+26);matahari.target.updateMatrixWorld();}
@@ -425,7 +425,7 @@ function pil3(el,t,a,b,p3,id,bawah=false){const tr=pop(el,t,a,b,id);if(el.style.
   el.style.left=clamp(s.x-w/2,AMAN.kiri,AMAN.kanan-w)+'px';el.style.top=clamp(bawah?s.y+34:s.y-h-34,AMAN.atas,AMAN.bawah-h)+'px';el.style.transformOrigin=bawah?'50% -20%':'50% 120%';el.style.transform=tr;}
 
 /* == 10. SCENE ====================================================================== */
-const WAKTU={buka:-.12,judul:.15,judulKeluar:2.95,boleh:3.15,akhir:4.3};
+const WAKTU={buka:-.12,judul:.15,judulKeluar:3.1,boleh:3.42,akhir:4.9};
 const DARAT=[[-1.72,-1.1,1.5],[0,-1.1,1.5],[1.72,-1.1,1.5],[-1.6,1.1,0],[0,1.35,0],[1.6,1.1,0]];   /* tempat buku mendarat (x,z) */
 const URUT=[1,4,0,2,3,5];
 function bukuBabak1(t){BUKU.forEach((B,i)=>{const n=URUT.indexOf(i),ta=-.38+n*.24,k=seg(t,ta,ta+.72),[x,z,yt]=DARAT[i],g=B.g;
@@ -440,7 +440,7 @@ function bukuBabak1(t){BUKU.forEach((B,i)=>{const n=URUT.indexOf(i),ta=-.38+n*.2
 const SCENE={
   dur:WAKTU.akhir,kulit:2.4,babak1:4.2,kata:[],
   sub:{gaya:'pil',font:FON.sub,warna:'#FFFFFF',aksen:'#FF7AA8',aktif:'#FFC23A',y:.8},
-  audio:{vo:[],sfx:[],music:null},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.3,teks:'Masuk asrama, boleh belajar bahasa asing? Boleh!'}],sfx:[{src:'assets/audio/sfx-loker.mp3',at:0,vol:.4},{src:'assets/audio/sfx-tada.mp3',at:3.95,vol:.4}],music:null},
   muat(){return Promise.all([document.fonts.load("400 60px 'Lilita One'"),document.fonts.load("800 40px 'Baloo 2'"),document.fonts.load("900 60px 'Cairo'",'مرحبا'),
     document.fonts.load("900 60px 'Noto Sans SC'",'你好中'),document.fonts.load("900 60px 'Noto Sans JP'",'こんにちはあ'),document.fonts.load("900 60px 'Noto Sans KR'",'안녕한')]).then(()=>LUKIS_TEKS.forEach(f=>f()));},
   frame(t){
