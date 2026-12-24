@@ -1,5 +1,5 @@
 # Skrip: Simbol Amaran Bahaya di dalam Makmal Sains
-Suara: Shazrina (15Y62ZlO8it2f5wduybx) · model eleven_v4 · Bahasa Melayu · laluan: alat AI · BELUM DIJANA (kredit habis)
+Suara: Shazrina (15Y62ZlO8it2f5wduybx) · model eleven_v4 · Bahasa Melayu · laluan: alat AI · dijana, assets/audio/vo1-11.mp3
 Sumber fakta: Rajah 1.5 buku teks (GHS, United Nations 2023), dihantar pengguna
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|
