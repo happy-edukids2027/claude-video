@@ -1,0 +1,11 @@
+# Gaya: Kraf Kertas, varian "Papan Sekolah"
+- Latar: papan hijau sekolah #2F6B5E berserat (bukan coklat kraf lalai) · bayang coklat gelap ke kanan-bawah
+- Palet: krim #FBF3E4, kuning #F6C443, merah #D2402B, jingga #F26B2A, langit #CFE8F1
+- Warna sekolah tetap: SSP jambu · SESERI ungu · SAS biru · ASiS jingga · SEMSAS hijau · SHAH kuning · SDAR terakota · STAR nila
+- Fon: Bagel Fat One (tajuk, papan nama, sari kata) + Kalam 700 (tulisan tangan)
+- Kamera: menyusur licin dari stesen ke stesen; benda bergerak 12 langkah sesaat (stop-motion)
+- Sari kata: pil gelap, perkataan demi perkataan, y 79%, kata kunci kuning
+- Tandatangan gerak: papan nama DICABUT dan BERTUKAR TEMPAT antara dua sekolah
+- Tera "Happy Edukids" kecil di kiri atas, sepanjang video
+- Watak: murid keliru yang menggaru kepala
+- Bangunan ialah ilustrasi umum; logo rasmi sekolah tidak ditiru
