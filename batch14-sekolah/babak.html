@@ -136,9 +136,9 @@ function kamera(t){const [x,y,z]=kurvaKamera(TATA.kam,t,{log:[2]});return {x:x+n
 function pasang(c,cam){c.setTransform(1,0,0,1,0,0);c.translate(W/2,H/2);c.scale(cam.z,cam.z);c.translate(-cam.x,-cam.y);}
 
 /* == 8. TATA & WAKTU ================================================================ */
-const WAKTU={budak:-1.7,judul:-1.0,judul2:.3,judul3:1.3,tiang:-2.4,p1:1.9,p2:3.1,p3:4.3,tanya:5.5,akhir:8};
+const WAKTU={budak:-1.7,judul:-1.0,judul2:.3,judul3:1.3,tiang:-2.4,p1:1.9,p2:3.1,p3:4.3,tanya:5.75,akhir:8.4};
 const w=WAKTU;
-const TATA={kam:[[0,540,960,1],[2,532,950,1.012],[5,560,985,1.04],[8,540,965,1.01]]};
+const TATA={kam:[[0,540,960,1],[2,534,950,1.012],[5,556,952,1.03],[8.4,540,956,1.005]]};
 
 /* == 9. RAJAH ======================================================================= */
 const PANEL1=[];
@@ -206,8 +206,11 @@ function jenama(c,t){c.save();c.setTransform(1,0,0,1,0,0);c.font="700 40px Kalam
 /* == 10. SCENE ====================================================================== */
 const SCENE={
   dur:w.akhir,babak1:8,kulit:7.2,kata:[],
-  sub:{gaya:'pil',font:"700 60px Kalam",warna:KAPUR.putih,aksen:'#FFD21F',kunci:['sbp','mrsm','smka'],y:.81,maks:5},
-  audio:{vo:[],sfx:[],music:null},
+  sub:{gaya:'pil',font:"700 60px Kalam",warna:KAPUR.putih,aksen:'#FFD21F',kunci:['2014','2027','sekolah','sbp','mrsm','smka'],y:.828,maks:5},
+  audio:{
+    vo:[{src:'assets/audio/vo1.mp3',at:.35,teks:'Anak lahir dua ribu empat belas? Dua ribu dua puluh tujuh, masuk Tingkatan Satu! Boleh masuk sekolah mana?'}],
+    sfx:[{src:'assets/audio/sfx-tulis.mp3',at:0,vol:.22},{src:'assets/audio/sfx-kapur.mp3',at:w.p1,vol:.25},{src:'assets/audio/sfx-kapur.mp3',at:w.p2,vol:.25},
+      {src:'assets/audio/sfx-kapur.mp3',at:w.p3,vol:.25},{src:'assets/audio/sfx-ting.mp3',at:7.15,vol:.35}],music:null},
   muat(){return Promise.all(["700 40px 'Cabin Sketch'",'700 40px Kalam'].map(f=>document.fonts.load(f)));},
   frame(t){const c=X,cam=kamera(t);UJUNG=null;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
     lukisPapan(c,cam);
