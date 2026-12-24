@@ -11,5 +11,5 @@ Suara: Shahrul (1uDSnuWUOvbosqTWAzfW) · model eleven_v4 · Bahasa Melayu · lal
 | 6 | keluarga kertas berpelukan di depan sekolah | 6 | Gugup? Itu biasa. Peluk mak ayah, senyum, dan mulakan langkah baharu. |
 | 7 | kamera undur nampak seluruh dunia kertas, konfeti, tarikh 19 Januari kekal | 5 | Tahniah, dan selamat maju jaya, pelajar Tingkatan Satu! |
 
-Status suara: babak 1–6 siap (vo1–vo6.mp3). Babak 7 belum dijana (ElevenLabs sibuk); video buat masa ini tamat dengan teks + kesan bunyi.
+Status suara: babak 1–7 siap (vo1–vo7.mp3).
 Kesan bunyi: disintesis oleh bunyi.py, bukan ElevenLabs.
