@@ -122,7 +122,7 @@ function papanNama(c,x,y,teks,o={}){const{px=84,w=360,h=128,warna=COP,k=1,angkat
     c.fillStyle='rgba(255,255,255,.55)';for(const s of[-1,1]){c.beginPath();c.arc(s*(w/2-16),-h/2+16,5,0,TAU);c.fill();}
     c.restore();});}
 /* murid keliru: (x,y) tengah bawah; pandang -1..1 */
-function murid(c,x,y,s,ts,pandang,k){letak(c,x,y,{k,r0:-.12,benih:77},a=>{c.save();c.translate(x,y);c.scale(s,s);
+function murid(c,x,y,s,ts,pandang,k,senyum=false){letak(c,x,y,{k,r0:-.12,benih:77},a=>{c.save();c.translate(x,y);c.scale(s,s);
   const cd=pandang*.05;
   keping(c,koyak(kotakP(-84,-196,168,130,26),1.4,8),{isi:AKSEN,tepi:7,angkat:a});                 /* beg */
   keping(c,koyak([[-62,-60],[62,-60],[70,0],[8,0],[0,-26],[-8,0],[-70,0]],1.2,9),{isi:'#4C7A4A',tepi:7}); /* seluar */
@@ -139,7 +139,7 @@ function murid(c,x,y,s,ts,pandang,k){letak(c,x,y,{k,r0:-.12,benih:77},a=>{c.save
   c.fillStyle='#FFF';for(const q of[-1,1]){c.beginPath();c.ellipse(q*32,-66,19,22,0,0,TAU);c.fill();}
   c.fillStyle='#2A1B12';for(const q of[-1,1]){c.beginPath();c.arc(q*32+pandang*9,-63,10,0,TAU);c.fill();}
   c.strokeStyle='#33241C';c.lineWidth=7;c.lineCap='round';c.beginPath();c.moveTo(-50,-100);c.lineTo(-20,-96);c.moveTo(20,-104);c.lineTo(48,-94);c.stroke();
-  c.strokeStyle='#8A3B2A';c.lineWidth=6;c.beginPath();c.moveTo(-18,-24);c.quadraticCurveTo(-8,-34,0,-24);c.quadraticCurveTo(9,-14,18,-24);c.stroke();
+  c.strokeStyle='#8A3B2A';c.lineWidth=6;c.beginPath();if(senyum){c.moveTo(-24,-34);c.quadraticCurveTo(0,-4,24,-34);}else{c.moveTo(-18,-24);c.quadraticCurveTo(-8,-34,0,-24);c.quadraticCurveTo(9,-14,18,-24);}c.stroke();
   c.restore();
   /* tangan kanan menggaru kepala */
   c.save();c.translate(62,-170);c.rotate(-2.45+Math.sin(ts*16)*.09);keping(c,koyak(kotakP(-16,0,32,66,12),1,14),{isi:'#FFFFFF',tepi:5,angkat:.2});keping(c,kotakP(-13,60,26,58,12),{isi:'#C98C5E',tepi:5,angkat:.2});c.restore();
@@ -227,26 +227,99 @@ function stesenHook(c,t,ts){const U=WAKTU;
   letak(c,408,-300,{k:seg(ts,U.lapan,U.lapan+.35),r:.13,r0:.4,benih:52},a=>{keping(c,bulatP(408,-300,84,84,40),{isi:COP,tepi:9,angkat:a+.15});c.fillStyle=KRIM;c.textAlign='center';c.textBaseline='middle';
     c.font=`98px ${FT}`;c.fillText('8',408,-316);c.font=`30px ${FT}`;c.fillText('sekolah',408,-252);});
 }
-const SERPIH=(()=>{const R=rng(5),o=[],war=[STABILO,AKSEN,'#8CC98A','#F27D93',KRIM];for(let i=0;i<300;i++)o.push({x:-700+R()*7400,y:-1050+R()*2100,s:13+R()*18,j:Math.floor(R()*3),w:war[Math.floor(R()*5)],r:R()*TAU,b:i});return o;})();
+const SERPIH=(()=>{const R=rng(5),o=[],war=[STABILO,AKSEN,'#8CC98A','#F27D93',KRIM];for(let i=0;i<380;i++)o.push({x:-700+R()*9000,y:-1050+R()*2100,s:13+R()*18,j:Math.floor(R()*3),w:war[Math.floor(R()*5)],r:R()*TAU,b:i});return o;})();
 function serpihan(c,cam){SERPIH.forEach(p=>{if(Math.abs(p.x-cam.x)>620||(Math.abs(((p.x+750)%1500)-750)<520&&p.y>-740&&p.y<620))return;
   c.save();c.translate(p.x,p.y);c.rotate(p.r+(hash(NLANGKAH*3+p.b)-.5)*.06);
   const q=p.j===0?[[0,-p.s],[p.s*.9,p.s*.6],[-p.s*.9,p.s*.6]]:p.j===1?bulatP(0,0,p.s*.6,p.s*.6,14):kotakP(-p.s,-p.s*.3,p.s*2,p.s*.6);
   keping(c,q,{isi:p.w,serat:.3,kilau:false});c.restore();});}
 
+/* ---- peta sebenar (Natural Earth 1:50m, domain awam) + stesen pasangan ---- */
+const DARATAN=[[[97.5,5.225],[97.55,5.21],[97.71,5.04],[97.91,4.88],[97.97,4.78],[98.0,4.66],[98.25,4.42],[98.27,4.32],[98.24,4.19],[98.31,4.09],[98.66,3.93],[98.7,3.84],[98.78,3.76],[99.15,3.58],[99.52,3.31],[99.73,3.18],[99.91,2.99],[100.13,2.65],[100.31,2.47],[100.46,2.26],[100.53,2.19],[100.6,2.14],[100.68,2.12],[100.82,1.99],[100.89,1.95],[100.88,2.05],[100.82,2.14],[100.83,2.24],[100.88,2.28],[100.94,2.29],[101.05,2.26],[101.22,2.1],[101.3,2.01],[101.4,1.76],[101.48,1.69],[101.68,1.66],[101.79,1.62],[102.02,1.44],[102.1,1.36],[102.16,1.26],[102.237,1],[98.941,1],[98.93,1.03],[98.8,1.5],[98.7,1.7],[98.6,1.87],[98.56,1.9],[98.08,2.19],[98.01,2.24],[97.8,2.28],[97.7,2.36],[97.66,2.49],[97.64,2.68],[97.59,2.85],[97.5,2.909]],[[101.56,6.8],[101.61,6.75],[101.8,6.47],[102.1,6.24],[102.28,6.2],[102.34,6.17],[102.53,5.86],[102.79,5.64],[102.9,5.56],[102.98,5.52],[103.1,5.41],[103.2,5.26],[103.42,4.85],[103.45,4.67],[103.47,4.39],[103.42,3.98],[103.36,3.77],[103.37,3.67],[103.45,3.52],[103.43,3.38],[103.45,3.26],[103.44,2.93],[103.48,2.84],[103.54,2.77],[103.81,2.58],[103.83,2.51],[103.97,2.26],[104.22,1.72],[104.29,1.48],[104.28,1.42],[104.25,1.39],[104.18,1.37],[104.11,1.41],[104.09,1.45],[104.1,1.49],[104.08,1.53],[103.98,1.62],[103.99,1.46],[103.92,1.45],[103.82,1.48],[103.69,1.45],[103.55,1.33],[103.48,1.33],[103.4,1.5],[103.36,1.55],[102.9,1.79],[102.73,1.86],[102.55,2.04],[102.15,2.25],[101.89,2.45],[101.78,2.57],[101.52,2.68],[101.41,2.81],[101.3,2.89],[101.35,3.01],[101.3,3.25],[101.12,3.47],[101.03,3.63],[100.85,3.78],[100.72,3.97],[100.8,4.02],[100.76,4.1],[100.66,4.23],[100.62,4.37],[100.62,4.65],[100.48,5.04],[100.35,5.59],[100.37,5.78],[100.34,5.98],[100.26,6.18],[100.16,6.32],[100.12,6.44],[99.87,6.75],[99.805,6.8]],[[101.71,2.08],[101.76,2.0],[101.77,1.94],[101.74,1.88],[101.72,1.79],[101.6,1.72],[101.5,1.73],[101.47,1.76],[101.4,1.9],[101.41,2.02],[101.45,2.07],[101.54,2.06],[101.64,2.13],[101.71,2.08]],[[102.347,1],[102.28,1.08],[102.23,1.35],[102.26,1.4],[102.36,1.35],[102.44,1.23],[102.43,1]],[[102.49,1.46],[102.5,1.33],[102.37,1.42],[102.28,1.45],[102.16,1.47],[102.08,1.5],[102.02,1.56],[102.02,1.61],[102.04,1.63],[102.47,1.51],[102.49,1.46]],[[102.492,1],[102.51,1.09],[102.55,1.13],[102.717,1]],[[102.89,1],[102.89,1.0],[102.7,1.05],[102.73,1.16],[102.79,1.17],[103.0,1.07],[103.07,1.01],[103.077,1]],[[103.42,1.05],[103.428,1],[103.395,1],[103.36,1.01],[103.32,1.07],[103.38,1.13],[103.42,1.05]],[[104.02,1.18],[104.09,1.14],[104.14,1.17],[104.13,1.09],[104.067,1],[104.01,1],[103.96,1.01],[103.93,1.07],[103.96,1.14],[104.0,1.14],[104.02,1.18]],[[104.59,1.22],[104.59,1.14],[104.65,1.1],[104.66,1.05],[104.654,1],[104.46,1],[104.46,1.0],[104.44,1.05],[104.25,1.01],[104.25,1.1],[104.36,1.18],[104.43,1.2],[104.5,1.18],[104.59,1.22]],[[97.5,1],[97.5,1.444],[97.7,1.18],[97.79,1.15],[97.907,1]],[[103.97,1.33],[103.82,1.27],[103.65,1.33],[103.7,1.42],[103.82,1.45],[103.96,1.39],[104.0,1.37],[103.97,1.33]],[[104.22,2.73],[104.15,2.73],[104.13,2.77],[104.18,2.87],[104.22,2.77],[104.22,2.73]],[[100.29,5.3],[100.26,5.27],[100.19,5.28],[100.21,5.45],[100.24,5.47],[100.34,5.41],[100.29,5.3]],[[99.85,6.47],[99.92,6.36],[99.87,6.3],[99.82,6.31],[99.78,6.27],[99.74,6.26],[99.7,6.34],[99.66,6.37],[99.65,6.42],[99.71,6.43],[99.75,6.41],[99.85,6.47]],[[99.66,6.52],[99.64,6.52],[99.61,6.6],[99.65,6.71],[99.7,6.57],[99.66,6.52]]],MSIA=[[[100.119,6.442],[100.138,6.489],[100.161,6.642],[100.177,6.672],[100.217,6.687],[100.261,6.683],[100.345,6.55],[100.564,6.468],[100.629,6.448],[100.716,6.481],[100.754,6.46],[100.794,6.426],[100.817,6.332],[100.874,6.245],[100.989,6.258],[101.029,6.245],[101.054,6.243],[101.076,6.166],[101.087,6.034],[101.076,5.956],[100.993,5.846],[100.982,5.771],[101.025,5.725],[101.082,5.675],[101.114,5.637],[101.148,5.643],[101.191,5.669],[101.23,5.734],[101.257,5.789],[101.404,5.852],[101.556,5.908],[101.577,5.902],[101.601,5.877],[101.65,5.796],[101.678,5.779],[101.72,5.771],[101.791,5.779],[101.874,5.825],[101.917,5.911],[101.936,5.979],[102.055,6.097],[102.068,6.185],[102.101,6.242],[102.274,6.203],[102.34,6.172],[102.534,5.863],[102.79,5.645],[102.899,5.564],[102.982,5.525],[103.097,5.408],[103.197,5.262],[103.416,4.85],[103.454,4.669],[103.469,4.393],[103.421,3.977],[103.362,3.769],[103.373,3.671],[103.454,3.521],[103.429,3.379],[103.445,3.261],[103.439,2.933],[103.485,2.837],[103.537,2.775],[103.812,2.58],[103.832,2.508],[103.968,2.261],[104.219,1.723],[104.288,1.481],[104.28,1.416],[104.25,1.389],[104.176,1.365],[104.115,1.412],[104.094,1.446],[104.101,1.488],[104.076,1.53],[104.016,1.579],[103.981,1.624],[103.991,1.55],[103.992,1.455],[103.915,1.447],[103.817,1.477],[103.695,1.45],[103.55,1.333],[103.48,1.329],[103.427,1.43],[103.4,1.498],[103.357,1.546],[102.897,1.792],[102.727,1.856],[102.548,2.042],[102.146,2.248],[101.89,2.449],[101.781,2.574],[101.52,2.684],[101.407,2.813],[101.351,2.839],[101.296,2.885],[101.354,3.011],[101.33,3.142],[101.3,3.253],[101.115,3.472],[101.025,3.625],[100.851,3.777],[100.782,3.864],[100.715,3.966],[100.757,4.002],[100.796,4.023],[100.76,4.097],[100.661,4.226],[100.615,4.373],[100.615,4.652],[100.473,5.044],[100.353,5.588],[100.374,5.778],[100.343,5.984],[100.263,6.183],[100.158,6.324],[100.119,6.442]],[[104.222,2.732],[104.173,2.721],[104.147,2.728],[104.129,2.767],[104.17,2.857],[104.185,2.872],[104.223,2.774],[104.222,2.732]],[[100.289,5.295],[100.264,5.267],[100.191,5.283],[100.204,5.447],[100.246,5.468],[100.31,5.438],[100.339,5.41],[100.289,5.295]],[[99.848,6.466],[99.919,6.359],[99.883,6.311],[99.866,6.297],[99.823,6.313],[99.783,6.272],[99.744,6.263],[99.705,6.338],[99.657,6.367],[99.646,6.418],[99.711,6.427],[99.749,6.41],[99.822,6.445],[99.848,6.466]],[[101.319,2.988],[101.268,2.97],[101.265,2.996],[101.274,3.033],[101.311,3.067],[101.328,3.048],[101.319,2.988]]];
+/* [mula stesen, x, lon0, lat0, px/darjah, kad A, kad B]; kad: kunci, singkatan, baris[[teks,sorot]], bandar, lon, lat, sisi label, saat kad, saat sorot, saat pin */
+const ST=[
+ {x:1500,a:4.5,b:14.0,lon:101.62,lat:3.03,sk:930,wil:'Lembah Klang',
+  kad:[{w:'ssp',s:'SSP',br:[[['SEKOLAH',0]],[['SERI PUTERI',0]]],kota:'Cyberjaya',lo:101.65,la:2.92,sisi:-1,t:4.85,so:5.75,pin:7.4},
+       {w:'seseri',s:'SESERI',br:[[['SEKOLAH',0],['MENENGAH SAINS',1]],[['SERI PUTERI',0]]],kota:'Kuala Lumpur',lo:101.70,la:3.17,sisi:-1,t:8.3,so:10.95,pin:12.75}]},
+ {x:3000,a:14.0,b:22.45,lon:101.62,lat:3.01,sk:1000,wil:'Lembah Klang',
+  kad:[{w:'sas',s:'SAS',br:[[['SEKOLAH',0],['SULTAN',1]],[['ALAM SHAH',0]]],kota:'Putrajaya',lo:101.69,la:2.92,sisi:-1,t:14.35,so:15.9,pin:17.3},
+       {w:'asis',s:'ASiS',br:[[['SEKOLAH',0],['MENENGAH SAINS',1]],[['ALAM SHAH',0]]],kota:'Cheras, KL',lo:101.72,la:3.09,sisi:-1,t:18.45,so:19.8,pin:21.45}]},
+ {x:4500,a:22.45,b:35.0,lon:103.13,lat:3.71,sk:900,wil:'Pahang',
+  kad:[{w:'semsas',s:'SEMSAS',br:[[['SEKOLAH',0],['MENENGAH',1],['SAINS',0]],[['SULTAN HAJI AHMAD SHAH',0]]],kota:'Kuantan',lo:103.32,la:3.82,sisi:-1,t:22.8,so:25.85,pin:28.9},
+       {w:'shah',s:'SHAH PEKAN',br:[[['SEKOLAH',0],['MENENGAH',2],['SAINS',0]],[['SULTAN HAJI AHMAD SHAH',0]]],kota:'Pekan',lo:103.38,la:3.49,sisi:-1,t:23.3,so:30.05,pin:33.55}]},
+ {x:6000,a:35.0,b:42.75,lon:102.6,lat:3.8,sk:215,wil:'Semenanjung',
+  kad:[{w:'sdar',s:'SDAR',br:[[['SEKOLAH',0]],[["DATO' ABDUL",0],['RAZAK',1]]],kota:'Seremban',lo:101.94,la:2.72,sisi:1,t:35.35,so:37.4,pin:38.1},
+       {w:'star',s:'STAR',br:[[['SEKOLAH',0]],[['TUANKU ABDUL',0],['RAHMAN',1]]],kota:'Ipoh',lo:101.08,la:4.60,sisi:1,t:39.05,so:41.1,pin:41.85}]}];
+const PX0=-470,PXW=890,PY0=-140,PYH=610;
+ST.forEach((S,i)=>{const cx=PX0+PXW/2,cy=PY0+PYH/2;S.pr=(lo,la)=>[S.x+cx+(lo-S.lon)*S.sk,cy-(la-S.lat)*S.sk];
+  const bina=(P,b)=>P.map((p,j)=>koyak(p.map(q=>S.pr(q[0],q[1])),2.2,b+j,15));S.dar=bina(DARATAN,300+i*40);S.my=bina(MSIA,320+i*40);});
+/* kad nama sekolah: papan singkatan di kanan atas, nama penuh dua baris, perkataan pembeza disorot */
+function kadNama(c,S,K,i,t,ts){const k=seg(ts,K.t,K.t+.4);if(k<=0)return;const y=i?-300:-588,x0=S.x-470,w=870,h=226,cx=x0+w/2,aktif=ts>=K.t&&(i?true:ts<S.kad[1].t+.1||S.wil==='Pahang');
+  const ang=ts>=K.so&&ts<K.so+.7?Math.sin(PI*seg(ts,K.so,K.so+.7))*.45:0;
+  letak(c,cx,y,{k,r:i?.008:-.008,r0:i?.1:-.1,benih:S.x/100+i,angkat:ang},a=>{
+    keping(c,koyak(kotakP(x0,y-h/2,w,h,10),4,S.x/50+i,12),{isi:KRIM,angkat:a});
+    keping(c,koyak(kotakP(x0,y-h/2,22,h,4),2,S.x/50+i+5,12),{isi:SKOLAH[K.w][1],bayang:0});
+    const muat=px=>Math.max(...K.br.map(b=>{c.font=`${px}px ${FT}`;return b.reduce((q,[u])=>q+c.measureText(u).width,0)+(b.length-1)*px*.34;}));
+    let px=66;const m=muat(px);if(m>780)px*=780/m;c.textAlign='left';c.textBaseline='middle';
+    K.br.forEach((b,j)=>{let x=x0+52;const yy=y-20+j*78+(j?0:0);c.font=`${px}px ${FT}`;
+      b.forEach(([u,so])=>{const tw=c.measureText(u).width;
+        if(so===1){const e=E.out(seg(ts,K.so,K.so+.35));if(e>0){c.save();c.beginPath();c.rect(x-14,yy-60,(tw+28)*e,120);c.clip();keping(c,koyak(kotakP(x-11,yy-px*.6,tw+22,px*1.16,4),3,88+j,9),{isi:STABILO,bayang:.5});c.restore();}}
+        if(so===2){const e=seg(ts,K.so,K.so+.35);c.save();c.setLineDash([14,11]);c.lineWidth=5;c.strokeStyle=COP;c.globalAlpha*=.35+.65*e;c.strokeRect(x-6,yy-px*.55,tw+12,px*1.05);c.setLineDash([]);
+          if(e>0){c.font=`700 ${px*.74}px ${FL}`;c.fillStyle=COP;c.textAlign='center';c.globalAlpha*=e;c.fillText('tiada!',x+tw/2,yy+4);}c.restore();c.font=`${px}px ${FT}`;c.textAlign='left';}
+        else{c.fillStyle=DAKWAT;c.fillText(u,x,yy+px*.05);}
+        x+=tw+px*.34;});});});
+  papanNama(c,S.x+(K.s.length>7?196:226),y-h/2+4,K.s,{k:seg(ts,K.t+.12,K.t+.45),w:K.s.length>7?380:320,h:104,px:74,warna:SKOLAH[K.w][1],r:.02,benih:S.x/100+i+3,angkat:ang*.6});}
+/* pin + bangunan kecil + nama bandar */
+function pinKota(c,S,K,i,ts){const k=seg(ts,K.pin,K.pin+.35);if(k<=0)return;const[x,y]=S.pr(K.lo,K.la),e=E.out(k),dy=(1-e)*-240,d=SKOLAH[K.w];
+  const gl=seg(ts,K.pin+.25,K.pin+.9);if(gl>0&&gl<1){c.strokeStyle=d[1];c.globalAlpha=1-gl;c.lineWidth=8;c.beginPath();c.ellipse(x,y,20+gl*80,12+gl*44,0,0,TAU);c.stroke();c.globalAlpha=1;}
+  c.save();c.globalAlpha=clamp(k*4,0,1);c.translate(x,y+dy);const p=[[0,0]];for(let q=0;q<=20;q++){const a=PI*.82+q/20*PI*1.36;p.push([Math.cos(a)*36,-68+Math.sin(a)*36]);}
+  keping(c,p,{isi:d[1],tepi:6,angkat:(1-e)*1.1});keping(c,bulatP(0,-68,15,15,18),{isi:PUTIH,serat:.2,bayang:.5});c.restore();
+  const px=60;c.font=`${px}px ${FT}`;const w=c.measureText(K.kota).width+44,lx=x+K.sisi*(w/2+56),k2=seg(ts,K.pin+.15,K.pin+.5);
+  letak(c,lx,y-52,{k:k2,r:K.sisi*.015,r0:.14,benih:i+60},a=>{keping(c,koyak(kotakP(lx-w/2,y-94,w,84,6),3,i+S.x/70,9),{isi:PUTIH,angkat:a});c.fillStyle=d[1];c.textAlign='center';c.textBaseline='middle';c.font=`${px}px ${FT}`;c.fillText(K.kota,lx,y-49);});
+  const kB=seg(ts,K.pin+.3,K.pin+.65),jauh=S.sk<400?84:S.wil==='Pahang'?106:0,sB=S.sk<400?.34:S.wil==='Pahang'?.42:.36;
+  bangunan(c,jauh?lx+K.sisi*(w/2+jauh):x+136,y+(jauh?6:12),sB,d,{ts,benih:i+7,k:kB});}
+function stesenPeta(c,t,ts,S){const x=S.x+PX0;
+  keping(c,koyak(kotakP(x-16,PY0-16,PXW+32,PYH+32,8),6,S.x/30,12),{isi:KRIM});
+  c.save();jalan(c,kotakP(x,PY0,PXW,PYH,6));c.fillStyle='#9ED0E0';c.fill();c.clip();c.globalAlpha=.4;c.fillStyle=PAT_SERAT;c.fillRect(x,PY0,PXW,PYH);c.globalAlpha=1;
+  /* ombak kertas */
+  c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=5;c.lineCap='round';for(let i=0;i<26;i++){const ox=x+hash(i*3.3)*PXW+Math.sin(ts*1.5+i)*8,oy=PY0+hash(i*7.7)*PYH;c.beginPath();c.moveTo(ox,oy);c.quadraticCurveTo(ox+12,oy-12,ox+24,oy);c.quadraticCurveTo(ox+36,oy+12,ox+48,oy);c.stroke();}
+  S.dar.forEach(p=>keping(c,p,{isi:'#D9CBA6',serat:.5,kilau:false}));S.my.forEach(p=>keping(c,p,{isi:'#8CC27C',tepi:6,serat:.6,kilau:false}));
+  c.restore();
+  pita(c,x+30,PY0-10,130,44,-.5,S.x+1);pita(c,x+PXW-30,PY0-10,130,44,.5,S.x+2);
+  c.save();c.globalAlpha=.85;c.font=`700 48px ${FL}`;c.fillStyle='#27502F';c.textAlign='left';c.textBaseline='middle';c.fillText(S.wil,x+34,PY0+PYH-46);c.restore();
+  if(S.wil==='Lembah Klang')murid(c,S.x+318,466,.95,ts,-.7+.5*Math.sin(ts*1.7),seg(ts,S.a+.9,S.a+1.3),ts>S.kad[1].pin+.3);
+  S.kad.forEach((K,i)=>kadNama(c,S,K,i,t,ts));
+  if(S.wil==='Pahang'){const kl=1-seg(ts,28.35,28.65);jalur(c,'Beza cuma',S.x-60,85,96,{k:Math.min(seg(ts,24.4,24.8),kl),r:-.03,benih:210,maks:640});
+    jalur(c,'1 perkataan!',S.x-20,222,112,{k:Math.min(seg(ts,24.7,25.1),kl),r:.02,benih:211,isi:STABILO,maks:760});}
+  [...S.kad].map((K,i)=>[K,i]).sort((p,q)=>q[0].la-p[0].la).forEach(([K,i])=>pinKota(c,S,K,i,ts));}
+/* penutup: semua 8 sekolah betul tempatnya */
+const RX=7500,BARIS=ST.map(S=>S.kad);
+function stesenAkhir(c,t,ts){const M=42.85;
+  jalur(c,'Dah tak tertukar!',RX-20,-630,88,{k:seg(ts,M,M+.35),r:-.012,benih:141,isi:STABILO,maks:820});
+  BARIS.forEach((b,i)=>b.forEach((K,j)=>{const x=RX+(j?205:-245),y=-478+i*182,k=seg(ts,M+.15+i*.1+j*.05,M+.5+i*.1+j*.05);
+    letak(c,x,y+40,{k,r:(hash(i*3+j)-.5)*.02,r0:j?.12:-.12,benih:150+i*2+j},a=>keping(c,koyak(kotakP(x-212,y-46,424,166,8),3,160+i*2+j,12),{isi:KRIM,angkat:a}));
+    papanNama(c,x,y,K.s,{k,w:388,h:90,px:64,warna:SKOLAH[K.w][1],benih:170+i*2+j});
+    if(k>0){c.save();c.globalAlpha=k;c.font=`50px ${FT}`;c.fillStyle=DAKWAT;c.textAlign='center';c.textBaseline='middle';c.fillText(K.kota,x-(20),y+84);c.restore();}
+    const kt=seg(ts,44.2+i*.06+j*.03,44.45+i*.06+j*.03);letak(c,x+172,y+82,{k:kt,r0:.5,benih:190+i*2+j},a=>{keping(c,bulatP(x+172,y+82,31,31,24),{isi:'#4E9B52',tepi:5,angkat:a});c.strokeStyle=PUTIH;c.lineWidth=9;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(x+158,y+83);c.lineTo(x+168,y+94);c.lineTo(x+187,y+71);c.stroke();});}));
+  murid(c,RX+265,500,.82,ts,-.3+.3*Math.sin(ts*2),seg(ts,43.5,43.9),true);
+  jalur(c,'Korang dulu',RX-170,320,84,{k:seg(ts,44.9,45.25),r:-.02,benih:143,maks:560});
+  jalur(c,'sekolah mana?',RX-150,430,88,{k:seg(ts,45.5,45.85),r:.014,benih:144,isi:STABILO,maks:560});}
+
 /* == 9. SCENE ======================================================================= */
-const WAKTU={tukar:[0,1.35,2.55,3.75],lapan:1.5,akhir:5.4};
-KAM=[[0,0,15,1.0],[5.4,0,-5,1.04]];
-const SCENE={dur:WAKTU.akhir,kulit:1.25,babak1:5.4,kata:[],
-  sub:{gaya:'pil',font:"400 58px 'Bagel Fat One'",warna:KRIM,aksen:STABILO,kunci:['lapan','8','tertukar','beza'],y:.79,maks:4},
-  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.3,teks:'Ramai tertukar nama lapan sekolah ni! Korang boleh beza tak?'}],
-    sfx:[{src:'assets/audio/sfx-luncur.wav',at:.02,vol:.4},{src:'assets/audio/sfx-tampal.wav',at:.58,vol:.35},{src:'assets/audio/sfx-pop.wav',at:1.62,vol:.3},
-      {src:'assets/audio/sfx-luncur.wav',at:2.66,vol:.4},{src:'assets/audio/sfx-tampal.wav',at:4.42,vol:.45}],music:null},
+const WAKTU={tukar:[0,1.35,2.55,3.75],lapan:1.5,akhir:48.4};
+KAM=[[0,0,15,1.0],[4.45,0,-5,1.035]];
+ST.forEach(S=>KAM.push([S.a+.75,S.x,8,1.0],[S.b,S.x,-6,1.03]));KAM.push([43.45,RX,6,1.0],[48.4,RX,-4,1.025]);
+const SCENE={dur:WAKTU.akhir,kulit:1.25,babak1:4.5,kata:[],
+  sub:{gaya:'pil',font:"400 58px 'Bagel Fat One'",warna:KRIM,aksen:STABILO,kunci:['lapan','tertukar','beza','SSP','SESERI','SAS','ASiS','SEMSAS','SHAH','PEKAN','SDAR','STAR','Menengah','sama'],y:.79,maks:3},
+  audio:{vo:[{"src": "assets/audio/vo1.mp3", "at": 0.3, "teks": "Ramai tertukar nama lapan sekolah ni! Korang boleh beza tak?"}, {"src": "assets/audio/vo2.mp3", "at": 5.05, "teks": "SSP, Sekolah Seri Puteri, di Cyberjaya. SESERI pula, Sekolah Menengah Sains Seri Puteri, di Kuala Lumpur."}, {"src": "assets/audio/vo3.mp3", "at": 14.55, "teks": "SAS, Sekolah Sultan Alam Shah, di Putrajaya. ASiS, Sekolah Menengah Sains Alam Shah, di Cheras."}, {"src": "assets/audio/vo4.mp3", "at": 23.0, "teks": "Yang ni betul-betul hampir sama! Sekolah Menengah Sains Sultan Haji Ahmad Shah, SEMSAS, di Kuantan. Sekolah Sains Sultan Haji Ahmad Shah, SHAH PEKAN, pula di Pekan, Pahang."}, {"src": "assets/audio/vo5.mp3", "at": 35.55, "teks": "SDAR, Sekolah Dato' Abdul Razak, di Seremban. STAR, Sekolah Tuanku Abdul Rahman, di Ipoh."}, {"src": "assets/audio/vo6.mp3", "at": 43.3, "teks": "Dah tak tertukar, kan? Korang dulu sekolah mana?"}],
+    sfx:[{"src": "assets/audio/sfx-luncur.wav", "at": 0.02, "vol": 0.4}, {"src": "assets/audio/sfx-tampal.wav", "at": 0.58, "vol": 0.35}, {"src": "assets/audio/sfx-pop.wav", "at": 1.62, "vol": 0.3}, {"src": "assets/audio/sfx-luncur.wav", "at": 2.66, "vol": 0.4}, {"src": "assets/audio/sfx-tampal.wav", "at": 4.42, "vol": 0.3}, {"src": "assets/audio/sfx-luncur.wav", "at": 4.5, "vol": 0.45}, {"src": "assets/audio/sfx-pop.wav", "at": 7.5, "vol": 0.26}, {"src": "assets/audio/sfx-pop.wav", "at": 12.85, "vol": 0.26}, {"src": "assets/audio/sfx-luncur.wav", "at": 14.0, "vol": 0.45}, {"src": "assets/audio/sfx-pop.wav", "at": 17.4, "vol": 0.26}, {"src": "assets/audio/sfx-pop.wav", "at": 21.55, "vol": 0.26}, {"src": "assets/audio/sfx-luncur.wav", "at": 22.45, "vol": 0.45}, {"src": "assets/audio/sfx-cop.wav", "at": 25.9, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 29.0, "vol": 0.26}, {"src": "assets/audio/sfx-cop.wav", "at": 30.1, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 33.65, "vol": 0.26}, {"src": "assets/audio/sfx-luncur.wav", "at": 35.0, "vol": 0.45}, {"src": "assets/audio/sfx-pop.wav", "at": 38.2, "vol": 0.26}, {"src": "assets/audio/sfx-pop.wav", "at": 41.95, "vol": 0.26}, {"src": "assets/audio/sfx-luncur.wav", "at": 42.75, "vol": 0.45}, {"src": "assets/audio/sfx-tampal.wav", "at": 44.25, "vol": 0.4}, {"src": "assets/audio/sfx-cop.wav", "at": 46.75, "vol": 0.45}],music:null},
   muat(){return Promise.all([document.fonts.load(`80px ${FT}`),document.fonts.load(`700 40px ${FL}`)]);},
   frame(t){const ts=Math.floor(t*LANGKAH+1e-6)/LANGKAH;NLANGKAH=Math.floor(t*12+1e-6);
     const c=X,cam=kamera(t);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';
     pasang(c,cam,1);const v=1/cam.z;c.fillStyle=PAT_PAPAN;c.fillRect(cam.x-W/2*v-20,cam.y-H/2*v-20,W*v+40,H*v+40);
     serpihan(c,cam);
-    stesenHook(c,t,ts);
+    if(t<5.4)stesenHook(c,t,ts);
+    ST.forEach(S=>{if(t>S.a-.2&&t<S.b+.85)stesenPeta(c,t,ts,S);});
+    if(t>42.5)stesenAkhir(c,t,ts);
     c.setTransform(1,0,0,1,0,0);
     const g=c.createRadialGradient(W*(.35+.05*Math.sin(t*.7)),H*.3,40,W*.4,H*.35,H*.8);g.addColorStop(0,'rgba(255,236,200,.14)');g.addColorStop(1,'rgba(255,236,200,0)');
     c.fillStyle=g;c.fillRect(0,0,W,H);c.drawImage(VIN,0,0);
