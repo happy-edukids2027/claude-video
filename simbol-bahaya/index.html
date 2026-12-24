@@ -250,7 +250,7 @@ function kotLab(c,badan,rx,ry,cy){c.save();c.clip(badan);c.fillStyle='#F7FBFF';c
   c.strokeStyle='#C9DAF0';c.lineWidth=5;c.beginPath();c.moveTo(-rx*.42,cy);c.lineTo(-rx*.1,cy+ry);c.moveTo(rx*.42,cy);c.lineTo(rx*.1,cy+ry);c.stroke();
   c.fillStyle='#D8E6F7';c.fill(kotak(rx*.42,cy+ry*.3,40,32,6));c.fillStyle=P.koral;c.fillRect(rx*.5,cy+ry*.2,8,26);c.restore();}
 function aksesori(c,o,rx,ry,cy){const y=cy-ry*.3;
-  if(o.gogel){const k=o.gogel,yy=y-(1-k)*70;c.strokeStyle=P.teal;c.lineWidth=13;c.beginPath();c.moveTo(-rx*.78,yy);c.lineTo(rx*.78,yy);c.stroke();
+  if(o.gogel){const k=o.gogel,yy=y-(1-k)*70;c.strokeStyle=P.teal;c.lineWidth=13;c.beginPath();c.moveTo(-rx*.8,yy);c.lineTo(-66,yy);c.moveTo(66,yy);c.lineTo(rx*.8,yy);c.stroke();
     const g=kotak(-66,yy-33,132,64,30);c.fillStyle='rgba(190,235,255,.38)';c.fill(g);c.lineWidth=11;c.stroke(g);c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=6;c.beginPath();c.moveTo(-42,yy-16);c.lineTo(-24,yy-20);c.stroke();}
   if(o.pelitup){c.globalAlpha=clamp(o.pelitup*2);c.strokeStyle='#FFFFFF';c.lineWidth=5;c.beginPath();c.moveTo(-40,y+20);c.lineTo(-rx*.84,y+4);c.moveTo(40,y+20);c.lineTo(rx*.84,y+4);c.stroke();
     c.fillStyle='#7FD0E8';c.fill(kotak(-44,y+13,88,50,20));c.strokeStyle='#5DB4CE';c.lineWidth=4;[28,42].forEach(d=>{c.beginPath();c.moveTo(-32,y+d);c.lineTo(32,y+d);c.stroke();});c.globalAlpha=1;}}
@@ -439,7 +439,7 @@ const AKSI=[
   c.save();c.translate(640+Math.sin(t*1.2)*40*(1-k*.8),y0+165-40*k+Math.sin(t*2.4)*8);c.rotate(-.5*k+Math.sin(t*5)*.03);const ek=Math.sin(t*(11-8*k))*.3;c.fillStyle='#E5642B';c.save();c.translate(66,0);c.rotate(ek);c.beginPath();c.moveTo(0,0);c.lineTo(62,-46);c.lineTo(62,46);c.fill();c.restore();c.fillStyle='#FF8A3D';c.fill(bujur(0,0,84,54));c.fillStyle='#FFD0A3';c.fill(bujur(-12,24,54,22));muka(c,{x:-26,y:-8,lebar:40,t,ofs:1.2,bentuk:k>.85?'pejam':'titik',senyum:k>.3?-1:1,kening:k>.3?.8:null});c.restore();c.restore();
   c.strokeStyle='#FFFFFF';c.lineWidth=11;c.stroke(kt);
   const m=E.io(seg(u,.3,.8));c.save();c.translate(870,y0-55);c.rotate(-1.15*m);c.translate(0,110);botol(c,0,0,.66,{t,r:.0001,label:'PESTISID',warna:'#C8D24A',gelap:'#A0AB2E',buka:1,muka:{lx:-.4}});c.restore();
-  if(m>.9){c.strokeStyle='#8C9A3A';c.lineWidth=17;c.lineCap='round';c.beginPath();c.moveTo(778,y0-18);c.quadraticCurveTo(752,y0+10,750,y0+50);c.stroke();}
+  if(m>.9){c.strokeStyle='#8C9A3A';c.lineWidth=17;c.lineCap='round';c.beginPath();c.moveTo(796,y0-86);c.quadraticCurveTo(754,y0-70,750,y0+50);c.stroke();}
   pelakon(c,t,{x:215,r:.05*k,lengan:[.75*seg(u,1.2,1.6),.45],muka:{lx:1,ly:.4,besar:1.15,buka:.4*k,senyum:-1,kening:.8}});}
 ];
 /* simbol berlian: berputar seperti syiling jadi simbol seterusnya (tandatangan gerak) */
