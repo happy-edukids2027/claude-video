@@ -1,3 +1,5 @@
 .potret/
 .sandaran/
 .env
+.sfx
+__pycache__/

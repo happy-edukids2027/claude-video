@@ -22,3 +22,9 @@ x=calit(.5,[(0,.22),(.24,.48)]);x=x/np.abs(x).max();x=np.concatenate([x,np.zeros
 x=calit(1.1,[(0,.16),(.19,.34),(.38,.55),(.6,.75),(.8,1.05)]);simpan('tulis',x)
 n=int(1.1*SR);t=np.arange(n)/SR
 simpan('ting',sum(a*np.sin(2*np.pi*f*t)*np.exp(-t*k) for f,a,k in((1318,1,4),(2637,.45,6),(3951,.2,9)))*np.minimum(t/.004,1))
+# sapuan pemadam: dua gosokan lembut
+n=int(.75*SR);t=np.arange(n)/SR;x=tapis(R.normal(size=n),250,2200)*(np.clip(np.sin(2*np.pi*2.7*t),-1,1)**2*.8+.2)*np.sin(np.pi*t/.75)**.6;simpan('padam',x)
+# roket: deruan naik
+n=int(1.4*SR);t=np.arange(n)/SR;x=tapis(R.normal(size=n),70,700)+.6*tapis(R.normal(size=n),500,2600)*(t/1.4);simpan('roket',x*np.sin(np.pi*(t/1.4)**.7))
+# cop: hentakan
+n=int(.35*SR);t=np.arange(n)/SR;simpan('cop',np.sin(2*np.pi*(70*t+30*np.exp(-t*30)/-30*2))*np.exp(-t*16)+.5*tapis(R.normal(size=n),200,3000)*np.exp(-t*60)*4)
