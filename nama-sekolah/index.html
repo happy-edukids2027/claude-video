@@ -399,11 +399,13 @@ function serpihan(c,cam){SERPIH.forEach(p=>{if(Math.abs(p.x-cam.x)>620||(Math.ab
   keping(c,q,{isi:p.w,serat:.3,kilau:false});c.restore();});}
 
 /* == 9. SCENE ======================================================================= */
-const WAKTU={tukar:[0,1.35,2.55,3.75],lapan:1.7,akhir:5.4};
+const WAKTU={tukar:[0,1.35,2.55,3.75],lapan:1.5,akhir:5.4};
 KAM=[[0,0,15,1.0],[5.4,0,-5,1.04]];
 const SCENE={dur:WAKTU.akhir,kulit:1.25,babak1:5.4,kata:[],
-  sub:{gaya:'pil',font:"400 58px 'Bagel Fat One'",warna:KRIM,aksen:STABILO,kunci:[],y:.79,maks:4},
-  audio:{vo:[],sfx:[],music:null},
+  sub:{gaya:'pil',font:"400 58px 'Bagel Fat One'",warna:KRIM,aksen:STABILO,kunci:['lapan','8','tertukar','beza'],y:.79,maks:4},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.3,teks:'Ramai tertukar nama lapan sekolah ni! Korang boleh beza tak?'}],
+    sfx:[{src:'assets/audio/sfx-luncur.wav',at:.02,vol:.4},{src:'assets/audio/sfx-tampal.wav',at:.58,vol:.35},{src:'assets/audio/sfx-pop.wav',at:1.62,vol:.3},
+      {src:'assets/audio/sfx-luncur.wav',at:2.66,vol:.4},{src:'assets/audio/sfx-tampal.wav',at:4.42,vol:.45}],music:null},
   muat(){return Promise.all([document.fonts.load(`80px ${FT}`),document.fonts.load(`700 40px ${FL}`)]);},
   frame(t){const ts=Math.floor(t*LANGKAH+1e-6)/LANGKAH;NLANGKAH=Math.floor(t*12+1e-6);
     const c=X,cam=kamera(t);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';

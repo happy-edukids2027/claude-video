@@ -1,0 +1,2 @@
+/* masa perkataan sebenar daripada ElevenLabs */
+window.KATA=[{"w": "Ramai", "t0": 0.3, "t1": 0.78}, {"w": "tertukar", "t0": 0.86, "t1": 1.26}, {"w": "nama", "t0": 1.42, "t1": 1.58}, {"w": "lapan", "t0": 1.62, "t1": 1.9}, {"w": "sekolah", "t0": 1.98, "t1": 2.3}, {"w": "ni!", "t0": 2.42, "t1": 2.62}, {"w": "Korang", "t0": 3.02, "t1": 3.26}, {"w": "boleh", "t0": 3.34, "t1": 3.46}, {"w": "beza", "t0": 3.5, "t1": 3.82}, {"w": "tak?", "t0": 3.9, "t1": 4.3}];
