@@ -619,7 +619,7 @@ function babakTangan(c,t){const dg=DEGUP.reduce((s,q)=>s+(t>q?Math.exp(-(t-q)*8)
 
 /* 7 kucing! */
 function babakKucing(c,t){const cam=kam([[34.75,540,900,1.75],[35.7,540,950,1.08],[37.4,540,960,1.14],[39.3,540,960,1.2],[41.0,540,930,1.38],[42.2,540,920,1.2]],t);
-  const M=(q)=>E.back(seg(t,q,q+.38)),m1=M(37.72),m2=M(38.12),m3=M(38.44),ib=E.back(seg(t,34.7,35.15)),ng=potong(t,41.25,41.85)?Math.sin(PI*seg(t,41.25,41.85)):0,ng2=potong(t,42.0,42.4)?1:0;
+  const M=(q)=>E.back(seg(t,q,q+.38)),m1=M(37.72),m2=M(38.12),m3=M(38.44),ib=E.back(seg(t,34.7,35.15)),ng=E.out(seg(t,41.27,41.42))*(1-seg(t,41.8,42.1)),ng2=0;
   duniaKotak(c,cam,t,{tanpaKatil:true,buka:1,isi(){c.save();c.beginPath();c.moveTo(-500,-600);c.lineTo(1600,-600);c.lineTo(1600,1040);c.lineTo(776,1040);c.lineTo(766,1330);c.lineTo(314,1330);c.lineTo(304,1040);c.lineTo(-500,1040);c.closePath();c.clip();
     kucing(c,540,800+(1-ib)*260,1.36,{t,bulu:'ibu',belang:1,badan:1,mata:t>39.4&&t<41.2?'senyum':'buka',ngiau:ng,b:0,iris:'#5CC98A',lx:Math.sin(t*.9)});
     kucing(c,384,926+(1-m1)*330,.8,{t,bulu:'a',stokin:STOK[0],b:1.3,mata:t>39.5&&t<40.9?'senyum':'buka',iris:'#4AA8F0',miring:-.08});
@@ -654,7 +654,7 @@ const SCENE={dur:B.tamat,babak1:7,
   sub:{gaya:'polos',maks:4,font:"800 78px/1.05 'Baloo 2'",warna:'#FFFFFF',aksen:'#FFD23F',aktif:'#FFD23F',kunci:['hantu','kucing','bergerak','buka','Siasat'],bayang:'0 9px 0 #1A1036',
     y:t=>({x:W/2,y:t>=B.pagi?325:1510})},
   audio:{vo:[[1,1.25,'Pukul tiga pagi. Bawah katil asrama… ada bunyi.'],[2,7.4,'Dah seminggu, stokin kami hilang satu-satu.'],[3,13.2,'Semua kata, kerja hantu!'],[4,17.3,'Tapi Amir berani. Dia capai lampu suluh.'],[5,24.7,'Ada kotak lama. Eh… ia bergerak!'],[6,30.9,'Satu… dua… tiga… buka!'],[7,35.4,'Rupa-rupanya ibu kucing, dengan tiga ekor anaknya! Stokin tu jadi selimut.'],[8,42.9,'Jangan cepat takut. Siasat dulu!']].map(([n,at,teks])=>({src:`assets/audio/vo${n}.mp3`,at,teks})),
-    sfx:[['tuk',.2,.6],['tuk',5.96,.6],['pop',8.95,.3],['pop',9.6,.22],['pop',10.82,.4],['pop',11.12,.4],['pop',11.42,.4],['pop',11.72,.45],['angin',12.45,.38],['klik',20.93,.7],['tapak',21.15,.5],['gegar-kecil',25.98,.35],['gegar',27.85,.5],['degup',29.98,.6],['degup',30.53,.45],['degup',31.6,.4],['degup',32.4,.4],['whoosh',33.75,.4],['ting',34.65,.45],['ngiau',41.22,.24],['burung',42.45,.22],['ting',45.6,.35]].map(([n,at,vol])=>({src:`assets/audio/sfx-${n}.mp3`,at,vol})),
+    sfx:[['tuk',.2,.6],['tuk',5.96,.6],['pop',8.95,.3],['pop',9.6,.22],['pop',10.82,.4],['pop',11.12,.4],['pop',11.42,.4],['pop',11.72,.45],['angin',12.45,.38],['klik',20.93,.7],['tapak',21.15,.5],['gegar-kecil',25.98,.35],['gegar',27.85,.5],['degup',29.98,.6],['degup',30.53,.45],['degup',31.6,.4],['degup',32.4,.4],['whoosh',33.75,.4],['ting',34.65,.45],['ngiau',41.22,.4],['burung',42.45,.22],['ting',45.6,.35]].map(([n,at,vol])=>({src:`assets/audio/sfx-${n}.mp3`,at,vol})),
     loops:[{src:'assets/audio/sfx-malam.mp3',a:0,b:7,vol:.05},{src:'assets/audio/sfx-malam.mp3',a:16.8,b:34.5,vol:.04}],music:null},
   muat(){return Promise.all([document.fonts.load("800 40px 'Baloo 2'"),document.fonts.load("40px 'Luckiest Guy'")]);},
   build(tl){const J=$('#judul');wIn(tl,J,.05,{y:70,st:.07,b:6,ease:'back.out(2.2)'});wOut(tl,J,2.55);},

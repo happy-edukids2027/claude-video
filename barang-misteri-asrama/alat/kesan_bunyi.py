@@ -48,14 +48,7 @@ for i,f in enumerate([1046.5,1318.5,1568,2093]):
 simpan('ting',b)
 # whoosh
 t=T(.6);x=sum(tapis(bising(.6),lo,hi)*np.exp(-((t-c)/.13)**2) for lo,hi,c in[(300,900,.2),(700,2000,.3),(1500,4000,.38)]); simpan('whoosh',x)
-# ngiau: gelombang gigi gergaji + forman bergerak
-def ngiau(f0,f1,f2,d):
-    t=T(d);u=t/d; f=np.interp(u,[0,.3,1],[f0,f1,f2])*(1+.012*np.sin(2*np.pi*6*t)); ph=2*np.pi*np.cumsum(f)/SR; x=0
-    F1=np.interp(u,[0,.35,.7,1],[380,950,800,400]);F2=np.interp(u,[0,.35,.7,1],[2300,1750,1250,850])
-    for k in range(1,18):
-        fk=k*f; a=np.exp(-((fk-F1)/260)**2)+.7*np.exp(-((fk-F2)/380)**2)+.12*np.exp(-((fk-3600)/700)**2); x=x+np.sin(k*ph)*a/k**.35
-    return x*np.interp(u,[0,.12,.6,1],[0,1,.8,0])
-b=np.zeros(int(SR*1.7)); letak(b,ngiau(560,760,500,.7),0); letak(b,ngiau(900,1150,820,.38),.85,.55); letak(b,ngiau(1000,1250,900,.32),1.25,.45); simpan('ngiau',b)
+# ngiau: BUKAN sintesis; rakaman kucing sebenar Mixkit (sfx/93), lihat gaya.md
 # burung pagi
 b=np.zeros(int(SR*3.2))
 for a,f in[(0,2900),(.16,3200),(.32,2900),(.95,3600),(1.08,3500),(1.21,3700),(1.9,2800),(2.06,3150),(2.22,2850),(2.7,3600),(2.83,3450)]:

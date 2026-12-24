@@ -6,3 +6,4 @@
 - Tandatangan gerak: mata kuning berkelip dalam lubang kotak
 - Jenama: "Happy Edukids" 36 px di atas tengah, sepanjang video
 - Suara: Rizal (ElevenLabs), hanya suara. Kesan bunyi: `alat/kesan_bunyi.py` (sintesis sendiri)
+- Ngiau: rakaman kucing sebenar daripada Mixkit (assets.mixkit.co sfx/93, Mixkit License)
