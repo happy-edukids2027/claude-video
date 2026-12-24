@@ -1,9 +1,9 @@
-# Gaya: Kartun Cel Cerah — varian "Pagi di sekolah"
-- Palet: langit #19B5E8→#E3FAF4, dinding pic #FFE0CC, bumbung #EF6248, aksen merah #F2385A + hijau #12B886, kuning #FFD23F, dakwat #3A1B33
-- Fon: Lilita One (tajuk) + Baloo 2 800 (balon kata)
-- Watak: Danish (pelajar, tak bercakap) · Cikgu Amin (bercakap; suara lelaki Shahrul)
-- Kamera: sentiasa bergerak, paralaks 7 lapis, whip pan antara tempat
-- Sari kata: balon kata di bawah, perkataan menyala merah
-- Tandatangan gerak: helaian kalendar tercabut dan terbang
-- Jenama: "Happy Edukids" kecil di kiri atas sepanjang video
-- Beza daripada contoh bawaan: palet, fon, lokasi, watak
+# Gaya: Kraf Kertas — varian "Langit Terang"
+- Palet: langit kertas #A6ECFF, putih, kuning #FFD93B, merah #FF4F5E, jingga #FFA43D, ungu #9A7BFF, rumput #6FDB7F/#3CC27A, dakwat #3B2A5C
+- Fon: Bagel Fat One (tajuk, angka, sari kata) + Kalam 700 (tulisan tangan)
+- Dunia: satu landskap kertas panjang; kamera menyusur dari stesen ke stesen
+- Bayang kebiruan ke kanan-bawah; benda bergerak 12 langkah sesaat (stop-motion)
+- Suara: pencerita lelaki di luar skrin; tiada watak bercakap
+- Sari kata: pil ungu, kata kunci kuning, y .785
+- Jenama: "Happy Edukids" tag kertas kecil di kiri atas sepanjang video
+- Ditolak pengguna: Kartun Cel Cerah
