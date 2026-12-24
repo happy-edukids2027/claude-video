@@ -203,9 +203,11 @@ function stesen1a(c,t,ts){const A=WAKTU;
   alas(c,0,70,930,960,.018,WARNA.kertasBiru,61);
   const U=[['PKSK',-218,-60,410,540,-.10,'#3E7CB8'],['UKKM',218,-50,410,540,.09,WARNA.daunG],['UJIAN KHAS',0,215,480,520,-.02,COP]];
   U.forEach(([n,x,y,w,h,r,wr],i)=>{const k=i<2?.42+.58*seg(ts,A.ujian[i],A.ujian[i]+.4):seg(ts,A.ujian[i],A.ujian[i]+.4);
-    letak(c,x,y,{k,r,r0:.22*(i%2?1:-1),benih:31+i},a=>{kertasUjian(c,x,y,w,h,n,wr,seg(ts,A.ujian[i]+.1,A.ujian[i]+1.7),a,70+i*7);
-      tandaBetul(c,...[[x-120,y+10],[x+130,y-10],[x+155,y+150]][i],130,seg(ts,A.betul+i*.18,A.betul+i*.18+.25));});});
-  const g=ts<A.betul?1:0,px=lerp(250,330,seg(ts,A.betul,A.betul+.4)),py=lerp(150,330,seg(ts,A.betul,A.betul+.4));
+    const p=Math.sin(PI*seg(ts,A.sebut[i]-.1,A.sebut[i]+.9));c.save();c.translate(x,y);c.scale(1+.07*p,1+.07*p);c.translate(-x,-y);
+    letak(c,x,y,{k,r,r0:.22*(i%2?1:-1),benih:31+i},a=>{kertasUjian(c,x,y,w,h,n,wr,seg(ts,A.sebut[i]-.1,A.sebut[i]+.8),a+p*.8,70+i*7);
+      tandaBetul(c,...[[x-120,y+10],[x+130,y-10],[x+155,y+150]][i],130,seg(ts,A.betul+i*.18,A.betul+i*.18+.25));});c.restore();});
+  const g=ts<A.betul?1:0,ke=(a,b,d)=>E.io(seg(ts,a,b))*d,m=A.sebut;
+  const px=330+ke(A.betul,A.betul+.4,50),py=70+ke(m[1]+.7,m[2],150)+ke(A.betul,A.betul+.4,120);
   pensel(c,px-60+g*Math.sin(ts*9)*34,py+g*Math.cos(ts*7)*26,330,-.75+g*Math.sin(ts*9)*.05,.55);
   jalur(c,'Ujian saja',0,-642,106,{k:seg(ts,A.tajuk[0],A.tajuk[0]+.4),r:-.025,benih:41,tampalPita:true});
   jalur(c,'belum cukup!',0,-478,130,{k:seg(ts,A.tajuk[1],A.tajuk[1]+.4),r:.02,benih:42,isi:STABILO});}
@@ -234,13 +236,15 @@ function jenama(c){const px=34,x=AMAN.kiri+128,y=AMAN.atas+22;c.save();c.setTran
 
 /* == 9. SCENE ======================================================================= */
 const BX=1400;
-const WAKTU={ujian:[0,.15,.6],tajuk:[.3,.75,5.1,5.4],betul:2.6,pan:[4.1,5.0],sekolah:4.7,orang:5.6,akhir:8.4};
-KAM=[[0,0,0,1.06],[3.9,0,-6,1.0],[WAKTU.pan[1],BX,0,1.0],[WAKTU.akhir,BX,-6,1.05]];
-const KATA0=(()=>{let t=.4;return 'Ibu ayah, PKSK, UKKM dan ujian khas memang penting. Tapi jangan terlepas satu lagi, pemilihan sekolah!'.split(' ').map(w=>{const d=/^[A-Z]{4}/.test(w)?.8:.12+w.length*.05,o={w,t0:t,t1:t+d};t+=d+(/[.,]$/.test(w)?.12:.03);return o;});})();
+const WAKTU={ujian:[0,.15,.6],sebut:[1.3,2.3,3.44],tajuk:[.35,.85,7.6,8.2],betul:4.15,pan:[5.45,6.4],sekolah:6.15,orang:6.95,akhir:10.4};
+KAM=[[0,0,0,1.06],[5.2,0,-6,1.0],[WAKTU.pan[1],BX,0,1.0],[WAKTU.akhir,BX,-6,1.05]];
 const SCENE={
-  dur:WAKTU.akhir,kulit:2.9,babak1:WAKTU.akhir,kata:KATA0,
+  dur:WAKTU.akhir,kulit:2.9,babak1:WAKTU.akhir,kata:[],
   sub:{gaya:'pil',font:`400 58px 'Bagel Fat One'`,warna:KRIM,aksen:STABILO,kunci:['pksk','ukkm','khas','pemilihan','sekolah'],y:.79,maks:4},
-  audio:{vo:[],sfx:[],music:null},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.3,teks:'Ibu ayah, P-K-S-K, U-K-K-M dan ujian khas memang penting. Tapi jangan terlepas satu lagi… pemilihan sekolah!'}],
+    sfx:[{src:'assets/audio/sfx-tampal.mp3',at:.05,vol:.45},{src:'assets/audio/sfx-tampal.mp3',at:.85,vol:.3},
+      {src:'assets/audio/sfx-coret.mp3',at:4.2,vol:.3},{src:'assets/audio/sfx-coret.mp3',at:4.4,vol:.3},{src:'assets/audio/sfx-coret.mp3',at:4.6,vol:.3},
+      {src:'assets/audio/sfx-luncur.mp3',at:5.35,vol:.35},{src:'assets/audio/sfx-popup.mp3',at:6.2,vol:.35},{src:'assets/audio/sfx-loceng.mp3',at:9.1,vol:.35}],music:null},
   muat(){return Promise.all([document.fonts.load(`80px ${FT}`),document.fonts.load(`700 40px ${FL}`)]);},
   frame(t){const ts=LANGKAH?Math.floor(t*LANGKAH+1e-6)/LANGKAH:t;NLANGKAH=Math.floor(t*12+1e-6);
     const c=X,cam=kamera(t);c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.filter='none';
