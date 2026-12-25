@@ -27,5 +27,5 @@ q8=lambda x: np.round(np.clip(x,0,1)*255)
 simpan('topeng',Image.fromarray(np.dstack([q8(mt[...,1]),q8(mp[...,0]),near*16]).astype(np.uint8)),optimize=True)
 k=json.load(open(f'{i}/kamera.json')); b={}
 for q,nm in enumerate(k['barang'],1):
-    ys,xs=np.where(inb&(ids==q)); b[nm]=dict(id=q,x0=float(xs.min()/ids.shape[1]),x1=float(xs.max()/ids.shape[1]),y0=float(ys.min()/ids.shape[0]),y1=float(ys.max()/ids.shape[0]),z=float(zp[inb&(ids==q)].mean()*8))
+    ys,xs=np.where(inb&(ids==q)); b[nm]=dict(id=q,x0=float(xs.min()/ids.shape[1]),x1=float(xs.max()/ids.shape[1]),y0=float(ys.min()/ids.shape[0]),y1=float(ys.max()/ids.shape[0]),z=float(zp[inb&(ids==q)].mean()*16))
 k['barang']=b; k['tex']=TEX; nm=os.path.basename(i.rstrip('/')); open(f'{o}/{nm}.js','w').write(f'(window.PLAT=window.PLAT||{{}})[{nm!r}]='+json.dumps(k)+';'); print(json.dumps(b,indent=0)[:900])

@@ -23,7 +23,7 @@ const WAKTU = {
   babak1: {a: 0, b: 5.8, judul: .15,
     hilang: {selipar: 2.0, stokin: 2.27, anak: 2.54, hanger: 3.35, baldi: 3.08, tuala: 2.81, sabun: 3.62, seluar: 4.85}}
 };
-/* arah lari (meter, ruang bilik: x kanan, y ke dalam, z atas) + putaran skrin (rad) */
+/* arah lari (meter, ruang set: x kanan, y ke dalam, z atas) + putaran skrin (rad) */
 const LARI = {selipar: [-2.2, -.3, 0, .9], stokin: [2.0, -.5, .5, -.8], anak: [-.4, -.7, 2.6, .5], hanger: [-2.2, -.4, .3, .7],
   baldi: [2.3, -.3, .05, -.35], tuala: [.1, -.4, 2.4, -.3], sabun: [2.0, -.5, .1, -.7], seluar: [.5, -.9, 2.8, .6]};
 const GANTUNG = ['stokin', 'anak', 'hanger', 'seluar'];
@@ -34,7 +34,7 @@ const CAM = new THREE.PerspectiveCamera(58, W / H, .05, 40);
 const debuC = kanvas(W, H, $('#dunia')), dx2 = debuC.getContext('2d');
 
 const VERT = `uniform sampler2D zt; uniform vec2 tan2; uniform vec3 geser, pusat; uniform float putar; varying vec2 u;
-void main(){ u=uv; vec4 q=texture2D(zt,uv); float z=(floor(q.r*255.+.5)*256.+floor(q.g*255.+.5))/65535.*8.;
+void main(){ u=uv; vec4 q=texture2D(zt,uv); float z=(floor(q.r*255.+.5)*256.+floor(q.g*255.+.5))/65535.*16.;
  vec3 p=vec3((uv*2.-1.)*tan2*z,-z)-pusat; float c=cos(putar),s=sin(putar); p=vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z)+pusat+geser;
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`;
 const FPLAT = `uniform sampler2D ts, tn, tp, idt; uniform float ada[9]; uniform float lapis; varying vec2 u;
@@ -115,10 +115,10 @@ const SCENE = {
   frame(t) {
     const B = WAKTU.babak1, k = E.io(seg(t, 0, 3.7)), z = E.io(seg(t, 3.5, 4.7));
     /* kamera dalam ruang plat: dolly + anjak sisi, kemudian menerpa ke seluar dalam */
-    CAM.position.set(lerp(-.05, .04, k), lerp(.025, -.01, k) + .004 * nz(t * .8, 3), -lerp(0, .07, k) - .03 * z);
+    CAM.position.set(lerp(-.05, .06, k), lerp(.025, -.01, k) + .004 * nz(t * .8, 3), -lerp(0, .12, k) - .1 * z);
     const s = P1.barang.seluar.pusat, fx = lerp(0, s.x, .75 * z), fy = lerp(0, s.y, .7 * z);
     CAM.lookAt(fx + .012 * nz(t * .5, 1), fy + .01 * nz(t * .5, 2), s.z - .15);
-    CAM.fov = 2 * Math.atan(P1.D.tan * lerp(.95, .86, k) * lerp(1, .74, z)) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
+    CAM.fov = 2 * Math.atan(P1.D.tan * lerp(.92, .85, k) * lerp(1, .74, z)) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
     Object.keys(B.hilang).forEach(n => aturBarang(P1, n, t, B.hilang[n]));
     REN.clear(); REN.render(P1.sc, CAM); habuk(t, P1, B.hilang);
   }

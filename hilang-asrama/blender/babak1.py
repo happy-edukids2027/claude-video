@@ -1,4 +1,4 @@
-"""Babak 1 - bilik asrama dengan 8 barang (bpy 5.3 + Cycles).
+"""Babak 1 - ampaian luar di belakang blok asrama, 8 barang (bpy 5.3 + Cycles).
    python babak1.py OUT_DIR [--spp 40] [--skala 1] [--hanya penuh,...]   -> plat foto + kedalaman + topeng"""
 import bpy, bmesh, math, random, sys, os, time, argparse, json
 from mathutils import Vector, noise
@@ -82,6 +82,8 @@ m=M['seluar']; N=m.node_tree.nodes; L=m.node_tree.links; b=N[m['b']]
 tc=N.new('ShaderNodeTexCoord'); v=N.new('ShaderNodeTexVoronoi'); v.inputs['Scale'].default_value=24; v.inputs['Randomness'].default_value=.25
 r=N.new('ShaderNodeValToRGB'); r.color_ramp.interpolation='CONSTANT'; r.color_ramp.elements[0].color=lin('#ffd34d'); r.color_ramp.elements[1].color=lin('#2f66b3'); r.color_ramp.elements[1].position=.27
 v.voronoi_dimensions='2D'; v.inputs['Randomness'].default_value=.12; sx=N.new('ShaderNodeSeparateXYZ'); cx_=N.new('ShaderNodeCombineXYZ'); L.new(tc.outputs['Object'],sx.inputs[0]); L.new(sx.outputs[0],cx_.inputs[0]); L.new(sx.outputs[2],cx_.inputs[1]); L.new(cx_.outputs[0],v.inputs['Vector']); L.new(v.outputs['Distance'],r.inputs[0]); L.new(r.outputs[0],b.inputs['Base Color'])
+M['simen']=mat('simen','#a9a498',.7,bump=(38,.5,.006),var=(1.3,'#6f6b62',.8)); M['paip']=mat('paip','#9aa3a6',.38,metal=.7,bump=(50,.1,.002),var=(9,'#7a4a2c',.75))
+M['rumput']=mat('rumput','#5d8a34',.6,var=(1.1,'#8fa347',.7)); M['tanah']=mat('tanah','#6b5a3e',.95,bump=(20,.8,.03)); M['daun']=mat('daun','#3f6b2a',.55); M['pintu']=mat('pintu','#7a4b2b',.45); M['gelapT']=mat('gelapT','#2c3a3c',.15,coat=.3)
 # lantai jubin
 m=mat('lantai','#d8d2c4',.22,coat=.1); N=m.node_tree.nodes; L=m.node_tree.links; b=N[m['b']]
 tc=N.new('ShaderNodeTexCoord'); br=N.new('ShaderNodeTexBrick'); br.offset=0; I=br.inputs
@@ -95,60 +97,52 @@ n2=N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value=5; n2.inputs['D
 mr=N.new('ShaderNodeMapRange'); mr.inputs[3].default_value=.12; mr.inputs[4].default_value=.45; L.new(n2.outputs[0],mr.inputs[0]); L.new(mr.outputs[0],b.inputs['Roughness'])
 bu=N.new('ShaderNodeBump'); bu.invert=True; bu.inputs['Distance'].default_value=.002; bu.inputs['Strength'].default_value=.6; L.new(br.outputs['Fac'],bu.inputs['Height']); L.new(bu.outputs[0],b.inputs['Normal'])
 M['lantai']=m
-# ------------------------------------------------------------------ bilik
-XL,XR,YB,YF,ZT=-1.75,1.75,1.25,-4.2,3.05
-box('lantai',(0,-1.5,-.05),(3.6,5.6,.1),M['lantai'],0)
-box('blkA',(0,YB+.05,1.15+(ZT-1.15)/2),(3.6,.1,ZT-1.15),M['dindingA'],0); box('blkB',(0,YB+.045,.575),(3.6,.11,1.15),M['dindingB'],0)
-box('jalur',(0,YB-.012,1.15),(3.6,.012,.03),M['kayu'],.003); box('kaki',(0,YB-.02,.05),(3.6,.02,.1),M['kunci'],.004)
-box('siling',(0,-1.5,ZT+.05),(3.6,5.6,.1),M['dindingA'],0)
-box('knn',(XR+.05,-1.5,ZT/2),(.1,5.6,ZT),M['dindingA'],0)
-# dinding kiri bertingkap: y -1.9..0.55, z .95..2.35
-WY0,WY1,WZ0,WZ1=-1.9,.55,.95,2.4
-for nm,y0,y1,z0,z1 in (('k1',YF,WY0,0,ZT),('k2',WY1,YB,0,ZT),('k3',WY0,WY1,0,WZ0),('k4',WY0,WY1,WZ1,ZT)):
-    box(nm,(XL-.05,(y0+y1)/2,(z0+z1)/2),(.1,y1-y0,z1-z0),M['dindingA'],0)
-for i in range(5):
-    y=WY0+(WY1-WY0)*i/4; box('bt%d'%i,(XL-.05,y,(WZ0+WZ1)/2),(.06,.04,WZ1-WZ0),M['putih'],.004)
-for i in range(9):
-    z=WZ0+.08+i*(WZ1-WZ0-.1)/8; box('nk%d'%i,(XL-.05,(WY0+WY1)/2,z),(.1,WY1-WY0,.008),M['kunci'],.001,rot=(0,math.radians(38),0))
-# almari besi di kanan belakang
-for i in range(2):
-    x=1.36; z=.95; 
-box('alm',(1.42,.92,.98),(.62,.6,1.96),M['kunci'],.008)
-for j,z in enumerate((.5,1.46)):
-    box('pin%d'%j,(1.42,.612,z),(.57,.02,.9),M['kunci'],.006); box('hdl%d'%j,(1.2,.59,z),(.018,.03,.12),M['wayar'],.004)
-    for k in range(5): box('lv%d%d'%(j,k),(1.46,.602,z+.3-k*.028),(.26,.014,.008),M['besi'],.002)
+# ------------------------------------------------------------------ luar: blok asrama, rumput, lantai simen
+box('simen',(0,-1.6,-.05),(9,7.6,.1),M['simen'],.01)
+for x in (-1.5,0,1.5): box('sendi',(x,-1.6,.0005),(.012,7.6,.002),M['tanah'],0)
+box('tanah',(0,3.9,-.07),(16,3.6,.1),M['tanah'],0)
+V=[];F_=[]
+for i in range(42000):
+    x=random.uniform(-3.4,3.4); y=2.2+2.45*random.random(); h=random.uniform(.035,.12); q=random.uniform(0,6.28); w=.0045; dx,dy=w*math.cos(q),w*math.sin(q); lx,ly=random.gauss(0,.025),random.gauss(0,.025); n=len(V)
+    V+=[(x-dx,y-dy,-.02),(x+dx,y+dy,-.02),(x+lx,y+ly,h)]; F_.append((n,n+1,n+2))
+mesh('rumput',V,F_,m=M['rumput'],smooth=False)
+WY=5.0
+box('longkang',(0,4.72,-.01),(16,.3,.08),M['simen'],.01)
+box('dA',(0,WY+.1,2.05),(16,.2,1.9),M['dindingA'],0); box('dB',(0,WY+.095,.55),(16,.21,1.1),M['dindingB'],0); box('dJ',(0,WY-.012,1.1),(16,.03,.04),M['putih'],.004)
+box('dA2',(0,WY+.1,6.2),(16,.2,6.2),M['dindingA'],0)
+box('lantai2',(0,WY-.45,3.05),(16,1.1,.18),M['putih'],.01); box('parapet',(0,WY-.95,3.62),(16,.1,.96),M['dindingB'],.01); box('kepala',(0,WY-.95,4.13),(16,.16,.07),M['putih'],.01)
+for x in (-2.75,.95,4.6): box('tgk',(x,WY-.93,3.0 if False else 1.5),(.0001,.0001,.0001),M['putih'],0); box('tiangB',(x+.0,WY-.95,1.48),(.2,.2,2.96),M['dindingA'],.012); box('tiangB2',(x,WY-.95,5.6),(.2,.2,2.95),M['dindingA'],.012)
+def nako(cx,z0,z1,wd):
+    box('lubang',(cx,WY-.005,(z0+z1)/2),(wd,.03,z1-z0),M['gelapT'],0)
+    for q in (-.5,0,.5): box('bg',(cx+q*wd,WY-.03,(z0+z1)/2),(.05,.06,z1-z0+.05),M['putih'],.004)
+    for z in (z0,z1): box('bg2',(cx,WY-.03,z),(wd+.05,.06,.05),M['putih'],.004)
+    n=9
+    for i in range(n): box('nk',(cx,WY-.035,z0+(i+.5)*(z1-z0)/n),(wd-.05,.09,.008),M['kunci'],.001,rot=(math.radians(-42),0,0))
+nako(-.35,1.25,2.45,1.5); nako(2.5,1.25,2.45,1.3); nako(-.2,4.5,5.7,1.6); nako(2.6,4.5,5.7,1.4)
+box('pintu',(-1.85,WY-.01,1.03),(.86,.05,2.06),M['pintu'],.006); box('pintu2',(-2.0,WY-.01,4.2),(.86,.05,2.1),M['pintu'],.006); box('tombol',(-1.53,WY-.05,1.0),(.03,.06,.12),M['wayar'],.006)
+tube('paipair',[(1.62,WY-.06,0),(1.62,WY-.06,8)],.04,M['putih'])
+# pokok renek di kaki dinding + dahan (bayang bertompok), semuanya daun kecil
+def daun(name,pus,rad,n,sz):
+    V=[];F_=[]
+    for i in range(n):
+        while 1:
+            p=Vector([random.uniform(-1,1) for _ in range(3)])
+            if .55<p.length<1: break
+        c=Vector(pus)+Vector((p.x*rad[0],p.y*rad[1],p.z*rad[2])); a_=Vector([random.gauss(0,1) for _ in range(3)]).normalized(); b_=a_.orthogonal().normalized(); k=len(V); L_=sz*random.uniform(.6,1.3)
+        V+=[tuple(c-a_*L_),tuple(c+b_*L_*.4),tuple(c+a_*L_),tuple(c-b_*L_*.4)]; F_.append((k,k+1,k+2,k+3))
+    return mesh(name,V,F_,m=M['daun'],smooth=False)
+for x,q in ((-2.9,.5),(.55,.36),(1.15,.42),(2.6,.5)): daun('renek',(x,4.35,q*.8),(q,.3,q*.85),2600,.045)
+o=daun('dahan',(-5.6,-1.4,4.7),(1.6,2.2,.8),2300,.09); o.visible_camera=False
 BILIK=set(COL.objects)
-# ------------------------------------------------------------------ katil dua tingkat
-BX0,BX1,BY0,BY1=-1.02,.98,.12,1.02; r=.021; MB=M['besi']
+# ------------------------------------------------------------------ ampaian besi: dua tingkat dawai
+BX0,BX1,LY=-.88,.88,.06; BY0=LY; RZ=1.78; LZ=1.24
 for x in (BX0,BX1):
-    for y in (BY0,BY1): tube('tiang',[(x,y,0),(x,y,1.98)],r*1.15,MB); 
-    for z in (.4,.62,.82,1.42,1.66,1.9): tube('hd',[(x,BY0,z),(x,BY1,z)],r*.75,MB)
-for y in (BY0,BY1):
-    for z in (.4,1.42): box('rel',(-.02,y,z),(BX1-BX0,.03,.055),MB,.005)
-RZ=1.78
-tube('relA',[(BX0,BY0,RZ),(BX1,BY0,RZ)],r*.8,MB); tube('relA2',[(BX0,BY0,1.62),(BX1,BY0,1.62)],r*.6,MB); tube('relB',[(BX0,BY1,RZ),(BX1,BY1,RZ)],r*.8,MB)
-def tilam(z,tag):
-    bm=bmesh.new(); bmesh.ops.create_grid(bm,x_segments=80,y_segments=40,size=.5)
-    uv=bm.loops.layers.uv.new()
-    for f in bm.faces:
-        for l in f.loops: l[uv].uv=(l.vert.co.x*1.95*.62,l.vert.co.y*.95*.62)
-    for v_ in bm.verts:
-        x,y=v_.co.x*2.06,v_.co.y*1.02; ex=max(0,abs(x)-.95); ey=max(0,abs(y)-.41); d=ex+ey
-        h=.115+.012*noise.noise(Vector((x*3,y*3,z)))+.006*noise.noise(Vector((x*11,y*9,z)))
-        X=max(-.96,min(.96,x)); Y=max(-.425,min(.425,y)); v_.co=(X-.02,Y+.57,z+max(0,h-d*1.25))
-    me=bpy.data.meshes.new('tl'); bm.to_mesh(me); bm.free(); o=ob('tilam'+tag,me,M['tilam']); subs(o); return o
-tilam(.43,'b'); tilam(1.45,'a')
-bm=bmesh.new(); bmesh.ops.create_uvsphere(bm,u_segments=48,v_segments=24,radius=1)
-for v_ in bm.verts:
-    x,y,z=v_.co; sx=math.copysign(abs(x)**.45,x); sy=math.copysign(abs(y)**.45,y); n_=noise.noise(Vector((x*2,y*2,z)))*.12
-    v_.co=(sx*.2,sy*.3,z*.075*(1+n_)*(1.1-.35*(abs(sx)**4+abs(sy)**4)/2))
-me=bpy.data.meshes.new('bt'); bm.to_mesh(me); bm.free(); o=ob('bantal',me,M['bantal']); o.location=(-.76,.6,.61); o.rotation_euler=(.05,-.12,.08); subs(o)
-# ------------------------------------------------------------------ tali jemuran bawah katil atas
-LZ,LY=1.3,.06
-def sag(x): u=(x-BX0)/(BX1-BX0); return LZ-.05*4*u*(1-u)
-tube('tali',[(BX0,LY,LZ)]+[(BX0+(BX1-BX0)*i/40,LY,sag(BX0+(BX1-BX0)*i/40)) for i in range(41)],.0035,M['tali'])
-def pegs(x):
-    z=sag(x)
+    tube('tiang',[(x,LY,0),(x,LY,1.9)],.024,M['paip']); box('tapak',(x,LY,.02),(.2,.2,.04),M['simen'],.01)
+    for z in (RZ,LZ): tube('palang',[(x,LY-.16,z),(x,LY+.16,z)],.013,M['paip'])
+def sag(x,Z=LZ): u=(x-BX0)/(BX1-BX0); return Z-.045*4*u*(1-u)
+for Z in (LZ,RZ): tube('tali',[(BX0+(BX1-BX0)*i/40,LY,sag(BX0+(BX1-BX0)*i/40,Z)) for i in range(41)],.0032,M['tali'])
+def pegs(x,Z=LZ):
+    z=sag(x,Z)
     for s in (-1,1): box('pg',(x,LY+s*.0055,z-.018),(.011,.008,.07),M['penyepit'],.002,rot=(s*.09,0,0))
     tube('pgs',[(x-.007,LY,z-.012),(x+.007,LY,z-.012)],.006,M['wayar'])
 IT={}   # nama -> empty (barang)
@@ -168,17 +162,17 @@ def cloth(o,pins,frames,mass=.25,stiff=12,bend=.4,cols=(),shrink=0,self_=False,p
     dg=bpy.context.evaluated_depsgraph_get(); me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data=me; S.frame_set(1)
     me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
 # --- tuala: jatuhkan ke atas rel
-e=IT['tuala']=empty('tuala'); W_,H_=.46,1.02; nx,ny=56,124
-v_=[(-.47+W_*(i/nx-.5),BY0+H_*(j/ny-.42),RZ+.03+.004*noise.noise(Vector((i*.1,j*.1,0)))) for j in range(ny+1) for i in range(nx+1)]
+e=IT['tuala']=empty('tuala'); W_,H_=.46,.86; TX=-.5; RT=sag(TX,RZ); nx,ny=56,124
+v_=[(TX+W_*(i/nx-.5),BY0+H_*(j/ny-.42),RT+.02+.004*noise.noise(Vector((i*.1,j*.1,0)))) for j in range(ny+1) for i in range(nx+1)]
 f_=[(j*(nx+1)+i,j*(nx+1)+i+1,(j+1)*(nx+1)+i+1,(j+1)*(nx+1)+i) for j in range(ny) for i in range(nx)]
-bm=bmesh.new(); bmesh.ops.create_cone(bm,segments=24,radius1=.019,radius2=.019,depth=2,cap_ends=True); me=bpy.data.meshes.new('k'); bm.to_mesh(me); bm.free(); kol=ob('kol',me); kol.rotation_euler=(0,math.pi/2,0); kol.location=(0,BY0,RZ)
+bm=bmesh.new(); bmesh.ops.create_cone(bm,segments=24,radius1=.006,radius2=.006,depth=2,cap_ends=True); me=bpy.data.meshes.new('k'); bm.to_mesh(me); bm.free(); kol=ob('kol',me); kol.rotation_euler=(0,math.pi/2,0); kol.location=(0,BY0,RT)
 o=mesh('tualaM',v_,f_,m=M['tuala']); o.data.materials.append(M['tualaJ'])
 for p in o.data.polygons:
     j=p.index//nx
     if any(lo<=j<hi for lo,hi in ((8,12),(14,16),(ny-12,ny-8),(ny-16,ny-14))): p.material_index=1
 cloth(o,[(ny*42//100)*(nx+1)+i for i in range(0,nx+1)],70,mass=.5,stiff=20,bend=1.5,cols=[kol]); solid(o,.007); subs(o); o.parent=e; bpy.data.objects.remove(kol)
 # --- seluar dalam (boxer)
-e=IT['seluar']=empty('seluar'); cx=.2; zt=sag(cx)-.005; n_=64; rows=[]; V=[]; F_=[]; PM=[]
+e=IT['seluar']=empty('seluar'); cx=-.08; zt=sag(cx)-.005; n_=64; rows=[]; V=[]; F_=[]; PM=[]
 def ring(cx0,z,wx,wy,nn=n_): return [(cx0+wx*math.cos(2*math.pi*i/nn),LY+wy*math.sin(2*math.pi*i/nn),z) for i in range(nn)]
 NB=22; hb=.2
 for j in range(NB+1):
@@ -226,9 +220,9 @@ def stokin(cx,flip,seed):
     o=mesh('st',V,F_,m=M['stokin'],parent=e); o.data.materials.append(M['stokinB'])
     for p,k in zip(o.data.polygons,MI): p.material_index=k
     solid(o,.003); subs(o); pegs(cx)
-stokin(.55,1,1.3); stokin(.73,1,5.1)
+stokin(.36,1,1.3); stokin(.55,1,5.1)
 # --- anak tudung
-e=IT['anak']=empty('anak'); cx=-.22; zt=sag(cx)-.004; K=72; J=40; V=[];F_=[]
+e=IT['anak']=empty('anak'); cx=-.56; zt=sag(cx)-.004; K=72; J=40; V=[];F_=[]
 prof=[(0,.012),(.03,.05),(.08,.086),(.15,.102),(.2,.1),(.24,.092),(.28,.105),(.33,.135),(.36,.15)]
 def rad(z):
     for (a0,b0),(a1,b1) in zip(prof,prof[1:]):
@@ -254,12 +248,12 @@ cloth(o,pin,7,mass=.12,stiff=30,bend=6); solid(o,.003); subs(o); o.parent=e; peg
 # --- hanger (2)
 e=IT['hanger']=empty('hanger')
 def hanger(cx,m,ry):
-    h=empty('hh',(cx,LY,sag(cx))); h.parent=e; h.rotation_euler=(0,.03,ry)
+    h=empty('hh',(cx,LY,sag(cx,RZ))); h.parent=e; h.rotation_euler=(0,.03,ry)
     pts=[(math.sin(q)*.022,0,-.018+.022*math.cos(q)) for q in [math.radians(d) for d in range(-110,181,15)]]+[(0,0,-.06),(0,0,-.085)]
     tube('hk',pts,.0028,M['wayar'],h)
     tube('hb',[(0,0,-.08),(.03,0,-.088),(.17,0,-.165),(.2,0,-.185),(.2,0,-.2),(.185,0,-.207),(0,0,-.207),(-.185,0,-.207),(-.2,0,-.2),(-.2,0,-.185),(-.17,0,-.165),(-.03,0,-.088)],.0052,m,h,cyc=True,bez=True)
     for s in (-1,1): tube('hc',[(s*.115,0,-.135),(s*.112,0,-.15),(s*.105,0,-.152),(s*.1,0,-.142)],.0028,m,h,bez=True)
-hanger(-.62,M['hanger'],.12); hanger(-.55,M['hanger2'],-.2)
+hanger(.24,M['hanger'],.12); hanger(.47,M['hanger2'],-.16)
 # --- selipar jepun
 e=IT['selipar']=empty('selipar')
 def selipar(x,y,rot,side):
@@ -288,25 +282,22 @@ for s in (-1,1): box('tg',(bx+s*.162,by,.245),(.014,.034,.04),M['baldi'],.004,pa
 tube('pm',[(bx+.168*math.cos(q),by-.05*math.sin(q)-.02*math.sin(q),.245-.1*math.sin(q)) for q in [math.pi*i/30 for i in range(31)]],.0028,M['wayar'],e)
 # --- sabun
 e=IT['sabun']=empty('sabun'); box('sb',(.4,-.4,.122),(.175,.062,.24),M['sabun'],.004,rot=(0,0,.22),parent=e)
-# kasut sekolah? tidak: kekalkan 8 barang sahaja. Buku di tilam bawah = hiasan
-for i,(c,w) in enumerate((('#7d3f3a',.21),('#e7dcc0',.2),('#33566b',.19))): box('bk%d'%i,(.62,.62,.56+i*.022),(w,.15,.02),mat('bk%d'%i,c,.6),.002,rot=(0,0,.2-.15*i))
 # ------------------------------------------------------------------ cahaya
-w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND'); bg.inputs[0].default_value=(.55,.72,1,1); bg.inputs[1].default_value=1.2
+w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; bg=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND'); bg.inputs[0].default_value=(.55,.72,1,1); bg.inputs[1].default_value=.95
 def lampu(t,name,loc,rot,en,col,**k):
     l=bpy.data.lights.new(name,t); l.energy=en; l.color=col
     for q,z in k.items(): setattr(l,q,z)
     o=bpy.data.objects.new(name,l); COL.objects.link(o); o.location=loc; o.rotation_euler=rot; return o
-d=Vector((1.0,.62,-.62)).normalized()
-sun=lampu('SUN','matahari',(0,0,5),d.to_track_quat('-Z','Y').to_euler(),9,(1,.8,.56),angle=.012)
-lampu('AREA','tingkap',(XL-.25,(WY0+WY1)/2,(WZ0+WZ1)/2),(0,-math.pi/2,0),55,(.8,.9,1),shape='RECTANGLE',size=1.5,size_y=2.4)
-o=lampu('AREA','isi',(.6,-3.6,2.5),(math.radians(62),0,.15),60,(1,.94,.86),shape='RECTANGLE',size=2.4,size_y=1.2); o.visible_camera=False; o.visible_glossy=False
+d=Vector((1.0,.85,-.95)).normalized()
+sun=lampu('SUN','matahari',(0,0,5),d.to_track_quat('-Z','Y').to_euler(),5.5,(1,.84,.63),angle=.012)
 # ------------------------------------------------------------------ kamera (tengah laluan) & plat
 cam=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',cam); COL.objects.link(co); S.camera=co; cam.sensor_fit='VERTICAL'; cam.sensor_height=36; cam.lens=29.5
 p=Vector((-.1,-2.85,1.2)); tgt=Vector((-.01,.2,1.0)); co.location=p; co.rotation_euler=(tgt-p).to_track_quat('-Z','Y').to_euler()
+cam.dof.use_dof=True; cam.dof.aperture_fstop=.9; cam.dof.focus_distance=(Vector((0,LY,1))-p).length
 R=S.render; R.engine='CYCLES'; C=S.cycles; C.samples=a.spp; C.use_adaptive_sampling=True; C.adaptive_threshold=.035; C.use_denoising=True; C.denoiser='OPENIMAGEDENOISE'
 C.max_bounces=5; C.diffuse_bounces=4; C.glossy_bounces=2; C.transmission_bounces=2; C.caustics_reflective=False; C.caustics_refractive=False; C.sample_clamp_indirect=4
 R.resolution_x=864; R.resolution_y=1536; R.resolution_percentage=int(100*a.skala); R.use_persistent_data=True
-VS=S.view_settings; VS.view_transform='AgX'; VS.look='AgX - High Contrast'; VS.exposure=.15
+VS=S.view_settings; VS.view_transform='AgX'; VS.look='AgX - High Contrast'; VS.exposure=-.12
 R.image_settings.file_format='JPEG'; R.image_settings.quality=95
 os.makedirs(a.out,exist_ok=True); bpy.context.view_layer.update()
 BR=[o for e in IT.values() for o in e.children_recursive]; BRS=set(BR)|set(IT.values())
@@ -323,12 +314,12 @@ render('penuh')
 lihat(BR,False); render('tengah_s'); lihat(TG,False); render('bilik_s')
 sorok(BR,True); render('bilik_n'); lihat(TG,True); render('tengah_n')
 sorok(BR,False); lihat(BR,True)
-# data: kedalaman (z kamera/8) dan topeng, bahan pancar
-C.use_denoising=False; VS.view_transform='Raw'; VS.look='None'; VS.exposure=0; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGB'; R.image_settings.color_depth='16'; C.max_bounces=0; S.world=None
+# data: kedalaman (z kamera/16) dan topeng, bahan pancar
+cam.dof.use_dof=False; C.use_denoising=False; VS.view_transform='Raw'; VS.look='None'; VS.exposure=0; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGB'; R.image_settings.color_depth='16'; C.max_bounces=0; S.world=None
 def pancar(nm,f):
     m=bpy.data.materials.new(nm); m.use_nodes=True; N=m.node_tree.nodes; L=m.node_tree.links; N.clear(); o=N.new('ShaderNodeOutputMaterial'); e=N.new('ShaderNodeEmission'); L.new(e.outputs[0],o.inputs[0]); f(N,L,e); return m
 def fz(N,L,e):
-    c=N.new('ShaderNodeCameraData'); d=N.new('ShaderNodeMath'); d.operation='DIVIDE'; d.inputs[1].default_value=8; L.new(c.outputs['View Z Depth'],d.inputs[0]); L.new(d.outputs[0],e.inputs[0])
+    c=N.new('ShaderNodeCameraData'); d=N.new('ShaderNodeMath'); d.operation='DIVIDE'; d.inputs[1].default_value=16; L.new(c.outputs['View Z Depth'],d.inputs[0]); L.new(d.outputs[0],e.inputs[0])
 def fm(N,L,e): c=N.new('ShaderNodeObjectInfo'); L.new(c.outputs['Color'],e.inputs[0])
 VL=bpy.context.view_layer; VL.material_override=pancar('z',fz); C.samples=1; C.filter_width=.01; C.use_adaptive_sampling=False
 render('z_penuh'); sorok(BR,True); render('z_tengah'); sorok(TG,True); render('z_bilik'); sorok(BR,False); sorok(TG,False)
