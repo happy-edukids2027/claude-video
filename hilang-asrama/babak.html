@@ -7,21 +7,21 @@
 <style>
 #stage{background:#2a2620}
 #dunia,#dunia canvas{position:absolute;inset:0;width:100%;height:100%}
-#gelap{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,10,.62) 0%,rgba(28,20,10,.38) 20%,rgba(28,20,10,0) 34%),radial-gradient(120% 80% at 50% 48%,transparent 62%,rgba(20,14,8,.5) 100%)}
-.judul{position:absolute;left:70px;width:860px;font:800 104px/1.02 'Sora',sans-serif;letter-spacing:-.035em;color:#FFF8EA;opacity:0;text-shadow:0 3px 3px rgba(30,18,6,.55),0 8px 40px rgba(30,18,6,.75)}
+#gelap{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,10,.4) 0%,rgba(28,20,10,.24) 20%,rgba(28,20,10,0) 34%),radial-gradient(120% 80% at 50% 48%,transparent 62%,rgba(20,14,8,.36) 100%)}
+.judul{position:absolute;left:70px;top:252px;width:900px;font:800 100px/1.02 'Sora',sans-serif;letter-spacing:-.035em;color:#FFF8EA;opacity:0;text-shadow:0 3px 3px rgba(30,18,6,.55),0 8px 40px rgba(30,18,6,.75)}
 .judul em{font-style:normal;color:#FFD23F}
 #jenama{position:absolute;left:70px;top:190px;font:600 32px/1 'Sora',sans-serif;color:#FFF8EA;opacity:.88;letter-spacing:.01em;text-shadow:0 1px 3px rgba(20,12,4,.8),0 0 14px rgba(20,12,4,.5)}
 </style>
 <!--@BODY-->
 <div id="dunia"></div><div id="gelap"></div>
-<div class="judul" id="tJudul"><em>8 barang</em> yang selalu hilang di asrama</div>
+<div class="judul" id="tJudul"><em>8 barang</em> selalu hilang di asrama</div>
 <div id="jenama">Happy Edukids</div>
 <!--@SCRIPT-->
 /* Setiap babak = plat foto Cycles berlapis (bilik / tengah / barang) + kedalaman.
    Kamera benar-benar bergerak dalam ruang plat; barang dipotong ikut topeng dan "disambar". */
 const WAKTU = {
   babak1: {a: 0, b: 5.8, judul: .15,
-    hilang: {selipar: 2.0, stokin: 2.27, anak: 2.54, hanger: 2.81, baldi: 3.08, tuala: 3.35, sabun: 3.62, seluar: 4.85}}
+    hilang: {selipar: 2.0, stokin: 2.27, anak: 2.54, hanger: 3.35, baldi: 3.08, tuala: 2.81, sabun: 3.62, seluar: 4.85}}
 };
 /* arah lari (meter, ruang bilik: x kanan, y ke dalam, z atas) + putaran skrin (rad) */
 const LARI = {selipar: [-2.2, -.3, 0, .9], stokin: [2.0, -.5, .5, -.8], anak: [-.4, -.7, 2.6, .5], hanger: [-2.2, -.4, .3, .7],
@@ -40,6 +40,7 @@ void main(){ u=uv; vec4 q=texture2D(zt,uv); float z=(floor(q.r*255.+.5)*256.+flo
 const FPLAT = `uniform sampler2D ts, tn, tp, idt; uniform float ada[9]; uniform float lapis; varying vec2 u;
 float vis(vec2 p){ int k=int(texture2D(idt,p).b*255./16.+.5); float v=1.; for(int i=0;i<9;i++) if(i==k) v=ada[i]; return v; }
 void main(){ float v=0.; for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) v+=vis(u+vec2(float(i),float(j)*.5625)*.011); v/=25.;
+ v*=1.-smoothstep(.3,.8,texture2D(tp,u).g);
  vec3 c=mix(texture2D(tn,u).rgb,texture2D(ts,u).rgb,v); float al=lapis>.5?smoothstep(.12,.95,texture2D(tp,u).r):1.; gl_FragColor=vec4(c*al,al); }`;
 const FBAR = `uniform sampler2D ts, tp, idt; uniform float id, kuat; varying vec2 u;
 void main(){ float k=floor(texture2D(idt,u).b*255./16.+.5); float al=abs(k-id)<.5?smoothstep(.1,.95,texture2D(tp,u).g):0.; if(al<.004) discard; al*=kuat; gl_FragColor=vec4(texture2D(ts,u).rgb*al,al); }`;
@@ -77,7 +78,7 @@ async function binaPlat(nama) {
 const LAMA = .34, laju = s => { const q = clamp(s / LAMA, 0, 1.15); return q <= 0 ? 0 : q * q * q; };
 function aturBarang(P, k, t, t0) {
   const o = P.barang[k], L = LARI[k], s = t - t0, hidup = s < LAMA;
-  P.ada[o.b.id] = clamp(1 - s / .12, 0, 1);
+  P.ada[o.b.id] = clamp(1 - s / .06, 0, 1);
   const terbang = s > 0, sentak = terbang ? 0 : E.io(seg(t, t0 - .16, t0)) * -.035;
   o.m.forEach((m, i) => {
     const u = m.material.uniforms; m.visible = hidup && (terbang || i === 0); if (!m.visible) return;
@@ -114,10 +115,10 @@ const SCENE = {
   frame(t) {
     const B = WAKTU.babak1, k = E.io(seg(t, 0, 3.7)), z = E.io(seg(t, 3.5, 4.7));
     /* kamera dalam ruang plat: dolly + anjak sisi, kemudian menerpa ke seluar dalam */
-    CAM.position.set(lerp(-.13, .1, k) + .02 * z, lerp(.06, -.02, k) + .06 * z + .004 * nz(t * .8, 3), -lerp(0, .34, k) - .62 * z);
+    CAM.position.set(lerp(-.05, .04, k), lerp(.025, -.01, k) + .004 * nz(t * .8, 3), -lerp(0, .07, k) - .03 * z);
     const s = P1.barang.seluar.pusat, fx = lerp(0, s.x, .75 * z), fy = lerp(0, s.y, .7 * z);
     CAM.lookAt(fx + .012 * nz(t * .5, 1), fy + .01 * nz(t * .5, 2), s.z - .15);
-    CAM.fov = 2 * Math.atan(P1.D.tan * .925) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
+    CAM.fov = 2 * Math.atan(P1.D.tan * lerp(.95, .86, k) * lerp(1, .74, z)) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
     Object.keys(B.hilang).forEach(n => aturBarang(P1, n, t, B.hilang[n]));
     REN.clear(); REN.render(P1.sc, CAM); habuk(t, P1, B.hilang);
   }
