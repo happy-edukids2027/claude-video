@@ -9,4 +9,4 @@
 - Jenama: "Happy Edukids" kecil, kiri atas, sepanjang video
 - Tandatangan gerak: barang DISAMBAR keluar bingkai (kabur gerakan), tinggal kepulan habuk
 - Suara: VO lelaki Melayu (ElevenLabs). Kesan bunyi disintesis sendiri, BUKAN ElevenLabs. Tiada muzik.
-- Lokasi: jemuran HANYA di ampaian luar (belakang blok); tiada ampaian dalam bilik
+- Lokasi: jemuran HANYA di ampaian luar (belakang blok); tiada ampaian dalam bilik. Selipar disusun di luar pintu bilik. Baldi & sabun di bilik air
