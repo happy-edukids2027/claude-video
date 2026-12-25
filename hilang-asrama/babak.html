@@ -116,7 +116,7 @@ const SCENE = {
   muat: async () => { for (const n of new Set(WAKTU.syot.map(q => q.plat))) PL[n] = await binaPlat(n); },
   kata: [{w:'Lapan',t0:.4,t1:.75},{w:'barang',t0:.75,t1:1.15},{w:'yang',t0:1.15,t1:1.35},{w:'selalu',t0:1.35,t1:1.75},{w:'ghaib',t0:1.75,t1:2.15},{w:'di',t0:2.15,t1:2.3},{w:'asrama.',t0:2.3,t1:2.95},
          {w:'Nombor',t0:3.5,t1:3.9},{w:'lapan',t0:3.9,t1:4.25},{w:'paling',t0:4.25,t1:4.6},{w:'pelik!',t0:4.6,t1:5.2}],
-  sub: {gaya: 'polos', font: "800 68px 'Sora'", aksen: '#FFD23F', kunci: ['ghaib', 'pelik'], y: .70},
+  sub: {gaya: 'polos', font: "800 68px 'Sora'", aksen: '#FFD23F', kunci: ['ghaib', 'pelik'], y: .795},
   audio: {vo: [], sfx: [], music: null},
   build(tl) { wIn(tl, $('#tJudul'), WAKTU.judul, {st: .05}); wOut(tl, $('#tJudul'), WAKTU.judulHilang); },
   frame(t) {

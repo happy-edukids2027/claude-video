@@ -11,7 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=swap">
 <script src="three.min.js"></script>
-<script src="assets/plat/p1.js"></script>
+<script src="assets/plat/koridor.js"></script>
+<script src="assets/plat/bilikair.js"></script>
+<script src="assets/plat/ampaian.js"></script>
 <style>
 #stage{background:#2a2620}
 #dunia,#dunia canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -185,12 +187,17 @@ function subFrame(t){keduaFrame(t);if(!SUB.frasa.length)return;const c=SUB.cfg;S
 /* Setiap babak = plat foto Cycles berlapis (bilik / tengah / barang) + kedalaman.
    Kamera benar-benar bergerak dalam ruang plat; barang dipotong ikut topeng dan "disambar". */
 const WAKTU = {
-  babak1: {a: 0, b: 5.8, judul: .15,
-    hilang: {selipar: 2.0, stokin: 2.27, anak: 2.54, hanger: 3.35, baldi: 3.08, tuala: 2.81, sabun: 3.62, seluar: 4.85}}
+  judul: .15, judulHilang: 4.05,
+  /* babak 1 = tiga lokasi: luar bilik (selipar) → bilik air (baldi, sabun) → ampaian (lima lagi) */
+  syot: [
+    {plat: 'koridor', a: 0, b: 1.6, hilang: {selipar: .95}},
+    {plat: 'bilikair', a: 1.6, b: 3.05, hilang: {baldi: 2.1, sabun: 2.5}},
+    {plat: 'ampaian', a: 3.05, b: 5.9, hilang: {stokin: 3.4, tuala: 3.62, anak: 3.84, hanger: 4.06, seluar: 5.15}, terpa: {k: 'seluar', a: 4.0, b: 4.85}}
+  ]
 };
 /* arah lari (meter, ruang set: x kanan, y ke dalam, z atas) + putaran skrin (rad) */
-const LARI = {selipar: [-2.2, -.3, 0, .9], stokin: [2.0, -.5, .5, -.8], anak: [-.4, -.7, 2.6, .5], hanger: [-2.2, -.4, .3, .7],
-  baldi: [2.3, -.3, .05, -.35], tuala: [.1, -.4, 2.4, -.3], sabun: [2.0, -.5, .1, -.7], seluar: [.5, -.9, 2.8, .6]};
+const LARI = {selipar: [-.5, -1.5, 1.1, .5], stokin: [2.0, -.5, .5, -.8], anak: [-.4, -.7, 2.6, .5], hanger: [-2.2, -.4, .3, .7],
+  baldi: [-1.9, -.4, .1, .35], tuala: [.1, -.4, 2.4, -.3], sabun: [1.6, -.5, .6, -.7], seluar: [.5, -.9, 2.8, .6]};
 const GANTUNG = ['stokin', 'anak', 'hanger', 'seluar'];
 
 const REN = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); REN.setSize(W, H, false); REN.autoClear = false;
@@ -253,7 +260,7 @@ function aturBarang(P, k, t, t0) {
     else { u.pusat.value.copy(o.gantung); u.kuat.value = 1; u.putar.value = GANTUNG.includes(k) ? .022 * Math.sin(t * 2.1 + o.b.id * 1.7) : 0; }
   });
 }
-let P1;
+const PL = {};
 /* habuk halus dalam cahaya + kepulan kecil di tempat barang tadi */
 const R0 = rng(11), HABUK = Array.from({length: 46}, () => ({x: R0(), y: R0(), r: 1.2 + R0() * 3, v: .2 + R0(), f: R0() * 7}));
 const vP = new THREE.Vector3(), skrin = v => { vP.copy(v).project(CAM); return [(vP.x + 1) / 2 * W, (1 - vP.y) / 2 * H]; };
@@ -270,22 +277,23 @@ function habuk(t, P, hil) {
 grainOn(.05);
 
 const SCENE = {
-  dur: 5.8, babak1: 5.8, kulit: 1.5,
-  muat: async () => { P1 = await binaPlat('p1'); },
+  dur: 5.9, babak1: 5.9, kulit: 3.3,
+  muat: async () => { for (const n of new Set(WAKTU.syot.map(q => q.plat))) PL[n] = await binaPlat(n); },
   kata: [{w:'Lapan',t0:.4,t1:.75},{w:'barang',t0:.75,t1:1.15},{w:'yang',t0:1.15,t1:1.35},{w:'selalu',t0:1.35,t1:1.75},{w:'ghaib',t0:1.75,t1:2.15},{w:'di',t0:2.15,t1:2.3},{w:'asrama.',t0:2.3,t1:2.95},
          {w:'Nombor',t0:3.5,t1:3.9},{w:'lapan',t0:3.9,t1:4.25},{w:'paling',t0:4.25,t1:4.6},{w:'pelik!',t0:4.6,t1:5.2}],
-  sub: {gaya: 'polos', font: "800 68px 'Sora'", aksen: '#FFD23F', kunci: ['ghaib', 'pelik'], y: .70},
+  sub: {gaya: 'polos', font: "800 68px 'Sora'", aksen: '#FFD23F', kunci: ['ghaib', 'pelik'], y: .795},
   audio: {vo: [], sfx: [], music: null},
-  build(tl) { wIn(tl, $('#tJudul'), WAKTU.babak1.judul, {st: .05}); wOut(tl, $('#tJudul'), 3.6); },
+  build(tl) { wIn(tl, $('#tJudul'), WAKTU.judul, {st: .05}); wOut(tl, $('#tJudul'), WAKTU.judulHilang); },
   frame(t) {
-    const B = WAKTU.babak1, k = E.io(seg(t, 0, 3.7)), z = E.io(seg(t, 3.5, 4.7));
-    /* kamera dalam ruang plat: dolly + anjak sisi, kemudian menerpa ke seluar dalam */
-    CAM.position.set(lerp(-.05, .06, k), lerp(.025, -.01, k) + .004 * nz(t * .8, 3), -lerp(0, .12, k) - .1 * z);
-    const s = P1.barang.seluar.pusat, fx = lerp(0, s.x, .75 * z), fy = lerp(0, s.y, .7 * z);
-    CAM.lookAt(fx + .012 * nz(t * .5, 1), fy + .01 * nz(t * .5, 2), s.z - .15);
-    CAM.fov = 2 * Math.atan(P1.D.tan * lerp(.92, .85, k) * lerp(1, .74, z)) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
-    Object.keys(B.hilang).forEach(n => aturBarang(P1, n, t, B.hilang[n]));
-    REN.clear(); REN.render(P1.sc, CAM); habuk(t, P1, B.hilang);
+    const Y = WAKTU.syot.find(q => t < q.b) || WAKTU.syot[WAKTU.syot.length - 1], P = PL[Y.plat], i = WAKTU.syot.indexOf(Y);
+    /* kamera dalam ruang plat: dolly + anjak sisi; masuk syot = hayunan pantas yang mendarat; terpa = zum lensa */
+    const k = seg(t, Y.a, Y.b), arah = i % 2 ? -1 : 1, z = Y.terpa ? E.io(seg(t, Y.terpa.a, Y.terpa.b)) : 0, ayun = i ? (1 - E.out(seg(t, Y.a, Y.a + .3))) * .05 * arah : 0;
+    CAM.position.set(arah * lerp(-.045, .045, k), lerp(.02, -.01, k) + .004 * nz(t * .8, 3), -lerp(0, .1, k) - .08 * z);
+    const s = Y.terpa ? P.barang[Y.terpa.k].pusat : null, d = 3;
+    CAM.lookAt((s ? s.x * d / -s.z * .75 * z : 0) + ayun * d + .01 * nz(t * .5, 1), (s ? s.y * d / -s.z * .7 * z : 0) + .01 * nz(t * .5, 2), -d);
+    CAM.fov = 2 * Math.atan(P.D.tan * lerp(.9, .85, k) * lerp(1, .72, z)) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
+    Object.keys(Y.hilang).forEach(n => aturBarang(P, n, t, Y.hilang[n]));
+    REN.clear(); REN.render(P.sc, CAM); habuk(t, P, Y.hilang);
   }
 };
 </script>

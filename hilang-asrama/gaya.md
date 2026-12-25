@@ -5,7 +5,7 @@
 - Palet: krim dinding #EFE6D0 · hijau asrama #8FB7A6 · biru besi katil #5F7F95 · aksen kuning #FFD23F · teks #FFF8EA
 - Bahan: jubin berkilat, kain berserat (simulasi kain), plastik baldi, besi bercat
 - Tipografi: Sora 800 (tajuk 104 px, sari kata 68 px) + Sora 600 (jenama 32 px)
-- Sari kata: per perkataan, polos, 70% tinggi, kata kunci kuning
+- Sari kata: per perkataan, polos, 80% tinggi (bawah barang), kata kunci kuning
 - Jenama: "Happy Edukids" kecil, kiri atas, sepanjang video
 - Tandatangan gerak: barang DISAMBAR keluar bingkai (kabur gerakan), tinggal kepulan habuk
 - Suara: VO lelaki Melayu (ElevenLabs). Kesan bunyi disintesis sendiri, BUKAN ElevenLabs. Tiada muzik.
