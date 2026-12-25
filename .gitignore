@@ -1,0 +1,5 @@
+.env
+.potret/
+.sandaran/
+__pycache__/
+*-gagal.mp4

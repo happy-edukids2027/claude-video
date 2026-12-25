@@ -1,0 +1,124 @@
+<!--@TITLE 8 barang yang selalu hilang di asrama-->
+<!--@NISBAH 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/plat/p1.js"></script>
+<style>
+#stage{background:#2a2620}
+#dunia,#dunia canvas{position:absolute;inset:0;width:100%;height:100%}
+#gelap{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,10,.62) 0%,rgba(28,20,10,.38) 20%,rgba(28,20,10,0) 34%),radial-gradient(120% 80% at 50% 48%,transparent 62%,rgba(20,14,8,.5) 100%)}
+.judul{position:absolute;left:70px;width:860px;font:800 104px/1.02 'Sora',sans-serif;letter-spacing:-.035em;color:#FFF8EA;opacity:0;text-shadow:0 3px 3px rgba(30,18,6,.55),0 8px 40px rgba(30,18,6,.75)}
+.judul em{font-style:normal;color:#FFD23F}
+#jenama{position:absolute;left:70px;top:190px;font:600 32px/1 'Sora',sans-serif;color:#FFF8EA;opacity:.88;letter-spacing:.01em;text-shadow:0 1px 3px rgba(20,12,4,.8),0 0 14px rgba(20,12,4,.5)}
+</style>
+<!--@BODY-->
+<div id="dunia"></div><div id="gelap"></div>
+<div class="judul" id="tJudul"><em>8 barang</em> yang selalu hilang di asrama</div>
+<div id="jenama">Happy Edukids</div>
+<!--@SCRIPT-->
+/* Setiap babak = plat foto Cycles berlapis (bilik / tengah / barang) + kedalaman.
+   Kamera benar-benar bergerak dalam ruang plat; barang dipotong ikut topeng dan "disambar". */
+const WAKTU = {
+  babak1: {a: 0, b: 5.8, judul: .15,
+    hilang: {selipar: 2.0, stokin: 2.27, anak: 2.54, hanger: 2.81, baldi: 3.08, tuala: 3.35, sabun: 3.62, seluar: 4.85}}
+};
+/* arah lari (meter, ruang bilik: x kanan, y ke dalam, z atas) + putaran skrin (rad) */
+const LARI = {selipar: [-2.2, -.3, 0, .9], stokin: [2.0, -.5, .5, -.8], anak: [-.4, -.7, 2.6, .5], hanger: [-2.2, -.4, .3, .7],
+  baldi: [2.3, -.3, .05, -.35], tuala: [.1, -.4, 2.4, -.3], sabun: [2.0, -.5, .1, -.7], seluar: [.5, -.9, 2.8, .6]};
+const GANTUNG = ['stokin', 'anak', 'hanger', 'seluar'];
+
+const REN = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); REN.setSize(W, H, false); REN.autoClear = false;
+$('#dunia').appendChild(REN.domElement);
+const CAM = new THREE.PerspectiveCamera(58, W / H, .05, 40);
+const debuC = kanvas(W, H, $('#dunia')), dx2 = debuC.getContext('2d');
+
+const VERT = `uniform sampler2D zt; uniform vec2 tan2; uniform vec3 geser, pusat; uniform float putar; varying vec2 u;
+void main(){ u=uv; vec4 q=texture2D(zt,uv); float z=(floor(q.r*255.+.5)*256.+floor(q.g*255.+.5))/65535.*8.;
+ vec3 p=vec3((uv*2.-1.)*tan2*z,-z)-pusat; float c=cos(putar),s=sin(putar); p=vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z)+pusat+geser;
+ gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`;
+const FPLAT = `uniform sampler2D ts, tn, tp, idt; uniform float ada[9]; uniform float lapis; varying vec2 u;
+float vis(vec2 p){ int k=int(texture2D(idt,p).b*255./16.+.5); float v=1.; for(int i=0;i<9;i++) if(i==k) v=ada[i]; return v; }
+void main(){ float v=0.; for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++) v+=vis(u+vec2(float(i),float(j)*.5625)*.011); v/=25.;
+ vec3 c=mix(texture2D(tn,u).rgb,texture2D(ts,u).rgb,v); float al=lapis>.5?smoothstep(.12,.95,texture2D(tp,u).r):1.; gl_FragColor=vec4(c*al,al); }`;
+const FBAR = `uniform sampler2D ts, tp, idt; uniform float id, kuat; varying vec2 u;
+void main(){ float k=floor(texture2D(idt,u).b*255./16.+.5); float al=abs(k-id)<.5?smoothstep(.1,.95,texture2D(tp,u).g):0.; if(al<.004) discard; al*=kuat; gl_FragColor=vec4(texture2D(ts,u).rgb*al,al); }`;
+const BLEND = {transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, side: THREE.DoubleSide};
+
+function gridUV(x0, x1, y0, y1, nx, ny) {
+  const g = new THREE.PlaneBufferGeometry(1, 1, nx, ny), a = g.attributes.uv;
+  for (let i = 0; i < a.count; i++) a.setXY(i, x0 + (x1 - x0) * a.getX(i), y0 + (y1 - y0) * a.getY(i));
+  return g;
+}
+const muatTex = (src, tepat) => new Promise((ok, no) => { const im = new Image(); im.onload = () => { const t = new THREE.Texture(im); t.generateMipmaps = false;
+  t.minFilter = t.magFilter = tepat ? THREE.NearestFilter : THREE.LinearFilter; t.needsUpdate = true; ok(t); }; im.onerror = no; im.src = src; });
+const BLUR = 9;
+async function binaPlat(nama) {
+  const D = window.PLAT[nama], T = {};
+  await Promise.all(Object.keys(D.tex).map(async k => { T[k] = await muatTex(D.tex[k], k[0] === 'z'); }));
+  T.id = await muatTex(D.tex.topeng, true);
+  const tan2 = new THREE.Vector2(D.tan * 9 / 16, D.tan), nol = () => new THREE.Vector3();
+  const sc = new THREE.Scene(), ada = new Array(9).fill(1), O = {D, sc, ada, barang: {}};
+  const tambah = (g, u, f, ord) => { const m = new THREE.Mesh(g, new THREE.ShaderMaterial({uniforms: Object.assign({tan2: {value: tan2}, geser: {value: nol()}, pusat: {value: nol()}, putar: {value: 0}, tp: {value: T.topeng}, idt: {value: T.id}}, u),
+    vertexShader: VERT, fragmentShader: f, ...BLEND})); m.frustumCulled = false; m.renderOrder = ord; sc.add(m); return m; };
+  const pen = gridUV(0, 1, 0, 1, 216, 384);
+  tambah(pen, {zt: {value: T.z_bilik}, ts: {value: T.bilik_s}, tn: {value: T.bilik_n}, ada: {value: ada}, lapis: {value: 0}}, FPLAT, 0);
+  tambah(pen, {zt: {value: T.z_tengah}, ts: {value: T.tengah_s}, tn: {value: T.tengah_n}, ada: {value: ada}, lapis: {value: 1}}, FPLAT, 1);
+  const urut = Object.keys(D.barang).sort((a, b) => D.barang[b].z - D.barang[a].z);
+  urut.forEach((k, i) => { const b = D.barang[k], m = .006, g = gridUV(b.x0 - m, b.x1 + m, 1 - b.y1 - m, 1 - b.y0 + m, 48, 48), z = b.z;
+    const cx = (b.x0 + b.x1) - 1, cy = 1 - (b.y0 + b.y1), atas = 1 - 2 * b.y0;
+    O.barang[k] = {b, pusat: new THREE.Vector3(cx * tan2.x * z, cy * tan2.y * z, -z), gantung: new THREE.Vector3(cx * tan2.x * z, atas * tan2.y * z, -z),
+      m: Array.from({length: BLUR}, () => tambah(g, {zt: {value: T.z_barang}, ts: {value: T.penuh}, id: {value: b.id}, kuat: {value: 1}}, FBAR, 10 + i))}; });
+  /* vektor dunia → ruang kamera plat */
+  O.arah = (x, y, z) => new THREE.Vector3(...[D.x, D.y, D.z].map(q => q[0] * x + q[1] * y + q[2] * z));
+  return O;
+}
+/* kedudukan barang pada umur s (saat sejak disambar) */
+const LAMA = .34, laju = s => { const q = clamp(s / LAMA, 0, 1.15); return q <= 0 ? 0 : q * q * q; };
+function aturBarang(P, k, t, t0) {
+  const o = P.barang[k], L = LARI[k], s = t - t0, hidup = s < LAMA;
+  P.ada[o.b.id] = clamp(1 - s / .12, 0, 1);
+  const terbang = s > 0, sentak = terbang ? 0 : E.io(seg(t, t0 - .16, t0)) * -.035;
+  o.m.forEach((m, i) => {
+    const u = m.material.uniforms; m.visible = hidup && (terbang || i === 0); if (!m.visible) return;
+    const g = laju(s + (terbang ? i / BLUR * .036 : 0)) + sentak;
+    u.geser.value.copy(P.arah(L[0] * g, L[1] * g, L[2] * g));
+    if (terbang) { u.pusat.value.copy(o.pusat); u.putar.value = L[3] * g; u.kuat.value = 1 / (i + 1) > .5 ? 1 / BLUR : 1 / BLUR; }
+    else { u.pusat.value.copy(o.gantung); u.kuat.value = 1; u.putar.value = GANTUNG.includes(k) ? .022 * Math.sin(t * 2.1 + o.b.id * 1.7) : 0; }
+  });
+}
+let P1;
+/* habuk halus dalam cahaya + kepulan kecil di tempat barang tadi */
+const R0 = rng(11), HABUK = Array.from({length: 46}, () => ({x: R0(), y: R0(), r: 1.2 + R0() * 3, v: .2 + R0(), f: R0() * 7}));
+const vP = new THREE.Vector3(), skrin = v => { vP.copy(v).project(CAM); return [(vP.x + 1) / 2 * W, (1 - vP.y) / 2 * H]; };
+function habuk(t, P, hil) {
+  dx2.clearRect(0, 0, W, H);
+  HABUK.forEach(h => { const x = ((h.x + t * .012 * h.v) % 1) * W + nz(t * .3, h.f) * 30, y = ((h.y + t * .009 * h.v) % 1) * H * .8;
+    dx2.globalAlpha = .1 + .3 * Math.abs(Math.sin(t * .9 + h.f)); dx2.fillStyle = '#FFEFC9'; dx2.beginPath(); dx2.arc(x, y, h.r, 0, 7); dx2.fill(); });
+  Object.keys(hil).forEach(k => { const s = t - hil[k]; if (s < 0 || s > .75) return; const o = P.barang[k], [x, y] = skrin(o.pusat), r = rng(o.b.id * 31), q = s / .75;
+    for (let i = 0; i < 16; i++) { const a = r() * 6.3, d = (30 + 120 * r()) * E.out(q), R = (22 + 46 * r()) * (.5 + q), px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * .7 - 30 * q;
+      const g = dx2.createRadialGradient(px, py, 0, px, py, R); g.addColorStop(0, 'rgba(250,238,214,.2)'); g.addColorStop(1, 'rgba(250,238,214,0)');
+      dx2.globalAlpha = (1 - q) * clamp(s / .06, 0, 1); dx2.fillStyle = g; dx2.fillRect(px - R, py - R, 2 * R, 2 * R); } });
+  dx2.globalAlpha = 1;
+}
+grainOn(.05);
+
+const SCENE = {
+  dur: 5.8, babak1: 5.8, kulit: 1.5,
+  muat: async () => { P1 = await binaPlat('p1'); },
+  kata: [{w:'Lapan',t0:.4,t1:.75},{w:'barang',t0:.75,t1:1.15},{w:'yang',t0:1.15,t1:1.35},{w:'selalu',t0:1.35,t1:1.75},{w:'ghaib',t0:1.75,t1:2.15},{w:'di',t0:2.15,t1:2.3},{w:'asrama.',t0:2.3,t1:2.95},
+         {w:'Nombor',t0:3.5,t1:3.9},{w:'lapan',t0:3.9,t1:4.25},{w:'paling',t0:4.25,t1:4.6},{w:'pelik!',t0:4.6,t1:5.2}],
+  sub: {gaya: 'polos', font: "800 68px 'Sora'", aksen: '#FFD23F', kunci: ['ghaib', 'pelik'], y: .70},
+  audio: {vo: [], sfx: [], music: null},
+  build(tl) { wIn(tl, $('#tJudul'), WAKTU.babak1.judul, {st: .05}); wOut(tl, $('#tJudul'), 3.6); },
+  frame(t) {
+    const B = WAKTU.babak1, k = E.io(seg(t, 0, 3.7)), z = E.io(seg(t, 3.5, 4.7));
+    /* kamera dalam ruang plat: dolly + anjak sisi, kemudian menerpa ke seluar dalam */
+    CAM.position.set(lerp(-.13, .1, k) + .02 * z, lerp(.06, -.02, k) + .06 * z + .004 * nz(t * .8, 3), -lerp(0, .34, k) - .62 * z);
+    const s = P1.barang.seluar.pusat, fx = lerp(0, s.x, .75 * z), fy = lerp(0, s.y, .7 * z);
+    CAM.lookAt(fx + .012 * nz(t * .5, 1), fy + .01 * nz(t * .5, 2), s.z - .15);
+    CAM.fov = 2 * Math.atan(P1.D.tan * .925) * 180 / Math.PI; CAM.updateProjectionMatrix(); CAM.updateMatrixWorld();
+    Object.keys(B.hilang).forEach(n => aturBarang(P1, n, t, B.hilang[n]));
+    REN.clear(); REN.render(P1.sc, CAM); habuk(t, P1, B.hilang);
+  }
+};
