@@ -355,7 +355,8 @@ const KATAX=[];BABAK.forEach(b=>{let x=b.a+.4;b.vo.split(' ').forEach(w=>{const 
 /* == 10. SCENE == */
 const SCENE={dur:BABAK[BABAK.length-1].b,kulit:3,babak1:3.6,kata:KATAX,
   sub:{gaya:'pil',font:"800 58px 'Baloo 2'",warna:'#FFF6E6',aksen:P.kunci,kunci:['boom!','lembik','survival','selamat','space','rindu','recharge','Peluk','kuat','kenapa?'],y:.815,maks:3,bayang:'tiada'},
-  audio:{vo:[],sfx:[],music:null},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.15,teks:'Pernah tak perasan?'}],
+    sfx:[{src:'assets/audio/sfx-beg.wav',at:.78,vol:.25},{src:'assets/audio/sfx-sofa.wav',at:1.49,vol:.55},{src:'assets/audio/sfx-dengkur.wav',at:2.25,vol:.35}],music:null},
   muat(){return Promise.all([document.fonts.load('700 40px Fredoka'),document.fonts.load("800 40px 'Baloo 2'")]);},
   frame(t){const c=X;let i=BABAK.findIndex(b=>t<b.b);if(i<0)i=BABAK.length-1;const b=BABAK[i],u=t-b.a,k=clamp(u/b.d);
     const [z,fx,fy]=kurvaKamera(b.kam,k,{log:[0]});let al={dx:0,b:0};if(i&&u<.42)al=alih(t,b.a);else if(i<BABAK.length-1&&b.b-t<.28)al=alih(t,b.b);
