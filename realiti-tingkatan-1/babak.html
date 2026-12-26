@@ -230,14 +230,13 @@ function jenama(c){const x=W/2,y=AMAN.atas;c.save();c.font=`34px ${FT}`;const w=
   c.fillStyle=DAKWAT;c.textAlign='center';c.textBaseline='middle';c.fillText('Happy Edukids',x,y+2);c.restore();}
 
 /* == 9. SCENE == */
-const WAKTU={buka:[-.55,.6],tajuk:[-.3,.3,.65],garis:1.3,baju:1.5,kurung:3.2,kasut:4.1,baru:4.6,lupa:5.5,selak:[7.0,7.75],lompat:[8.15,9.05],besar:[8.3,8.75],akhir:10};
-KAM=[[0,0,-330,1.12],[1.3,0,-290,1.1],[2.8,0,-40,1.0],[6.6,0,-25,1.03],[7.8,0,-40,1.0],[10,0,-55,1.04]];
-/* anggaran masa ucapan sementara (tiada suara lagi) */
-const KATA0=(()=>{const o=[],tulis=(a,b,s)=>{const w=s.split(' '),n=w.reduce((x,y)=>x+y.length+1,0);let q=a;w.forEach(v=>{const d=(b-a)*(v.length+1)/n;o.push({w:v,t0:q,t1:q+d*.92});q+=d;});};
-  tulis(2.7,5.2,'Ramai fokus beli baju dan kasut baru,');tulis(5.3,6.8,'tapi lupa satu benda.');tulis(7.4,9.6,'Tingkatan 1 tu lompatan besar.');return o;})();
-const SCENE={dur:WAKTU.akhir,kulit:2.4,babak1:10,kata:KATA0,
+const WAKTU={buka:[-.55,.6],tajuk:[-.3,1.0,1.85],garis:2.4,baju:3.45,kurung:4.1,kasut:4.75,baru:5.15,lupa:6.1,selak:[7.5,8.2],lompat:[8.8,9.65],besar:[9.0,9.68],akhir:11.4};
+KAM=[[0,0,-330,1.12],[2.3,0,-290,1.1],[3.6,0,-40,1.0],[7.2,0,-25,1.03],[8.3,0,-40,1.0],[11.4,0,-55,1.04]];
+/* masa perkataan sebenar daripada ElevenLabs (vo1 + at .3); ayat pertama = teks besar, tiada sari kata */
+const KATA0=[{"w": "Ramai", "t0": 3.26, "t1": 3.66}, {"w": "fokus", "t0": 3.74, "t1": 3.98}, {"w": "beli", "t0": 4.06, "t1": 4.22}, {"w": "baju", "t0": 4.26, "t1": 4.62}, {"w": "dan", "t0": 4.7, "t1": 4.78}, {"w": "kasut", "t0": 4.86, "t1": 5.02}, {"w": "baru,", "t0": 5.1, "t1": 5.66}, {"w": "tapi", "t0": 5.7, "t1": 6.06}, {"w": "lupa", "t0": 6.3, "t1": 6.7}, {"w": "satu", "t0": 6.78, "t1": 6.94}, {"w": "benda.", "t0": 6.98, "t1": 7.58}, {"w": "Tingkatan", "t0": 7.82, "t1": 8.14}, {"w": "1", "t0": 8.22, "t1": 8.54}, {"w": "tu", "t0": 8.62, "t1": 8.86}, {"w": "lompatan", "t0": 9.1, "t1": 9.66}, {"w": "besar.", "t0": 9.74, "t1": 10.62}];
+const SCENE={dur:WAKTU.akhir,kulit:2.4,babak1:11,kata:KATA0,
   sub:{gaya:'pil',font:`400 56px ${FT}`,warna:KRIM,aksen:STABILO,kunci:['baju','kasut','lupa','lompatan','besar'],y:.795,maks:5},
-  audio:{vo:[],sfx:[],music:null},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.3,teks:'Tingkatan satu bukan upgrade baju je. Ramai fokus beli baju dan kasut baru, tapi lupa satu benda. Tingkatan satu tu lompatan besar.'}],sfx:[{src:'assets/audio/sfx-selak.mp3',at:0,vol:0.35},{src:'assets/audio/sfx-tampal.mp3',at:1.2,vol:0.35},{src:'assets/audio/sfx-tampal.mp3',at:2.05,vol:0.4},{src:'assets/audio/sfx-pop.mp3',at:3.7,vol:0.35},{src:'assets/audio/sfx-pop.mp3',at:4.35,vol:0.35},{src:'assets/audio/sfx-tampal.mp3',at:5.0,vol:0.4},{src:'assets/audio/sfx-pop.mp3',at:5.35,vol:0.3},{src:'assets/audio/sfx-tampal.mp3',at:6.32,vol:0.45},{src:'assets/audio/sfx-selak.mp3',at:7.45,vol:0.5},{src:'assets/audio/sfx-lompat.mp3',at:8.8,vol:0.4},{src:'assets/audio/sfx-darat.mp3',at:9.65,vol:0.5}],music:null},
   muat(){return Promise.all([document.fonts.load(`80px ${FT}`),document.fonts.load(`40px ${FL}`)]);},
   frame(t){const ts=Math.floor(t*LANGKAH)/LANGKAH;NLANGKAH=Math.floor(t*12);const c=X,cam=kamera(t);
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;pasang(c,cam,1);const v=1/cam.z;c.fillStyle=PAT_PAPAN;c.fillRect(cam.x-W/2*v-20,cam.y-H/2*v-20,W*v+40,H*v+40);
