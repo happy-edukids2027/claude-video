@@ -1,6 +1,6 @@
 # Skrip: Kelas Online Menengah Januari 2027
 
-Pembetulan pengguna: B.Inggeris T5 = RABU, 6, 13, 20 & 27 Januari (bukan Ahad), 5.00PM - 6.30PM. Babak 7: Hubungi Zaila 017-396 1538, Ejen Fly High Education Centre.
+Pembetulan pengguna: B.Inggeris T5 = RABU, 6, 13, 20 & 27 Januari (bukan Ahad), 5.00PM - 6.30PM. Babak 7: Hubungi Zaila 017-396 1538.
 
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|
