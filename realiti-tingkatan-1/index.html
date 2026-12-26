@@ -276,21 +276,21 @@ function kasut(c,x,y,s,a){[[-46,-34,-.12],[34,26,.05]].forEach(([dx,dy,r])=>{c.s
   keping(c,p,{isi:HITAM,tepi:12,angkat:a});keping(c,[[-116,32],[117,32],[112,54],[-112,54]],{isi:'#F3F4F8',bayang:0});
   for(let i=0;i<4;i++)garis(c,[[-34+i*22,-52+i*13],[-6+i*20,-62+i*15]],6,'#F3F4F8');garis(c,[[-104,-52],[-44,-55]],5,'#666878');c.restore();});}
 /* murid kertas melompat: g = 0 berdiri, 1 lompat penuh */
-function murid(c,x,y,s,g,senyum){c.save();c.translate(x,y);c.scale(s,s);c.rotate(g*.10);
+function murid(c,x,y,s,g,senyum,o={}){c.save();c.translate(x,y);c.scale(s,s);c.rotate(g*.10);
   const L=(a,b)=>lerp(a,b,g),t=4;
   const kaki=(hx,l0,l1)=>{const kx=L(hx,l0[0]),ky=L(62,l0[1]),fx=L(hx,l1[0]),fy=L(128,l1[1]);
     keping(c,batang(hx,8,kx,ky,40),{isi:ZAITUN,tepi:t});keping(c,batang(kx,ky,fx,fy,34),{isi:ZAITUN,tepi:t});
     keping(c,batang(kx,ky,lerp(kx,fx,.15),lerp(ky,fy,.15),33),{isi:ZAITUN,bayang:0});keping(c,batang(fx-4,fy+9,fx+30,fy+9-g*8,28),{isi:HITAM,tepi:t});};
   kaki(-20,[-66,34],[-128,62]);
   keping(c,kotakP(-84,-108,62,112,22),{isi:AKSEN,tepi:5});keping(c,kotakP(-80,-52,34,44,10),{isi:'#D95B50',bayang:.3});
-  keping(c,batang(-28,-84,L(-52,-96),L(-6,-132),30),{isi:'#EEF1FA',tepi:t});keping(c,bulatP(L(-52,-100),L(6,-142),15),{isi:KULIT,tepi:t});
+  keping(c,batang(-28,-84,L(o.la?o.la[0]:-52,-96),L(o.la?o.la[1]:-6,-132),30),{isi:'#EEF1FA',tepi:t});keping(c,bulatP(L(o.la?o.la[0]:-52,-100),L(o.la?o.la[1]+(o.la[1]<-84?-10:10):6,-142),15),{isi:KULIT,tepi:t});
   kaki(20,[84,22],[134,40]);
   keping(c,kotakP(-46,-108,92,126,22),{isi:'#FBFCFF',tepi:t});c.fillStyle='#3B3F2A';c.fillRect(-46,4,92,10);
   garis(c,[[-26,-104],[-22,-20]],10,'#D95B50');garis(c,[[6,-90],[6,0]],2.5,'#B9C0D4');
-  keping(c,batang(30,-84,L(52,100),L(-6,-150),30),{isi:'#FBFCFF',tepi:t});keping(c,bulatP(L(52,106),L(6,-160),16),{isi:KULIT,tepi:t});
+  keping(c,batang(30,-84,L(o.ra?o.ra[0]:52,100),L(o.ra?o.ra[1]:-6,-150),30),{isi:'#FBFCFF',tepi:t});keping(c,bulatP(L(o.ra?o.ra[0]:52,106),L(o.ra?o.ra[1]+(o.ra[1]<-84?-10:10):6,-160),16),{isi:KULIT,tepi:t});
   keping(c,bulatP(0,-168,62,60),{isi:KULIT,tepi:5});
   keping(c,[[-64,-158],[-68,-196],[-44,-232],[0,-244],[46,-232],[68,-196],[62,-172],[40,-200],[10,-194],[-18,-206],[-44,-190]],{isi:'#33293A',bayang:.4});
-  c.fillStyle=DAKWAT;[-8,34].forEach(v=>{c.beginPath();c.ellipse(v,-164,6.5,9,0,0,TAU);c.fill();});
+  if(o.penat)[-8,34].forEach(v=>garis(c,[[v-9,-164],[v,-159],[v+9,-164]],4.5,DAKWAT));else{c.fillStyle=DAKWAT;[-8,34].forEach(v=>{c.beginPath();c.ellipse(v,-164,6.5,9,0,0,TAU);c.fill();});}
   c.fillStyle='rgba(240,110,100,.4)';[-26,50].forEach(v=>{c.beginPath();c.arc(v,-146,10,0,TAU);c.fill();});
   if(senyum){c.fillStyle='#8E2F3B';c.beginPath();c.arc(13,-146,15,0,PI);c.closePath();c.fill();}else garis(c,[[4,-138],[13,-141],[22,-138]],4.5,DAKWAT);
   c.restore();}
@@ -394,24 +394,202 @@ function meja(c,ts){const R=[STABILO,AKSEN,UNGU,PINK];for(let i=0;i<26;i++){cons
 function jenama(c){const x=W/2,y=AMAN.atas;c.save();c.font=`34px ${FT}`;const w=c.measureText('Happy Edukids').width+52;keping(c,kotakP(x-w/2,y-28,w,56,28),{isi:KRIM,serat:.2});
   c.fillStyle=DAKWAT;c.textAlign='center';c.textBaseline='middle';c.fillText('Happy Edukids',x,y+2);c.restore();}
 
-/* == 9. SCENE == */
-const WAKTU={buka:[-.55,.6],tajuk:[-.3,1.0,1.85],garis:2.4,baju:3.45,kurung:4.1,kasut:4.75,baru:5.15,lupa:6.1,selak:[7.5,8.2],lompat:[8.8,9.65],besar:[9.0,9.68],akhir:11.4};
-KAM=[[0,0,-330,1.12],[2.3,0,-290,1.1],[3.6,0,-40,1.0],[7.2,0,-25,1.03],[8.3,0,-40,1.0],[11.4,0,-55,1.04]];
-/* masa perkataan sebenar daripada ElevenLabs (vo1 + at .3); ayat pertama = teks besar, tiada sari kata */
-const KATA0=[{"w": "Ramai", "t0": 3.26, "t1": 3.66}, {"w": "fokus", "t0": 3.74, "t1": 3.98}, {"w": "beli", "t0": 4.06, "t1": 4.22}, {"w": "baju", "t0": 4.26, "t1": 4.62}, {"w": "dan", "t0": 4.7, "t1": 4.78}, {"w": "kasut", "t0": 4.86, "t1": 5.02}, {"w": "baru,", "t0": 5.1, "t1": 5.66}, {"w": "tapi", "t0": 5.7, "t1": 6.06}, {"w": "lupa", "t0": 6.3, "t1": 6.7}, {"w": "satu", "t0": 6.78, "t1": 6.94}, {"w": "benda.", "t0": 6.98, "t1": 7.58}, {"w": "Tingkatan", "t0": 7.82, "t1": 8.14}, {"w": "1", "t0": 8.22, "t1": 8.54}, {"w": "tu", "t0": 8.62, "t1": 8.86}, {"w": "lompatan", "t0": 9.1, "t1": 9.66}, {"w": "besar.", "t0": 9.74, "t1": 10.62}];
-const SCENE={dur:WAKTU.akhir,kulit:2.4,babak1:11,kata:KATA0,
-  sub:{gaya:'pil',font:`400 56px ${FT}`,warna:KRIM,aksen:STABILO,kunci:['baju','kasut','lupa','lompatan','besar'],y:.795,maks:5},
-  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.3,teks:'Tingkatan satu bukan upgrade baju je. Ramai fokus beli baju dan kasut baru, tapi lupa satu benda. Tingkatan satu tu lompatan besar.'}],sfx:[{src:'assets/audio/sfx-selak.mp3',at:0,vol:0.17},{src:'assets/audio/sfx-tampal.mp3',at:1.2,vol:0.17},{src:'assets/audio/sfx-tampal.mp3',at:2.05,vol:0.20},{src:'assets/audio/sfx-pop.mp3',at:3.7,vol:0.17},{src:'assets/audio/sfx-pop.mp3',at:4.35,vol:0.17},{src:'assets/audio/sfx-tampal.mp3',at:5.0,vol:0.20},{src:'assets/audio/sfx-pop.mp3',at:5.35,vol:0.15},{src:'assets/audio/sfx-tampal.mp3',at:6.32,vol:0.23},{src:'assets/audio/sfx-selak.mp3',at:7.45,vol:0.25},{src:'assets/audio/sfx-lompat.mp3',at:8.8,vol:.13},{src:'assets/audio/sfx-darat.mp3',at:9.65,vol:0.25}],music:null},
+/* masa perkataan sebenar (ElevenLabs) + saat mula setiap babak */
+const MASA={"1": [["Tingkatan", 0, 0.36], ["satu", 0.4, 0.813], ["bukan", 0.88, 1.36], ["upgrade", 1.52, 1.68], ["baju", 1.72, 2.08], ["je.", 2.16, 2.72], ["Ramai", 2.96, 3.36], ["fokus", 3.44, 3.68], ["beli", 3.76, 3.92], ["baju", 3.96, 4.32], ["dan", 4.4, 4.48], ["kasut", 4.56, 4.72], ["baru,", 4.8, 5.36], ["tapi", 5.4, 5.76], ["lupa", 6, 6.4], ["satu", 6.48, 6.64], ["benda.", 6.68, 7.28], ["Tingkatan", 7.52, 7.84], ["satu", 7.92, 8.24], ["tu", 8.32, 8.56], ["lompatan", 8.8, 9.36], ["besar.", 9.44, 10.32]], "2": [["Jadi,", 0, 0.64], ["apa", 0.8, 0.96], ["sebenarnya", 1.04, 1.52], ["yang", 1.6, 1.68], ["berubah", 1.76, 2.16], ["dalam", 2.24, 2.48], ["tiga", 2.56, 2.72], ["puluh", 2.8, 2.92], ["hari", 2.96, 3.12], ["pertama?", 3.24, 3.92]], "3": [["Minggu", 0, 0.32], ["pertama,", 0.44, 1.2], ["semua", 1.28, 1.68], ["benda", 1.76, 2.16], ["rasa", 2.28, 2.44], ["asing.", 2.48, 2.96], ["Sekolah", 3.28, 3.6], ["baru,", 3.68, 4.32], ["cikgu", 4.36, 4.64], ["baru,", 4.72, 5.36], ["kawan", 5.4, 5.76], ["baru.", 5.84, 6.24], ["Nak", 6.56, 6.72], ["cari", 6.76, 6.96], ["kelas", 7.16, 7.36], ["pun", 7.44, 7.52], ["boleh", 7.6, 7.72], ["sesat.", 7.76, 8.48]], "4": [["Masuk", 0, 0.4], ["minggu", 0.48, 0.64], ["kedua,", 0.72, 1.44], ["kerja", 1.6, 1.76], ["sekolah", 1.8, 2.16], ["mula", 2.24, 2.64], ["bertimbun.", 2.76, 3.28], ["Setiap", 3.76, 4.08], ["cikgu", 4.12, 4.56], ["ada", 4.64, 4.8], ["cara", 4.84, 5.04], ["sendiri,", 5.16, 5.84], ["dan", 5.96, 6.08], ["tak", 6.24, 6.4], ["semua", 6.48, 6.88], ["akan", 6.96, 7.12], ["ingatkan", 7.2, 7.52], ["anak.", 7.6, 8.24]], "5": [["Minggu", 0, 0.32], ["ketiga", 0.4, 0.8], ["dan", 0.88, 1.04], ["keempat,", 1.12, 1.76], ["penat", 2.08, 2.56], ["mula", 2.6, 2.8], ["terasa.", 2.88, 3.44], ["Masa", 3.92, 4.16], ["ni,", 4.24, 4.56], ["ada", 4.8, 4.96], ["anak", 5.04, 5.28], ["yang", 5.36, 5.44], ["mula", 5.48, 5.68], ["senyap", 5.8, 6.16], ["dan", 6.24, 6.4], ["mula", 6.48, 6.72], ["tertinggal.", 6.8, 7.68]], "6": [["Berita", 0, 0.32], ["baiknya,", 0.4, 1.12], ["semua", 1.2, 1.6], ["ni", 1.68, 1.76], ["boleh", 1.84, 2.04], ["disediakan", 2.08, 2.64], ["dari", 2.68, 2.88], ["sekarang.", 2.96, 3.44], ["Ini", 3.92, 4.24], ["lima", 4.4, 4.72], ["skill", 4.8, 5.12], ["yang", 5.2, 5.28], ["wajib", 5.44, 5.76], ["ada", 5.84, 6.16], ["sebelum", 6.24, 6.64], ["buka", 6.68, 6.88], ["sekolah.", 6.92, 7.52]], "7": [["Pertama,", 0, 0.48], ["self-management.", 0.56, 1.92], ["Kat", 2.32, 2.48], ["sekolah", 2.52, 2.72], ["rendah", 2.8, 3.12], ["cikgu", 3.2, 3.44], ["ingatkan,", 3.52, 4.32], ["kat", 4.4, 4.48], ["menengah", 4.56, 4.96], ["kena", 5.04, 5.16], ["kejar", 5.2, 5.44], ["sendiri.", 5.56, 6], ["Malam", 6.48, 6.72], ["ni,", 6.84, 7.12], ["cuba", 7.16, 7.44], ["biar", 7.52, 7.68], ["anak", 7.76, 7.92], ["kemas", 8, 8.32], ["beg", 8.4, 8.48], ["sendiri", 8.6, 8.96], ["ikut", 9.12, 9.36], ["jadual.", 9.44, 10.08]], "8": [["Kedua,", 0, 0.68], ["note-taking", 0.88, 1.44], ["ringkas,", 1.6, 2.32], ["bukan", 2.4, 2.72], ["salin", 2.8, 3.04], ["bulat-bulat.", 3.12, 3.92], ["Baca", 4.16, 4.4], ["satu", 4.44, 4.64], ["muka", 4.68, 4.88], ["surat,", 5, 5.44], ["lepas", 5.52, 5.76], ["tu", 5.84, 6], ["tulis", 6.16, 6.48], ["tiga", 6.56, 6.8], ["isi", 6.88, 7.12], ["penting", 7.2, 7.6], ["guna", 7.68, 7.92], ["ayat", 8, 8.16], ["sendiri.", 8.24, 8.88]], "9": [["Ketiga,", 0, 0.48], ["berani", 0.56, 1.36], ["tanya", 1.4, 1.76], ["bila", 1.84, 2], ["tak", 2.04, 2.16], ["faham.", 2.2, 2.84], ["Jangan", 3.04, 3.36], ["pendam", 3.44, 3.84], ["sampai", 3.92, 4.08], ["exam.", 4.36, 4.84], ["Ajar", 5.04, 5.36], ["satu", 5.4, 5.6], ["ayat", 5.64, 5.76], ["mudah.", 5.84, 6.4], ["Cikgu,", 6.64, 7.04], ["boleh", 7.36, 7.56], ["terangkan", 7.6, 8], ["sekali", 8.08, 8.24], ["lagi?", 8.32, 8.88]], "10": [["Keempat,", 0, 0.64], ["urus", 0.96, 1.28], ["emosi,", 1.36, 2.24], ["bila", 2.28, 2.48], ["dapat", 2.56, 2.72], ["kawan", 2.76, 2.96], ["baru", 3.04, 3.44], ["atau", 3.52, 3.84], ["jauh", 3.92, 4.24], ["sikit", 4.28, 4.56], ["dari", 4.64, 4.8], ["rutin", 4.92, 5.12], ["lama.", 5.32, 5.72], ["Setiap", 5.92, 6.24], ["hari,", 6.4, 6.72], ["tanya", 6.76, 7.04], ["anak.", 7.12, 7.44], ["Apa", 7.76, 8], ["paling", 8.04, 8.32], ["best,", 8.52, 8.88], ["dan", 9.04, 9.2], ["apa", 9.44, 9.68], ["paling", 9.72, 9.92], ["susah", 10.04, 10.24], ["hari", 10.36, 10.48], ["ni?", 10.6, 10.96]], "11": [["Kelima,", 0, 0.68], ["kuasai", 0.88, 1.36], ["asas", 1.44, 1.84], ["sebelum", 1.92, 2.16], ["masuk,", 2.28, 2.8], ["terutama", 2.88, 3.44], ["sifir,", 3.6, 4.32], ["algebra", 4.4, 4.72], ["awal", 4.8, 5.12], ["dan", 5.28, 5.44], ["pembacaan", 5.52, 6], ["kritis.", 6.08, 6.64], ["Bila", 7.04, 7.28], ["asas", 7.36, 7.6], ["kuat,", 7.68, 8.24], ["tekanan", 8.32, 8.64], ["kurang.", 8.72, 9.44]], "12": [["Tak", 0, 0.16], ["perlu", 0.24, 0.48], ["sempurna", 0.56, 1.04], ["semua", 1.12, 1.52], ["sekali.", 1.6, 2], ["Pilih", 2.32, 2.56], ["satu", 2.6, 2.8], ["skill,", 3, 3.36], ["mula", 3.52, 3.76], ["malam", 3.84, 4.08], ["ni.", 4.16, 4.32], ["Simpan", 4.64, 5.04], ["video", 5.16, 5.28], ["ni,", 5.36, 5.64], ["dan", 5.76, 5.92], ["share", 6, 6.24], ["dengan", 6.32, 6.48], ["mak", 6.56, 6.64], ["ayah", 6.8, 6.96], ["yang", 7.04, 7.12], ["anaknya", 7.2, 7.6], ["nak", 7.68, 7.76], ["masuk", 7.84, 8], ["Tingkatan", 8.08, 8.4], ["satu.", 8.44, 9.04]]};
+const AT={"1": 0.3, "2": 11.22, "3": 15.74, "4": 24.82, "5": 33.66, "6": 42.14, "7": 50.46, "8": 61.14, "9": 70.62, "10": 80.1, "11": 91.66, "12": 101.9};
+/* == 9. BABAK 2-12 == */
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9-]/g,'');
+/* T(babak,'kata',ke) = saat kata itu mula disebut */
+const T=(n,w,k=1)=>{let i=0;for(const[a,b]of MASA[n])if(norm(a).startsWith(w)&&++i===k)return AT[n]+b;throw new Error('kata tiada: '+n+' '+w);};
+const HABIS=n=>AT[n]+MASA[n][MASA[n].length-1][2];
+const TK=n=>[AT[n]-.5,AT[n]+.22];
+const mk1=(ts,a,d=.36)=>seg(ts,a-.12,a-.12+d);
+function tulis(c,teks,x,y,px,o={}){c.fillStyle=o.w||DAKWAT;c.textAlign=o.a||'center';c.textBaseline='middle';px=muatPx(c,teks,px,o.f||FT,o.maks||880);c.font=`${px}px ${o.f||FT}`;c.fillText(teks,x,y);}
+function kad(c,x,y,w,h,isi,k,o,fn){letak(c,x,y,{k,r:o.r||0,r0:o.r0??.16,benih:o.b||1,angkat:o.angkat||0},a=>{keping(c,o.koyak?koyak(kotakP(x-w/2,y-h/2,w,h,6),3,(o.b||1)*7,11):kotakP(x-w/2,y-h/2,w,h,o.rad??18),{isi,tepi:o.tepi||0,angkat:a});fn&&fn(a);});}
+function rait(c,x,y,s,warna,k=1){if(k<=0)return;c.save();c.setLineDash([s*4]);c.lineDashOffset=s*4*(1-k);garis(c,[[x-s*.5,y],[x-s*.1,y+s*.42],[x+s*.65,y-s*.55]],s*.26,warna);c.restore();}
+function silang(c,x,y,s,warna,k=1){if(k<=0)return;garis(c,[[x-s,y-s],[lerp(x-s,x+s,clamp(k*2,0,1)),lerp(y-s,y+s,clamp(k*2,0,1))]],s*.28,warna);if(k>.5)garis(c,[[x+s,y-s],[lerp(x+s,x-s,k*2-1),lerp(y-s,y+s,k*2-1)]],s*.28,warna);}
+/* muka sticker: 0 gembira, 1 biasa, 2 risau, 3 sedih */
+function muka(c,x,y,r,jenis,warna,a=0){keping(c,bulatP(x,y,r,r),{isi:warna,tepi:r*.12,angkat:a});c.fillStyle=DAKWAT;[-.36,.36].forEach(v=>{c.beginPath();c.ellipse(x+v*r,y-.15*r,r*.09,r*.14,0,0,TAU);c.fill();});
+  if(jenis===0){c.fillStyle='#8E2F3B';c.beginPath();c.arc(x,y+.16*r,r*.38,0,PI);c.closePath();c.fill();}
+  else if(jenis===1)garis(c,[[x-.28*r,y+.36*r],[x+.28*r,y+.36*r]],r*.09,DAKWAT);
+  else if(jenis===2){garis(c,[[x-.32*r,y+.4*r],[x-.12*r,y+.3*r],[x+.1*r,y+.42*r],[x+.32*r,y+.32*r]],r*.09,DAKWAT);garis(c,[[x-.5*r,y-.4*r],[x-.24*r,y-.5*r]],r*.07,DAKWAT);garis(c,[[x+.5*r,y-.4*r],[x+.24*r,y-.5*r]],r*.07,DAKWAT);}
+  else{garis(c,[[x-.3*r,y+.46*r],[x,y+.3*r],[x+.3*r,y+.46*r]],r*.09,DAKWAT);keping(c,bulatP(x+.42*r,y+.18*r,r*.08,r*.13,16),{isi:'#6FB4EA',bayang:0});}}
+function beg(c,x,y,s,a=0){c.save();c.translate(x,y);c.scale(s,s);
+  garis(c,[[-34,-128],[-30,-172],[30,-172],[34,-128]],16,'#C9564C');
+  keping(c,kotakP(-115,-135,230,270,54),{isi:AKSEN,tepi:9,angkat:a});keping(c,kotakP(-84,10,168,100,22),{isi:'#D95B50',bayang:.5});
+  garis(c,[[-66,36],[66,36]],7,'#FFE9A8');keping(c,kotakP(-10,30,20,34,6),{isi:STABILO,bayang:.4});garis(c,[[-92,-46],[92,-46]],7,'#FFE9A8');c.restore();}
+function buku(c,x,y,w,h,isi,teks,r=0,a=0){c.save();c.translate(x,y);c.rotate(r);keping(c,kotakP(-w/2,-h/2,w,h,8),{isi,angkat:a});c.fillStyle='rgba(255,255,255,.75)';c.fillRect(-w/2+16,-h/2,10,h);c.fillRect(w/2-26,-h/2,10,h);if(teks)tulis(c,teks,0,3,h*.56,{maks:w-80});c.restore();}
+/* ikon skill 1-5 */
+function ikon(c,n,x,y,s){c.save();c.translate(x,y);c.scale(s,s);
+  if(n===1)beg(c,0,12,.52);
+  if(n===2){keping(c,kotakP(-52,-66,104,132,8),{isi:PUTIH});garis(c,[[-32,-34],[32,-34]],9,AKSEN);garis(c,[[-32,0],[32,0]],9,'#F2B705');garis(c,[[-32,34],[14,34]],9,'#3EA882');}
+  if(n===3){keping(c,kotakP(-68,-60,136,92,26),{isi:PUTIH});keping(c,[[-34,28],[2,28],[-36,64]],{isi:PUTIH,bayang:0});tulis(c,'?',0,-10,84,{w:COP});}
+  if(n===4)muka(c,0,0,60,0,STABILO);
+  if(n===5){keping(c,kotakP(-66,-56,132,112,14),{isi:PUTIH});tulis(c,'7×8',0,4,62);}
+  c.restore();}
+const SK=[['SELF-','MANAGEMENT',UNGU],['NOTE-','TAKING',STABILO],['BERANI','TANYA',BIRU],['URUS','EMOSI',PINK],['KUASAI','ASAS',MINT]];
+/* kepala halaman skill: nombor besar + tajuk dua baris */
+function kepala(c,ts,n){const b=n+6,[p,q,w]=SK[n-1],t0=AT[b]-.05;
+  kad(c,-320,-545,190,190,w,seg(ts,t0,t0+.35),{r:-.08,r0:.5,rad:95,tepi:12,b:100+n},()=>tulis(c,String(n),-320,-538,150));
+  const k=n===1?T(b,'self'):n===2?T(b,'note'):AT[b]+MASA[b][1][1];
+  jalur(c,p,95,-615,112,{k:mk1(ts,k),r:-.015,benih:110+n,isi:PUTIH,maks:470});jalur(c,q,95,-480,112,{k:mk1(ts,k+.22),r:.015,benih:120+n,isi:w,maks:490});}
+
+/* babak 2: kalendar 30 hari */
+function hal3(c,t,ts){halaman(c,KRIM);washi(c,-340,-655,240,58,-.1,BIRU,21);
+  jalur(c,'30 HARI',0,-560,168,{k:mk1(ts,T(2,'apa')),r:-.02,benih:22,isi:STABILO,maks:800});jalur(c,'PERTAMA',0,-385,128,{k:mk1(ts,T(2,'apa')+.25),r:.015,benih:23,isi:PUTIH,maks:800});
+  const a=T(2,'sebenarnya'),b=T(2,'pertama');
+  for(let i=0;i<30;i++){const x=-366+(i%7)*122,y=-205+Math.floor(i/7)*130,m=Math.floor(i/7);kad(c,x,y,110,116,[PINK,BIRU,STABILO,STABILO,MINT][m],seg(ts,a+(b-a)*i/30,a+(b-a)*i/30+.25),{rad:12,b:200+i},()=>tulis(c,String(i+1),x,y+3,58));}
+  kad(c,180,318,430,110,PUTIH,mk1(ts,T(2,'berubah')),{koyak:1,r:-.03,b:24},()=>tulis(c,'apa berubah?',180,322,72,{f:FL}));}
+
+/* helaian minggu 1-4 di atas meja */
+function helaian(c,isi,tajuk,sub,ts,n,w){c.save();c.translate(0,0);keping(c,koyak(kotakP(BK.x,BK.y+30,BK.w,BK.h-30,8),5,n*31,14),{isi,serat:.3});c.save();c.translate(BK.x+22,BK.y+52);c.fillStyle=PAT_GRID;c.fillRect(0,0,BK.w-44,BK.h-74);c.restore();
+  washi(c,0,BK.y+34,330,66,.015,w,n*3);c.restore();
+  jalur(c,tajuk,0,-560,142,{k:mk1(ts,AT[n]),r:-.02,benih:n*5,isi:w,maks:790});
+  const kk={3:T(3,'semua'),4:T(4,'kerja'),5:T(5,'penat')}[n];jalur(c,sub,0,-405,88,{k:mk1(ts,kk),r:.012,benih:n*5+1,isi:PUTIH,maks:800});}
+function minggu1(c,t,ts){helaian(c,KRIM,'MINGGU 1','semua rasa asing',ts,3,PINK);
+  [['sekolah baru',-285,-255,BIRU,'sekolah'],['cikgu baru',0,-235,MINT,'cikgu'],['kawan baru',285,-255,UNGU,'kawan']].forEach(([s,x,y,w,q],i)=>kad(c,x,y,266,92,w,mk1(ts,T(3,q)),{koyak:1,r:[-.05,.02,.05][i],b:31+i},()=>tulis(c,s,x,y+2,56,{f:FL,maks:240})));
+  /* peta sekolah */
+  kad(c,0,135,850,590,'#E6F3DC',seg(ts,AT[3]+.35,AT[3]+.75),{b:35,r0:.04},()=>{});
+  if(ts>AT[3]+.6){[['Kantin',-285,-55,220,120,STABILO],['Dewan',10,-55,230,120,PINK],['Makmal',290,-50,210,130,BIRU],['Pejabat',-285,200,220,130,UNGU],['Blok A',20,195,210,130,AKSEN],['Blok B',290,195,210,130,MINT]].forEach(([s,x,y,w,h,q],i)=>kad(c,x,y,w,h,q,seg(ts,AT[3]+.6+i*.1,AT[3]+.9+i*.1),{rad:12,tepi:6,b:36+i},()=>tulis(c,s,x,y+3,54,{maks:w-26})));}
+  const P=[[-400,385],[-140,385],[-140,75],[-395,70],[-395,-140],[150,-140],[150,75],[395,75],[395,385],[150,385]],u=E.io(seg(t,AT[3]+1.4,T(3,'boleh')));
+  const L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=L[L.length-1];
+  const di=d=>{let i=1;while(i<P.length-1&&L[i]<d)i++;const q=clamp((d-L[i-1])/(L[i]-L[i-1]),0,1);return[lerp(P[i-1][0],P[i][0],q),lerp(P[i-1][1],P[i][1],q)];};
+  c.fillStyle=COP;for(let d=0;d<tot*u;d+=34){const[x,y]=di(d);c.beginPath();c.arc(x,y,7.5,0,TAU);c.fill();}
+  if(ts>AT[3]+1.1){const[x,y]=di(tot*E.io(seg(ts,AT[3]+1.4,T(3,'boleh')))),jl=u>0&&u<1;murid(c,x,y-55-(jl?Math.abs(Math.sin(ts*14))*9:0),.60,0,false,u>=1?{la:[-92,-96],ra:[92,-96]}:{});
+    [[-130,-250,.0],[110,-285,.12],[0,-345,.24]].forEach(([dx,dy,d],i)=>kad(c,x+dx*.9,y+dy,84,84,PUTIH,mk1(ts,T(3,'sesat')+d),{rad:42,b:45+i,r:[-.2,.2,0][i]},()=>tulis(c,'?',x+dx*.9,y+dy+3,76,{w:COP})));}}
+function minggu2(c,t,ts){helaian(c,'#F4F8FF','MINGGU 2','kerja sekolah bertimbun',ts,4,BIRU);
+  const a=T(4,'kerja'),b=T(4,'bertimbun')+.5,N=[['Matematik',AKSEN],['Sains',MINT],['Sejarah',STABILO],['B. Melayu',PINK],['English',BIRU],['latihan',PUTIH],['projek',UNGU],['nota',STABILO],['folio',MINT]];
+  N.forEach(([s,w],i)=>{const k=seg(ts,a+(b-a)*i/9,a+(b-a)*i/9+.22);if(k<=0)return;const e=E.out(k),go=ts>b?Math.sin(ts*3)*.006*i:0;c.save();c.globalAlpha=clamp(k*4,0,1);buku(c,-215+(hash(i*5.3)-.5)*56+go*300,415-i*77-(1-e)*280,390,72,w,s,(hash(i*3.7)-.5)*.07+go,1-e);c.restore();});
+  murid(c,215,300,.95,0,false,ts>b?{la:[-70,-168],ra:[72,-168]}:{});
+  const q=T(4,'setiap');[['Cikgu A: hantar esok!',STABILO,195,-265,-.04,0],['Cikgu B: guna buku lain',PINK,215,-160,.03,.55],['Cikgu C: isi buku nota',MINT,190,-55,-.03,1.1]].forEach(([s,w,x,y,r,d],i)=>kad(c,x,y,400,92,w,mk1(ts,q+d),{koyak:1,r,b:61+i},()=>tulis(c,s,x,y+2,48,{f:FL,maks:368})));
+  kad(c,0,347,760,165,COP,mk1(ts,T(4,'tak')),{koyak:1,r:-.03,b:66,angkat:.2},()=>{tulis(c,'tak semua akan',0,307,64,{f:FL,w:PUTIH});tulis(c,'INGATKAN ANAK',0,379,86,{w:PUTIH,maks:700});});}
+function minggu3(c,t,ts){helaian(c,KRIM,'MINGGU 3 – 4','penat mula terasa',ts,5,STABILO);
+  const p=1-.82*E.io(seg(t,T(5,'penat')-.2,T(5,'senyap')+.4)),x=-225,y=130,rendah=p<.35;
+  keping(c,kotakP(x-55,y-345,110,60,14),{isi:'#8D93AC',tepi:8});keping(c,kotakP(x-150,y-300,300,610,38),{isi:'#E9ECF6',tepi:12});keping(c,kotakP(x-122,y-272,244,554,22),{isi:'#C9CFE0',bayang:0});
+  const h=530*p;keping(c,kotakP(x-110,y+270-h,220,h,16),{isi:rendah?COP:p<.65?'#F2B705':'#4DB58C',bayang:.4});
+  tulis(c,Math.round(p*100)+'%',x,y+10,104,{w:DAKWAT});
+  const pn=ts>T(5,'terasa');murid(c,205,300+(pn?6*Math.sin(t*2.2):0),1.28,0,false,{penat:pn});
+  if(pn)[0,1,2].forEach(i=>{const u=((t*.5+i/3)%1);c.save();c.globalAlpha=Math.sin(PI*u)*.9;tulis(c,'z',300+u*70+i*8,20-u*170,56+u*44,{w:'#7E84B5'});c.restore();});
+  kad(c,215,-235,350,110,BIRU,mk1(ts,T(5,'senyap')),{koyak:1,r:-.04,b:71},()=>tulis(c,'mula senyap…',215,-232,70,{f:FL,maks:320}));
+  kad(c,40,352,720,150,COP,mk1(ts,T(5,'tertinggal')),{koyak:1,r:-.04,b:72,angkat:.2},()=>tulis(c,'MULA TERTINGGAL',40,356,92,{w:PUTIH,maks:640}));}
+
+/* babak 6: 5 skill */
+function hal6(c,t,ts){halaman(c,KRIM);washi(c,-340,-655,240,58,-.1,MINT,81);washi(c,345,-650,230,58,.12,PINK,82);
+  const q=T(6,'ini'),k0=mk1(ts,AT[6]+.1);
+  if(ts<q+.1){c.save();c.translate(0,-140);for(let i=0;i<12;i++){c.save();c.rotate(i/12*TAU+Math.floor(ts*6)*.05);const s=E.back?clamp(k0,0,1):k0;keping(c,[[-26,-225*s],[26,-225*s],[0,-320*s]],{isi:i%2?AKSEN:STABILO,bayang:.6});c.restore();}c.restore();
+    letak(c,0,-140,{k:k0,r0:.5,benih:83},a=>muka(c,0,-140,190,0,STABILO,a));
+    jalur(c,'Berita baik!',0,-515,132,{k:k0,r:-.02,benih:84,isi:PUTIH,maks:780});jalur(c,'boleh sedia',0,250,112,{k:mk1(ts,T(6,'boleh')),r:-.02,benih:85,isi:PINK,maks:760});jalur(c,'dari SEKARANG',0,390,112,{k:mk1(ts,T(6,'sekarang')),r:.015,benih:86,isi:STABILO,maks:800});}
+  if(ts>q-.2){const kt=mk1(ts,q);if(kt>0){c.save();c.globalAlpha=clamp(kt*4,0,1);halaman(c,KRIM);washi(c,-340,-655,240,58,-.1,MINT,81);washi(c,345,-650,230,58,.12,PINK,82);c.restore();}
+    jalur(c,'5 SKILL',0,-540,196,{k:mk1(ts,T(6,'lima')),r:-.025,benih:87,isi:STABILO,maks:800});jalur(c,'WAJIB ADA',0,-335,138,{k:mk1(ts,T(6,'wajib')),r:.015,benih:88,isi:AKSEN,maks:800});
+    kad(c,0,-190,600,96,PUTIH,mk1(ts,T(6,'sebelum')),{koyak:1,b:89},()=>tulis(c,'sebelum buka sekolah',0,-187,72,{f:FL,maks:560}));
+    grid5(c,ts,i=>seg(ts,T(6,'skill')+i*.22,T(6,'skill')+i*.22+.35),-20,false);}}
+/* lima kad: 3 atas, 2 bawah */
+const POS5=y=>[[-285,y],[0,y],[285,y],[-145,y+262],[145,y+262]];
+function grid5(c,ts,kf,y0,nama,o={}){POS5(y0+75).forEach(([x,y],i)=>{const an=o.pilih===i?o.naik:0;kad(c,x,y,256,238,SK[i][2],kf(i),{b:130+i,r:(i%2?.03:-.03)*(1-an),tepi:8,angkat:an*.7},()=>{ikon(c,i+1,x,y-(nama?(i?28:48):0),nama?.92:1.15);
+    if(nama&&i===0){tulis(c,'Self-',x,y+45,40);tulis(c,'management',x,y+80,40,{maks:226});}else if(nama)tulis(c,['','Note-taking','Berani tanya','Urus emosi','Kuasai asas'][i],x,y+80,42,{maks:226});else{keping(c,bulatP(x-104,y-96,32,32,24),{isi:DAKWAT});tulis(c,String(i+1),x-104,y-94,42,{w:PUTIH});}});});}
+
+/* babak 7: self-management */
+function hal7(c,t,ts){halaman(c,'#F4F8FF');kepala(c,ts,1);
+  kad(c,-20,-315,780,112,BIRU,mk1(ts,T(7,'sekolah')),{koyak:1,r:-.015,b:141},()=>{tulis(c,'Sekolah rendah: cikgu ingatkan',-20,-312,60,{f:FL,maks:720});});
+  kad(c,20,-185,780,120,AKSEN,mk1(ts,T(7,'menengah')),{koyak:1,r:.015,b:142},()=>tulis(c,'Menengah: KEJAR SENDIRI',20,-181,66,{maks:720}));
+  const tj=T(7,'malam')-.12;if(ts<tj+.1){const lepas=ts>T(7,'kejar');murid(c,-215,310,1.12,0,!lepas,lepas?{la:[-88,-150],ra:[90,-150]}:{});
+    kad(c,190,60,420,130,MINT,mk1(ts,T(7,'cikgu')),{koyak:1,r:.03,b:146},()=>tulis(c,'"Dah siap kerja?"',190,64,66,{f:FL,maks:380}));kad(c,190,215,420,130,STABILO,mk1(ts,T(7,'ingatkan')),{koyak:1,r:-.03,b:147},()=>tulis(c,'"Esok bawa buku!"',190,219,66,{f:FL,maks:380}));
+    const kx=clamp((ts-T(7,'menengah'))/.35,0,1);silang(c,190,138,105,COP,kx);}
+  /* jadual */
+  const kj=mk1(ts,T(7,'malam'));kad(c,200,170,440,560,PUTIH,kj,{b:143,r:.02},()=>{washi(c,200,-108,180,48,.03,UNGU,144);tulis(c,'JADUAL',200,-45,68);['Isnin','Selasa','Rabu','Khamis','Jumaat'].forEach((h,i)=>{const y=40+i*82;keping(c,kotakP(5,y-32,390,66,10),{isi:[PINK,STABILO,MINT,BIRU,UNGU][i],bayang:.3});tulis(c,h,28,y+2,48,{f:FL,a:'left'});rait(c,352,y,34,'#2C8A66',clamp((ts-T(7,'ikut')-i*.14)/.15,0,1));});});
+  /* beg + buku masuk */
+  const kb=mk1(ts,T(7,'cuba'));
+  [[-330,BIRU,.0],[-215,STABILO,.28],[-150,MINT,.56]].forEach(([x,w,d],i)=>{const u=seg(ts,T(7,'kemas')+d,T(7,'kemas')+d+.45);if(kb>=1&&u<1){const e=E.in(u);c.save();c.beginPath();c.rect(-460,-120,460,270);c.clip();buku(c,lerp(x,-235,e),lerp(-30-i*14,190,e),150,62,w,'',lerp((i-1)*.25,PI/2,e),.6*(1-e));c.restore();}});
+  letak(c,-235,250,{k:kb,r0:-.2,benih:145},a=>beg(c,-235,265,1.28+(ts>T(7,'kemas')&&ts<T(7,'kemas')+1.1?.03*Math.sin(ts*20):0),a));}
+
+/* babak 8: note-taking */
+function hal8(c,t,ts){halaman(c,KRIM);kepala(c,ts,2);
+  const b=T(8,'baca'),k=mk1(ts,T(8,'ringkas'));
+  kad(c,-215,65,430,760,PUTIH,k,{b:151,r:-.02},()=>{for(let i=0;i<19;i++){const y=-265+i*36,w=350-hash(i*2.3)*90,hl=[3,9,15].includes(i),kh=hl?clamp((t-b-.25-[3,9,15].indexOf(i)*.4)/.35,0,1):0;if(kh>0){c.fillStyle=[STABILO,'#FFB9C8','#A9E6CC'][[3,9,15].indexOf(i)];c.fillRect(-400,y-15,(w+20)*kh,31);}garis(c,[[-390,y],[-390+w,y]],8,hl?'#555A85':'#C3C8D8');}});
+  const ks=T(8,'bukan');if(ts>ks&&ts<b+.1){silang(c,-215,60,120,COP,clamp((ts-ks)/.4,0,1));}
+  kad(c,-215,-235,390,96,COP,ts<b+.1?mk1(ts,T(8,'salin')):0,{koyak:1,r:-.05,b:152},()=>tulis(c,'salin bulat-bulat',-215,-232,60,{f:FL,w:PUTIH,maks:350}));
+  const kn=mk1(ts,T(8,'tulis'));kad(c,225,70,410,640,STABILO,kn,{b:153,r:.025,rad:6},()=>{washi(c,225,-250,170,48,-.03,PINK,154);tulis(c,'3 isi penting',225,-172,62,{maks:360});
+    [0,1,2].forEach(i=>{const y=-55+i*145,a=T(8,'tiga')+i*.4,kk=clamp((t-a)/.55,0,1);if(ts<a)return;keping(c,bulatP(82,y,40,40,30),{isi:[AKSEN,PINK,MINT][i]});tulis(c,String(i+1),82,y+3,52);garis(c,[[142,y-14],[142+250*clamp(kk*1.7,0,1),y-14]],9,DAKWAT);if(kk>.55)garis(c,[[142,y+20],[142+170*(kk-.55)/.45,y+20]],9,DAKWAT);});});
+  kad(c,215,400,430,96,PUTIH,mk1(ts,T(8,'guna')),{koyak:1,r:-.03,b:155,angkat:.1},()=>tulis(c,'ayat sendiri!',215,403,72,{f:FL,maks:390}));}
+
+/* babak 9: berani tanya */
+function hal9(c,t,ts){halaman(c,'#F4F8FF');kepala(c,ts,3);
+  const q=T(9,'cikgu'),j=T(9,'jangan'),an=ts>=q-.25;
+  murid(c,an?-250:-215,an?308:285,an?1.08:1.2,0,an,an?{ra:[88,-232+Math.sin(ts*9)*6]}:{});
+  if(!an){[[-330,-60],[-215,-110],[-95,-60],[-20,30]].forEach(([x,y],i)=>kad(c,x,y,96,96,[PINK,STABILO,UNGU,MINT][i],mk1(ts,T(9,'tak')+i*.16),{rad:48,b:161+i},()=>tulis(c,'?',x,y+4,84)));
+    kad(c,215,120,400,310,COP,mk1(ts,j),{koyak:1,r:.03,b:166},()=>{tulis(c,'jangan',215,30,84,{f:FL,w:PUTIH});tulis(c,'PENDAM',215,125,96,{w:PUTIH,maks:350});tulis(c,'sampai exam',215,215,74,{f:FL,w:PUTIH,maks:350});});
+    kad(c,190,-215,440,110,STABILO,mk1(ts,T(9,'ajar')),{koyak:1,r:-.03,b:167},()=>tulis(c,'ajar 1 ayat mudah',190,-211,66,{f:FL,maks:400}));}
+  else{letak(c,120,-120,{k:mk1(ts,q),r0:.1,benih:168},a=>{const p=[...kotakP(-250,-345,670,370,46)];keping(c,[[-70,10],[40,10],[-120,95]],{isi:PUTIH,tepi:8,angkat:a});keping(c,p,{isi:PUTIH,tepi:8,angkat:a});
+      [['"Cikgu,',-268,'cikgu',COP],['boleh terangkan',-160,'boleh',DAKWAT],['sekali lagi?"',-52,'sekali',DAKWAT]].forEach(([s,y,w,q2])=>{if(ts>=T(9,w)-.08)tulis(c,s,85,y,92,{maks:600,w:q2});});});
+    kad(c,205,265,360,190,STABILO,mk1(ts,T(9,'lagi')+.2),{koyak:1,r:.04,b:169},()=>{tulis(c,'tak apa',205,225,74,{f:FL});tulis(c,'BERTANYA!',205,305,74,{maks:320});});}}
+
+/* babak 10: urus emosi */
+function hal10(c,t,ts){halaman(c,KRIM);kepala(c,ts,4);const s=T(10,'setiap');
+  [[0,STABILO,'gembira'],[1,MINT,'okay'],[2,BIRU,'risau'],[3,UNGU,'sedih']].forEach(([j,w,nm],i)=>{const x=-315+i*210,k=mk1(ts,T(10,'emosi')+i*.17);letak(c,x,-300,{k,r0:.4,benih:171+i},a=>muka(c,x,-300+Math.sin(t*3+i)*5,78,j,w,a));if(k>=1)tulis(c,nm,x,-186,52,{f:FL});});
+  /* rak fail + jadual: anak menyusun */
+  const kr=mk1(ts,T(10,'bila'));if(kr>0){letak(c,-150,60,{k:kr,r0:.05,benih:175},()=>keping(c,kotakP(-430,160,560,30,6),{isi:'#C99A6B',tepi:6}));
+    [['Sains',MINT],['Mate',AKSEN],['BM',PINK],['BI',BIRU],['Sejarah',STABILO]].forEach(([n,w],i)=>{const k=seg(ts,T(10,'dapat')+i*.42,T(10,'dapat')+i*.42+.35);if(k<=0)return;const e=E.out(k),x=lerp(180,-385+i*100,e),y=45-Math.sin(PI*e)*70;c.save();c.globalAlpha=clamp(k*4,0,1);keping(c,kotakP(x-42,y-112,84,226,10),{isi:w,angkat:1-e});c.translate(x,y);c.rotate(-PI/2);tulis(c,n,0,2,44,{maks:180});c.restore();});
+    const ak=ts>T(10,'dapat')&&ts<T(10,'dapat')+2.2;murid(c,290,72,.82,0,ts>T(10,'rutin'),{la:ak?[-105,-70+Math.sin(ts*12)*14]:[-52,-6]});}
+  const kd=mk1(ts,s);kad(c,0,255,640,96,PUTIH,kd,{koyak:1,b:176},()=>tulis(c,'setiap hari, tanya anak:',0,258,70,{f:FL,maks:600}));
+  kad(c,-212,385,410,130,STABILO,mk1(ts,T(10,'best')-.3),{r:-.03,b:177,tepi:7},()=>tulis(c,'Paling BEST?',-212,389,68,{maks:370}));kad(c,212,385,410,130,BIRU,mk1(ts,T(10,'susah')-.2),{r:.03,b:178,tepi:7},()=>tulis(c,'Paling SUSAH?',212,389,68,{maks:370}));}
+
+/* babak 11: kuasai asas */
+function hal11(c,t,ts){halaman(c,'#F4F8FF');kepala(c,ts,5);
+  const baris=(y,w,b,nm,a,fn)=>kad(c,0,y,830,168,w,mk1(ts,a),{r:b%2?-.01:.012,b,tepi:7},()=>{tulis(c,nm,-385,y+2,64,{f:FL,a:'left'});fn(y);});
+  baris(-300,STABILO,181,'sifir',T(11,'sifir'),y=>{tulis(c,'7 × 8 =',90,y+3,98);if(ts>T(11,'sifir')+.45)tulis(c,'56',325,y+3,112,{w:COP});});
+  baris(-105,PINK,182,'algebra',T(11,'algebra'),y=>{tulis(c,'x + 3 = 10',45,y+3,76,{maks:310});if(ts>T(11,'awal'))tulis(c,'x = 7',318,y+3,80,{w:COP,maks:150});});
+  baris(90,MINT,183,'baca kritis',T(11,'pembacaan'),y=>{[0,1,2].forEach(i=>{const yy=y-42+i*42;if(i===1){c.fillStyle='#FFF29A';c.fillRect(-90,yy-17,460*clamp((t-T(11,'kritis'))/.4,0,1),35);}garis(c,[[-80,yy],[i===2?200:355,yy]],10,i===1?DAKWAT:'#5E9D84');});});
+  const a=T(11,'kuat'),b=T(11,'kurang'),panah=(x,atas,w,k,s1)=>kad(c,x,330,400,230,PUTIH,k,{b:185+atas,r:atas?-.02:.02},()=>{const d=atas?-1:1,yy=315+Math.sin(t*5)*6*d;keping(c,[[x-115,yy+d*70],[x-175,yy],[x-140,yy],[x-140,yy-d*66],[x-90,yy-d*66],[x-90,yy],[x-55,yy]],{isi:w});tulis(c,s1,x+65,298,64,{f:FL,maks:210});tulis(c,atas?'KUAT':'KURANG',x+65,366,72,{maks:220});});
+  panah(-215,1,'#4DB58C',mk1(ts,T(11,'asas',2)),'asas');panah(215,0,COP,mk1(ts,T(11,'tekanan')),'tekanan');}
+
+/* babak 12: penutup */
+function hal12(c,t,ts){halaman(c,KRIM);washi(c,-340,-655,240,58,-.1,UNGU,191);washi(c,345,-650,230,58,.12,STABILO,192);
+  const a=AT[12],p=T(12,'pilih'),s=T(12,'simpan'),h=T(12,'share');
+  if(ts<p-.1){jalur(c,'Tak perlu',0,-560,120,{k:mk1(ts,a+.05),r:-.02,benih:193,isi:PUTIH,maks:780});jalur(c,'sempurna semua',0,-415,120,{k:mk1(ts,T(12,'sempurna')),r:.015,benih:194,isi:PINK,maks:800});}
+  else{jalur(c,'Pilih 1 skill,',0,-560,124,{k:mk1(ts,p),r:-.02,benih:195,isi:PUTIH,maks:780});jalur(c,'MULA MALAM NI',0,-410,124,{k:mk1(ts,T(12,'mula')),r:.015,benih:196,isi:STABILO,maks:800});}
+  const naik=E.out(seg(t,p,p+.4));grid5(c,ts,i=>seg(ts,a-.05+i*.13,a+.3+i*.13),-245,true,{pilih:0,naik});
+  if(naik>0){const[x,y]=POS5(-170)[0];c.save();c.setLineDash([1000]);c.lineDashOffset=1000*(1-naik);c.strokeStyle=COP;c.lineWidth=13;c.beginPath();c.ellipse(x+4,y+2,160,150,-.1,-1.2,-1.2+TAU);c.stroke();c.restore();}
+  const dn=1+.05*Math.max(0,Math.sin(t*6));
+  kad(c,-212,345,390,170,AKSEN,mk1(ts,s),{b:197,r:-.025,tepi:8},()=>{const x=-330,y=345;keping(c,[[x-34,y-50*dn],[x+34,y-50*dn],[x+34,y+52*dn],[x,y+20*dn],[x-34,y+52*dn]],{isi:PUTIH});tulis(c,'SIMPAN',-160,349,72,{maks:220});});
+  kad(c,212,345,390,170,BIRU,mk1(ts,h),{b:198,r:.025,tepi:8},()=>{const x=92,y=345;keping(c,geser([[-46,14],[6,14],[6,42],[52,-6],[6,-52],[6,-24],[-46,-24]],x,y,dn),{isi:PUTIH});tulis(c,'KONGSI',262,349,72,{maks:220});});}
+
+/* == 10. SCENE == */
+const WAKTU={buka:[-.55,.6],tajuk:[-.3,1.0,1.85],garis:2.4,baju:3.45,kurung:4.1,kasut:4.75,baru:5.15,lupa:6.1,selak:[7.5,8.2],lompat:[8.8,9.65],besar:[9.0,9.68]};
+const DUR=Math.round((HABIS(12)+1.9)*10)/10;
+/* lokasi di atas meja: buku A (babak 1-2) -> helaian minggu 1,2,3-4 -> buku B (babak 6-12) */
+const BX={1:0,2:0,3:1180,4:2360,5:3540,6:4720};for(let n=7;n<=12;n++)BX[n]=4720;
+KAM=[[0,0,-330,1.12],[2.3,0,-290,1.1],[3.6,0,-40,1.0],[7.2,0,-25,1.03],[8.3,0,-40,1.0]];
+for(let n=2;n<=12;n++){const a=AT[n]+.3,b=(n<12?AT[n+1]-.62:DUR);if(n===2)KAM.push([a-.8,0,-55,1.03]);KAM.push([a,BX[n],-40,1.0],[b,BX[n],-52,1.035]);}
+const KATA0=[],PECAH=new Set();(()=>{for(let n=1;n<=12;n++){let m=MASA[n].map(([w,a,b])=>({w,t0:+(AT[n]+a).toFixed(2),t1:+(AT[n]+b).toFixed(2)}));if(n===1)m=m.slice(6);
+  for(let i=0;i<m.length;i++){const w=norm(m[i].w),v=m[i+1]?norm(m[i+1].w):'';
+    if(w==='tiga'&&v==='puluh'){m[i]={w:'30',t0:m[i].t0,t1:m[i+1].t1};m.splice(i+1,1);}
+    else if(w==='lima'&&v==='skill')m[i].w='5';else if(w==='tingkatan'&&v==='satu')m[i+1].w=m[i+1].w.replace(/satu/,'1');}
+  let a=0;m.forEach((k,i)=>{if(!/[.,!?]$/.test(k.w)&&i<m.length-1)return;const L=i-a+1,q=Math.ceil(L/4);for(let j=1;j<q;j++)PECAH.add(m[a+Math.round(L*j/q)]);a=i+1;});KATA0.push(...m);}})();
+const A='assets/audio/',S0=(f,at,vol)=>({src:A+'sfx-'+f+'.mp3',at:+Math.max(0,at).toFixed(2),vol});
+const SFX=[S0('selak',0,.17),S0('tampal',1.2,.17),S0('tampal',2.05,.2),S0('pop',3.7,.17),S0('pop',4.35,.17),S0('tampal',5,.2),S0('pop',5.35,.15),S0('tampal',6.32,.23),S0('selak',7.45,.25),S0('lompat',8.8,.13),S0('darat',9.65,.25),
+  ...[2,7,8,9,10,11,12].map(n=>S0('selak',AT[n]-.48,.25)),...[3,4,5,6].map(n=>S0('luncur',AT[n]-.55,.2)),
+  S0('pop',T(3,'sesat'),.17),S0('tampal',T(4,'bertimbun')+.45,.22),S0('tampal',T(4,'tak'),.22),S0('turun',T(5,'penat')+.6,.10),S0('tampal',T(5,'tertinggal'),.22),
+  S0('ting',AT[6]+.05,.16),S0('tampal',T(6,'lima'),.22),S0('ting',T(7,'jadual')+.25,.15),S0('tampal',T(8,'bukan')+.15,.2),S0('pop',T(8,'tulis'),.17),S0('ting',T(9,'cikgu')-.2,.13),
+  S0('pop',T(10,'best')-.25,.16),S0('pop',T(10,'susah')-.15,.16),S0('ting',T(11,'kuat'),.14),S0('tampal',T(12,'mula'),.22),S0('pop',T(12,'simpan'),.17),S0('pop',T(12,'share'),.17),S0('ting',HABIS(12)+.15,.22)];
+/* lukis satu buku: senarai halaman [n, fn, [mula,tamat selakan yang MEMBUANG halaman ini], isi] */
+function lukisBuku(c,t,ts,x,hal){c.save();c.translate(x,0);c.save();c.translate(14,16);keping(c,kotakP(BK.x,BK.y,BK.w,BK.h,24),{isi:AKSEN});c.restore();
+  let i=hal.length-1;while(i>0&&!(t>hal[i-1][1][0]))i--;const buang=i>0&&t<hal[i-1][1][1]?i-1:-1;
+  hal[i][0](c,t,ts);if(buang>=0){const h=hal[buang];selak(c,E.io(seg(t,h[1][0],h[1][1])),h[2]||KRIM,'#ECE8F6',()=>h[0](c,t,ts));}gegelung(c);c.restore();}
+const BUKU_A=[[kulitBuku,WAKTU.buka,AKSEN],[hal1,WAKTU.selak],[hal2,TK(2),'#F4F8FF'],[hal3,[1e9,1e9]]];
+const BUKU_B=[[hal6,TK(7)],[hal7,TK(8),'#F4F8FF'],[hal8,TK(9)],[hal9,TK(10),'#F4F8FF'],[hal10,TK(11)],[hal11,TK(12),'#F4F8FF'],[hal12,[1e9,1e9]]];
+/* pecah sari kata seimbang: jarakkan t1 supaya enjin mula frasa baharu */
+PECAH.forEach(k=>{const p=KATA0[KATA0.indexOf(k)-1];p.t1=+(k.t0-.36).toFixed(2);});
+const SCENE={dur:DUR,kulit:2.7,babak1:11,kata:KATA0,
+  sub:{gaya:'pil',font:`400 56px ${FT}`,warna:KRIM,aksen:STABILO,kunci:['baju','kasut','lupa','lompatan','besar','30','berubah','asing','sesat','bertimbun','ingatkan','penat','senyap','tertinggal','sekarang','5','skill','self-management','sendiri','jadual','note-taking','tiga','penting','tanya','pendam','emosi','best','susah','sifir','algebra','kritis','kuat','kurang','satu','simpan','share'],y:.795,maks:4},
+  audio:{vo:Array.from({length:12},(_,i)=>({src:`${A}vo${i+1}.mp3`,at:AT[i+1],teks:MASA[i+1].map(x=>x[0]).join(' ')})),sfx:SFX,music:null},
   muat(){return Promise.all([document.fonts.load(`80px ${FT}`),document.fonts.load(`40px ${FL}`)]);},
   frame(t){const ts=Math.floor(t*LANGKAH)/LANGKAH;NLANGKAH=Math.floor(t*12);const c=X,cam=kamera(t);
     c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;pasang(c,cam,1);const v=1/cam.z;c.fillStyle=PAT_PAPAN;c.fillRect(cam.x-W/2*v-20,cam.y-H/2*v-20,W*v+40,H*v+40);
-    meja(c,ts);
-    c.save();c.translate(14,16);keping(c,kotakP(BK.x,BK.y,BK.w,BK.h,24),{isi:AKSEN});c.restore();
-    const kb=E.io(seg(t,...WAKTU.buka)),ks=E.io(seg(t,...WAKTU.selak));
-    if(ks>0)hal2(c,t,ts);
-    if(ks<1)selak(c,ks,KRIM,'#F1EEE2',()=>hal1(c,t,ts));
-    if(kb<1)selak(c,kb,AKSEN,'#E9E4F7',()=>kulitBuku(c));
-    gegelung(c);
+    const dekat=x=>Math.abs(cam.x-x)<1120;
+    [0,1180,2360,3540,4720].forEach(x=>{if(dekat(x)){c.save();c.translate(x,0);meja(c,ts);c.restore();}});
+    if(dekat(0))lukisBuku(c,t,ts,0,BUKU_A);
+    [[3,minggu1],[4,minggu2],[5,minggu3]].forEach(([n,f])=>{if(dekat(BX[n])){c.save();c.translate(BX[n],0);f(c,t,ts);c.restore();}});
+    if(dekat(4720))lukisBuku(c,t,ts,4720,BUKU_B);
     c.setTransform(1,0,0,1,0,0);c.drawImage(VIN,0,0);jenama(c);}};
 grainOn(.03);
 </script>
