@@ -1,0 +1,133 @@
+<!--@TITLE Kelas Online Menengah Januari 2027-->
+<!--@NISBAH 9:16-->
+<!--@HEAD-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@600;700;800&display=swap">
+<style>
+#stage{background:#06281d}
+#dunia{position:absolute;inset:0}
+.muat{position:absolute;opacity:0;font-family:Anton}.muat b{font:800 20px Poppins}.muat i{font:600 20px Poppins}.muat u{font:700 20px Poppins}
+</style>
+<!--@BODY-->
+<div id="dunia"></div>
+<div class="muat">A<b>A</b><i>A</i><u>A</u></div>
+<!--@SCRIPT-->
+/* ===== 1 TEMA ===== */
+const C = {gelap:'#06281d', hijau:'#0e4a34', limau:'#C4E84A', krim:'#FDFFEE', oren:'#EC9E22', dakwat:'#12402c', merah:'#C4161C'};
+/* ===== 2 DATA (daripada poster; hari 0=Isnin … 6=Ahad) ===== */
+const BULAN = [
+  {n:'SEPTEMBER 2026', mula:1, hari:30}, {n:'OKTOBER 2026', mula:3, hari:31},
+  {n:'NOVEMBER 2026', mula:6, hari:30}, {n:'DISEMBER 2026', mula:1, hari:31},
+  {n:'JANUARI 2027', mula:4, hari:31}];
+const NAMA = ['ISN','SEL','RAB','KHA','JUM','SAB','AHD'];
+const TING = [
+  {w:'#1E9E5A', hari:[0,1,3,4,5,6]}, {w:'#2F5BE0', hari:[0,2,3,4,5,6]}, {w:'#EC9E22', hari:[0,1,2,4,5]},
+  {w:'#8A3FD6', hari:[0,1,3,4,5,6]}, {w:'#1588D8', hari:[0,1,2,3,4]}];
+/* ===== 3 MASA ===== */
+const WAKTU = {koyak:[-.12,.28,.62,.96], nyala:1.35, lencana:2.0, giliran:3.05, sela:.5, zum:5.65, habis:6.2};
+
+const cv = kanvas(W, H, $('#dunia')), x = cv.getContext('2d');
+const R = rng(27);
+const SIMBOL = ['π','x²','Aa','H₂O','+','√','%','ABC','÷','1957'].map((s, i) => ({s, x:R()*W, y:R()*H, u:90+R()*170, v:16+R()*34, p:R()*6}));
+const DEBU = Array.from({length:46}, () => ({x:R()*W, y:R()*H, r:2+R()*5, v:30+R()*80, p:R()*6}));
+
+function rr(a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+function tulis(s,a,b,f,w,al='center',ls=0){ x.font=f; x.fillStyle=w; x.textAlign=al; x.textBaseline='middle'; x.letterSpacing=ls+'px'; x.fillText(s,a+(al==='center'?ls/2:0),b); x.letterSpacing='0px'; }
+function bayang(b,y,w){ x.shadowBlur=b; x.shadowOffsetY=y; x.shadowColor=w; }
+function tiadaBayang(){ bayang(0,0,'transparent'); }
+
+/* ===== 4 LATAR ===== */
+function latar(t){
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0b3b2a'); g.addColorStop(.5,'#0f5139'); g.addColorStop(1,C.gelap);
+  x.fillStyle=g; x.fillRect(0,0,W,H);
+  /* sinar berpusing di belakang kalendar */
+  x.save(); x.translate(505,900); x.rotate(t*.12);
+  for(let i=0;i<14;i++){ x.rotate(Math.PI/7); const s=x.createLinearGradient(0,0,0,-1300); s.addColorStop(0,'rgba(196,232,74,.17)'); s.addColorStop(1,'rgba(196,232,74,0)');
+    x.fillStyle=s; x.beginPath(); x.moveTo(0,0); x.lineTo(-150,-1300); x.lineTo(150,-1300); x.fill(); }
+  x.restore();
+  x.strokeStyle='rgba(255,255,255,.045)'; x.lineWidth=2; x.beginPath();
+  const o=(t*22)%72; for(let i=-1;i<17;i++){ x.moveTo(i*72+o,0); x.lineTo(i*72+o,H); } for(let i=-1;i<28;i++){ x.moveTo(0,i*72+o); x.lineTo(W,i*72+o); } x.stroke();
+  SIMBOL.forEach(s=>{ const y=((s.y-t*s.v)%(H+300)+H+300)%(H+300)-150; x.save(); x.translate(s.x+Math.sin(t*.7+s.p)*20,y); x.rotate(Math.sin(t*.5+s.p)*.22);
+    tulis(s.s,0,0,`${s.u}px Anton`,'rgba(196,232,74,.10)'); x.restore(); });
+}
+
+/* ===== 5 KALENDAR ===== */
+const K = {x:80, y:640, w:850, h:640};
+function halaman(b,t,aktif){
+  const jan=b===4;
+  bayang(34,16,'rgba(0,0,0,.4)'); x.fillStyle=C.krim; rr(K.x,K.y,K.w,K.h,34); x.fill(); tiadaBayang();
+  x.save(); rr(K.x,K.y,K.w,K.h,34); x.clip();
+  x.fillStyle=jan?C.oren:'#7f9a8c'; x.fillRect(K.x,K.y,K.w,124);
+  x.restore();
+  tulis(BULAN[b].n,K.x+K.w/2,K.y+80,'66px Anton',jan?C.dakwat:C.krim,'center',4);
+  const lj=(K.w-50)/7;
+  const baris=Math.ceil((BULAN[b].mula+BULAN[b].hari)/7), th=(K.h-124-62-24)/baris;
+  for(let d=0;d<7;d++) tulis(NAMA[d],K.x+25+lj*(d+.5),K.y+156,'700 34px Poppins',aktif>=0&&TING[aktif].hari.includes(d)?TING[aktif].w:'#5b7567');
+  for(let n=1;n<=BULAN[b].hari;n++){
+    const p=BULAN[b].mula+n-1, d=p%7, r=Math.floor(p/7), cx=K.x+25+lj*(d+.5), cy=K.y+186+th*(r+.5);
+    let k=0, warna=C.limau;
+    if(jan&&n>=4){
+      k=E.back(seg(t,WAKTU.nyala+(d+r)*.055,WAKTU.nyala+(d+r)*.055+.3));
+      if(aktif>=0){ const t0=WAKTU.giliran+aktif*WAKTU.sela, on=TING[aktif].hari.includes(d);
+        if(on){ warna=TING[aktif].w; k=1+.14*(1-seg(t,t0+d*.02,t0+.22+d*.02)); } else k=0; }
+    }
+    if(k>0){ x.save(); x.translate(cx,cy); x.scale(k,k); x.fillStyle=warna; rr(-lj/2+6,-th/2+5,lj-12,th-10,16); x.fill(); x.restore(); }
+    tulis(n,cx,cy+3,'52px Anton',k>.5?(aktif>=0?'#fff':C.dakwat):'#a9b9ae');
+  }
+}
+function gelang(){ for(let i=0;i<6;i++){ const gx=K.x+115+i*124; x.fillStyle='#0a2f21'; x.beginPath(); x.arc(gx,K.y+18,13,0,7); x.fill();
+  x.strokeStyle='#e8efe4'; x.lineWidth=11; x.lineCap='round'; x.beginPath(); x.moveTo(gx,K.y+16); x.lineTo(gx,K.y-26); x.stroke(); } }
+function kalendar(t,aktif){
+  let atas=0; WAKTU.koyak.forEach((k,i)=>{ if(t>=k) atas=i+1; });
+  const h=atas===4?1+.07*(1-E.out(seg(t,WAKTU.koyak[3],WAKTU.koyak[3]+.45))):1;
+  x.save(); x.translate(505,960); x.rotate(-.012+nz(t*.5,3)*.008); x.scale(h,h); x.translate(-505,-960);
+  halaman(atas,t,aktif); gelang(); x.restore();
+}
+/* helaian yang tercabut jatuh ke bawah, dilukis di hadapan */
+function koyakan(t){
+  for(let i=3;i>=0;i--){ const u=(t-WAKTU.koyak[i])/.75; if(u<0||u>1) continue; const s=i%2?1:-1;
+    x.save(); x.translate(505+s*(500*u+1100*u*u),960-90*Math.sin(u*3)); x.rotate(s*u*.5); x.scale(1+u*.25,(1+u*.25)*(1-.35*Math.sin(u*3.1))); x.translate(-505,-960);
+    halaman(i,t,-1); x.restore(); }
+}
+
+/* ===== 6 TAJUK, LENCANA, JENAMA ===== */
+function tajuk(t){
+  bayang(18,6,'rgba(0,0,0,.45)');
+  const a=E.out(seg(t,-.5,.35));
+  tulis('KELAS ONLINE',505,lerp(330,318,a),'700 62px Poppins',C.krim,'center',19);
+  const s=1+.05*(1-E.out(seg(t,-.1,.6)));
+  x.save(); x.translate(505,484); x.scale(s,s); tulis('MENENGAH',0,4,'200px Anton',C.krim,'center',4); tiadaBayang();
+  /* kilat limau menyapu huruf */
+  const k=(t-.5)/1.1; if(k>0&&k<1){ const kx=lerp(-600,600,k), g=x.createLinearGradient(kx-130,0,kx+130,50); g.addColorStop(0,'rgba(196,232,74,0)'); g.addColorStop(.5,C.limau); g.addColorStop(1,'rgba(196,232,74,0)'); tulis('MENENGAH',0,4,'200px Anton',g,'center',4); }
+  x.restore(); tiadaBayang();
+}
+const LX=i=>K.x+81+i*172, LY=1395;
+function lencana(t,aktif){
+  for(let i=0;i<5;i++){ const t0=WAKTU.lencana+i*.13, k=E.back(seg(t,t0,t0+.4)); if(k<=0) continue;
+    const on=aktif===i, u=on?1+.12*E.out(seg(t,WAKTU.giliran+i*WAKTU.sela,WAKTU.giliran+i*WAKTU.sela+.18)):1, redup=aktif>=0&&!on;
+    x.save(); x.translate(LX(i),LY+(1-k)*160+Math.sin(t*2.4+i)*4); x.scale(k*u,k*u);
+    bayang(20,10,'rgba(0,0,0,.4)'); x.fillStyle=on?TING[i].w:C.krim; rr(-77,-77,154,154,30); x.fill(); tiadaBayang();
+    x.fillStyle=on?'rgba(255,255,255,.95)':TING[i].w; rr(-65,62,130,6,3); x.fill();
+    tulis('TING.',0,-48,'700 32px Poppins',on?'#fff':C.dakwat); tulis(i+1,0,18,'74px Anton',on?'#fff':C.dakwat);
+    x.restore(); }
+}
+function jenama(){ x.save(); x.globalAlpha=.92; x.font='700 36px Poppins'; const w=x.measureText('Happy Edukids').width;
+  x.fillStyle=C.oren; x.beginPath(); x.arc(505-w/2-12,222,9,0,7); x.fill(); tulis('Happy Edukids',518,223,'700 36px Poppins',C.krim); x.restore(); }
+
+/* ===== 7 SCENE ===== */
+const SCENE = {
+  dur: 6.2, babak1: 6.2, kulit: 2.9,
+  /* masa anggaran; diganti kata.js selepas suara Hadi dijana */
+  kata: [['Jadual',.3,.7],['kelas',.7,1.0],['online',1.0,1.4],['menengah',1.4,2.0],['Januari',2.1,2.6],['2027',2.6,3.9],['dah',4.0,4.25],['keluar!',4.25,4.9]].map(([w,t0,t1])=>({w,t0,t1})),
+  sub: {gaya:'polos', font:"800 64px 'Poppins'", warna:'#FDFFEE', aksen:'#C4E84A', kunci:['menengah','2027','keluar'], maks:3, y:.82},
+  audio: {vo:[], sfx:[], music:null},
+  frame(t){
+    const g=Math.floor((t-WAKTU.giliran)/WAKTU.sela), aktif=t<WAKTU.giliran?-1:(t<WAKTU.zum?Math.min(4,g):0);
+    x.setTransform(1,0,0,1,0,0); latar(t);
+    /* kamera: tolak perlahan, kemudian menyelam ke lencana Tingkatan 1 (peralihan ke babak 2) */
+    const z=E.in(seg(t,WAKTU.zum,WAKTU.habis)), s=(1+.022*E.io(seg(t,0,5.6)))*(1+z*7), fx=lerp(505,LX(0),Math.min(1,z*3)), fy=lerp(940,LY,Math.min(1,z*3));
+    x.save(); x.translate(fx+nz(t*.4,1)*5,fy+nz(t*.4,2)*5); x.scale(s,s); x.translate(-fx,-fy);
+    tajuk(t); kalendar(t,aktif); lencana(t,aktif); koyakan(t); x.restore();
+    DEBU.forEach(d=>{ const y=((d.y-t*d.v)%H+H)%H; x.globalAlpha=.25+.25*Math.sin(t*2+d.p); x.fillStyle=C.limau; x.beginPath(); x.arc(d.x+Math.sin(t+d.p)*24,y,d.r,0,7); x.fill(); }); x.globalAlpha=1;
+    jenama();
+  }
+};
