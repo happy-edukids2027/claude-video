@@ -280,28 +280,157 @@ function lencana(t,aktif){
 function jenama(){ x.save(); x.globalAlpha=.92; x.font='700 36px Poppins'; const w=x.measureText('Happy Edukids').width;
   x.fillStyle=C.oren; x.beginPath(); x.arc(505-w/2-12,222,9,0,7); x.fill(); tulis('Happy Edukids',518,223,'700 36px Poppins',C.krim); x.restore(); }
 
-/* ===== 7 SCENE ===== */
+/* ===== 7 JADUAL PENUH (daripada poster; B.Inggeris T5 = RABU, dibetulkan pengguna) ===== */
+const HARI = ['ISNIN','SELASA','RABU','KHAMIS','JUMAAT','SABTU','AHAD'];
+const TARIKH = d => [0,7,14].map(k=>4+d+k).join(', ')+' & '+(25+d)+' JAN';
+/* [hari, subjek, cikgu, masa, harga, add on?] */
+const JADUAL = [
+ [[0,'MATEMATIK','Cikgu Kamal','9.00PM - 10.30PM',80],[1,'SAINS','Cikgu Aini','8.00PM - 9.30PM',80],[3,'SEJARAH','Sir Koala','9.10PM - 10.10PM',60],
+  [4,'B.INGGERIS','Teacher Hazwan','8.00PM - 9.30PM',100],[5,'B.MELAYU','Munsyi Roslee','2.30PM - 4.00PM',80],[6,'GEOGRAFI','Sir Koala','9.00PM - 10.00PM',60]],
+ [[0,'SAINS','Cikgu Aini','8.00PM - 9.30PM',80],[2,'SEJARAH','Sir Koala','8.00PM - 9.00PM',60],[3,'MATEMATIK','Cikgu Kamal','9.00PM - 10.30PM',80],
+  [4,'B.INGGERIS','Teacher Hazwan','8.00PM - 9.30PM',100],[5,'B.MELAYU','Munsyi Roslee','2.30PM - 4.00PM',80],[6,'GEOGRAFI','Sir Koala','8.00PM - 9.00PM',60]],
+ [[0,'SEJARAH','Sir Koala','5.00PM - 6.00PM',60],[0,'GEOGRAFI','Sir Koala','6.00PM - 7.00PM',60,1],[1,'MATEMATIK','Sir Azri','8.00PM - 9.30PM',80],
+  [2,'SAINS','Cikgu Aini','8.00PM - 9.30PM',80],[4,'B.INGGERIS','Teacher Hazwan','8.00PM - 9.30PM',100],[5,'B.MELAYU','Munsyi Roslee','2.30PM - 4.00PM',80],[5,'RBT','Cikgu Kamal','8.00PM - 9.30PM',70,1]],
+ [[0,'KIMIA','Cikgu Yasmin','8.00PM - 9.30PM',80,1],[1,'B.MELAYU','Cikgu Nasuha','8.00PM - 9.30PM',80],[3,'SEJARAH','Sir Koala','5.00PM - 6.00PM',60],
+  [4,'MATEMATIK','Cikgu Yasir','8.15PM - 9.45PM',80],[5,'BIOLOGI','Cikgu Fatin Salbiah','8.00PM - 9.30PM',80,1],[6,'B.INGGERIS','Teacher Hazwan','5.00PM - 6.30PM',100],[6,'PERNIAGAAN','Cikgu Hamzi','8.00PM - 9.30PM',80,1]],
+ [[0,'PERNIAGAAN','Cikgu Hamzi','8.00PM - 9.30PM',80,1],[1,'KIMIA','Cikgu Yasmin','8.00PM - 9.30PM',80,1],[2,'B.INGGERIS','Teacher Hazwan','5.00PM - 6.30PM',100],
+  [2,'B.MELAYU','Cikgu Nasuha','8.00PM - 9.30PM',80],[3,'SEJARAH','Sir Koala','6.00PM - 7.00PM',60],[3,'MATEMATIK','Cikgu Yasir','8.15PM - 9.45PM',80],[4,'BIOLOGI','Cikgu Fatin Salbiah','8.00PM - 9.30PM',80,1]]];
+const PAKEJ = [
+ [{a:'PAKEJ 6 SUBJEK',b:'24 SESI',h:380}], [{a:'PAKEJ 6 SUBJEK',b:'24 SESI',h:380}],
+ [{a:'5 SUBJEK',b:'',h:320,l:400},{a:'FULL + 2 ADD ON',b:'',h:399,l:530}],
+ [{a:'4 SUBJEK TERAS',b:'BM · BI · MATE · SEJARAH',h:320}], [{a:'4 SUBJEK TERAS',b:'BM · BI · MATE · SEJARAH',h:320}]];
+
+/* tempoh setiap babak; ditala semula selepas suara dijana */
+const TEMPOH = [WAKTU.habis,6.6,6.0,8.2,7.0,6.0,6.4];
+const MULA = TEMPOH.map((_,i)=>TEMPOH.slice(0,i).reduce((a,b)=>a+b,0));
+const DUR = TEMPOH.reduce((a,b)=>a+b,0);
+/* saat harga pakej muncul dalam babak (ikut sebutan) */
+const HARGA = [[1.7],[1.5],[1.9,4.3],[1.9],[1.7]];
+
+const JX=72, JW=866, JY=444, PETAK={x:72,y:276,s:138};
+function petak(i,k,a=PETAK){ /* k=0 petak kepala, k=1 penuh skrin */
+  const m=60, px=lerp(a.x,-m,k), py=lerp(a.y,-m,k), pw=lerp(a.s,W+2*m,k), ph=lerp(a.s,H+2*m,k);
+  x.fillStyle=TING[i].w; rr(px,py,pw,ph,lerp(30,90,k)); x.fill();
+  x.save(); x.translate(px+pw/2,py+ph/2); const z=lerp(1,6,k); x.scale(z,z); tulis(i+1,0,5,'104px Anton','#fff'); x.restore();
+}
+function kepala(i,u,flip){
+  const k=flip?Math.abs(Math.cos(Math.PI*E.io(seg(u,0,.4)))):1, papar=flip&&u<.2?i-1:i;
+  x.save(); x.translate(PETAK.x+PETAK.s/2,PETAK.y+PETAK.s/2); x.scale(1,k); x.translate(-PETAK.x-PETAK.s/2,-PETAK.y-PETAK.s/2); petak(papar,0); x.restore();
+  bayang(14,5,'rgba(0,0,0,.4)');
+  tulis('TINGKATAN '+(papar+1),PETAK.x+PETAK.s+28,320,'98px Anton',C.krim,'left',2);
+  tulis('Kelas online · Januari 2027',PETAK.x+PETAK.s+30,393,'700 36px Poppins',C.limau,'left'); tiadaBayang();
+}
+function barisJadual(i,j,y,h,terang){
+  const r=JADUAL[i][j], ao=r[5], cy=y+h/2;
+  bayang(terang*26,0,'rgba(196,232,74,.9)'); x.fillStyle=ao?'#FFF0E6':C.krim; rr(JX,y,JW,h,20); x.fill(); tiadaBayang();
+  x.fillStyle=terang>.5?TING[i].w:C.limau; rr(JX,y,134,h,20); x.fill();
+  tulis(HARI[r[0]],JX+67,cy+3,'41px Anton',terang>.5?'#fff':C.dakwat);
+  x.font='46px Anton'; const lw=x.measureText(r[1]).width;
+  tulis(r[1],JX+150,cy-19,'46px Anton',C.dakwat,'left');
+  tulis(r[2],JX+150,cy+31,'700 29px Poppins','#3b5a4a','left');
+  if(ao){ x.fillStyle=C.merah; rr(JX+150+lw+12,cy-38,92,34,8); x.fill(); tulis('ADD ON',JX+150+lw+58,cy-20,'800 21px Poppins','#fff'); }
+  tulis(r[3],JX+618,cy-19,'37px Anton',C.dakwat);
+  tulis(TARIKH(r[0]),JX+618,cy+30,'700 27px Poppins','#3b5a4a');
+  x.fillStyle=C.oren; rr(JX+JW-107,y+12,95,h-24,14); x.fill();
+  tulis('RM',JX+JW-59,cy-23,'800 25px Poppins',C.dakwat); tulis(r[4],JX+JW-59,cy+17,'44px Anton',C.dakwat);
+}
+function pakej(i,u){
+  const P=PAKEJ[i], n=P.length, y0=1262, hh=n>1?112:206;
+  P.forEach((q,j)=>{ const t0=HARGA[i][j], k=E.back(seg(u,t0,t0+.4)); if(k<=0) return;
+    const y=y0+j*(hh+12), nilai=Math.round(q.h*E.out(seg(u,t0,t0+.65))), kilau=1-seg(u,t0+.6,t0+1.1), cy=y+hh/2;
+    x.save(); x.translate(505,cy); x.scale(k*(1+.03*kilau*seg(u,t0+.4,t0+.6)),k); x.translate(-505,-cy);
+    bayang(24,10,'rgba(0,0,0,.4)'); x.fillStyle=C.oren; rr(JX,y,JW,hh,26); x.fill(); tiadaBayang();
+    x.strokeStyle=C.dakwat; x.lineWidth=5; rr(JX+9,y+9,JW-18,hh-18,19); x.stroke();
+    if(n>1){ tulis(q.a,JX+34,cy+3,'50px Anton',C.dakwat,'left',1);
+      tulis('RM'+q.l,JX+510,cy+3,'46px Anton','rgba(18,64,44,.65)');
+      const g=E.out(seg(u,t0+.45,t0+.75)); x.strokeStyle=C.merah; x.lineWidth=8; x.lineCap='round'; if(g>0){ x.beginPath(); x.moveTo(JX+440,cy+18); x.lineTo(JX+440+140*g,cy+18-32*g); x.stroke(); }
+      tulis('RM'+nilai,JX+JW-34,cy+4,'84px Anton',C.dakwat,'right');
+    } else { tulis(q.a,JX+38,cy-26,'56px Anton',C.dakwat,'left',1); tulis(q.b,JX+38,cy+42,'700 32px Poppins',C.dakwat,'left');
+      tulis('RM'+nilai,JX+JW-38,cy+6,'130px Anton',C.dakwat,'right'); }
+    x.restore(); });
+}
+/* babak jadual: i = tingkatan 0..4, u = saat dalam babak */
+function babakJadual(i,u,d){
+  const J=JADUAL[i], n=J.length, sela=8, h=(790-sela*(n-1))/n, flip=(i===1||i===4);
+  const s=1+.018*E.io(seg(u,.5,d)), dy=nz(u*.4,5)*4;
+  x.save(); x.translate(505+nz(u*.4,4)*4,900+dy); x.scale(s,s); x.translate(-505,-900);
+  kepala(i,u,flip);
+  /* penanda yang menyusur setiap baris */
+  const imbas=seg(u,1.3,d-.7)*n;
+  for(let j=0;j<n;j++){ const y=JY+j*(h+sela), t0=(flip?.05:.22)+j*.085;
+    const terang=u>1.3&&u<d-.7?clamp(1.15-Math.abs(imbas-j-.5)*2,0,1):0;
+    if(flip){ const f=seg(u,t0,t0+.42), k=Math.abs(Math.cos(Math.PI*f)); x.save(); x.translate(0,y+h/2); x.scale(1,Math.max(.02,k)); x.translate(0,-y-h/2); barisJadual(f<.5?i-1:i,j,y,h,0+(f>=1?terang:0)); x.restore(); }
+    else { const k=E.out(seg(u,t0,t0+.45)); if(k<=0) continue; x.save(); x.globalAlpha=k; x.translate((1-k)*(j%2?-700:700),0); barisJadual(i,j,y,h,terang); x.restore(); }
+  }
+  pakej(i,u); x.restore();
+}
+/* babak akhir */
+function babakAkhir(u){
+  const s=1+.02*E.io(seg(u,0,6));
+  x.save(); x.translate(505,900); x.scale(s,s); x.translate(-505,-900);
+  const a=E.out(seg(u,.1,.5)); bayang(16,6,'rgba(0,0,0,.45)');
+  x.globalAlpha=a; tulis('KELAS BERMULA',505,300,'700 50px Poppins',C.krim,'center',10);
+  tulis('4 JANUARI',505,404+(1-a)*50,'138px Anton',C.limau,'center',3); x.globalAlpha=1; tiadaBayang();
+  const kz=.74; x.save(); x.translate(505,518+lerp(120,0,a)); x.scale(kz,kz); x.rotate(nz(u*.5,7)*.01); x.translate(-505,-K.y+26);
+  halaman(4,99-94*0,-1); gelang();
+  /* bulatan tangan pada 4 Januari */
+  const lj=(K.w-50)/7, cx=K.x+25+lj*.5, th=(K.h-210)/5, cy=K.y+186+th*1.5, g=E.io(seg(u,.55,1.15));
+  x.strokeStyle=C.merah; x.lineWidth=12; x.lineCap='round'; x.beginPath();
+  for(let i=0;i<=60*g;i++){ const q=i/60*6.9-2, r=1+.09*i/60; x.lineTo(cx+Math.cos(q)*76*r,cy+Math.sin(q)*56*r); } if(g>0) x.stroke();
+  x.restore();
+  /* simpan */
+  const p=E.back(seg(u,1.7,2.1)); if(p>0){ x.save(); x.translate(505,1092); x.scale(p,p); const n=1+.12*Math.max(0,Math.sin((u-2.1)*7))*(u>2.1&&u<3.4?1:0);
+    x.font='54px Anton'; const w=x.measureText('SIMPAN VIDEO INI').width; x.save(); x.translate(-w/2-14,0); x.scale(n,n); x.fillStyle=C.oren; x.beginPath(); x.moveTo(-22,-32); x.lineTo(22,-32); x.lineTo(22,34); x.lineTo(0,14); x.lineTo(-22,34); x.fill(); x.restore();
+    tulis('SIMPAN VIDEO INI',28,3,'54px Anton',C.krim,'center',2); x.restore(); }
+  /* WhatsApp */
+  const q=E.back(seg(u,2.7,3.15)); if(q>0){ const d=1+.018*Math.sin(u*5); x.save(); x.translate(505,1312); x.scale(q*d,q*d);
+    bayang(30,12,'rgba(0,0,0,.45)'); x.fillStyle='#1FAF5B'; rr(-433,-142,866,284,40); x.fill(); tiadaBayang();
+    x.fillStyle='#fff'; x.beginPath(); x.arc(-322,-4,74,0,7); x.fill(); x.beginPath(); x.moveTo(-388,16); x.lineTo(-402,82); x.lineTo(-336,62); x.fill();
+    x.save(); x.translate(-322,-4); x.rotate(-.6+.12*Math.sin(u*22)*(u%1.6<.5?1:0)); x.strokeStyle='#1FAF5B'; x.lineWidth=19; x.lineCap='round'; x.beginPath(); x.arc(0,-26,46,.75,2.39); x.stroke();
+    x.lineWidth=27; x.beginPath(); x.moveTo(-33,4); x.lineTo(-31,8); x.moveTo(33,4); x.lineTo(31,8); x.stroke(); x.restore();
+    tulis('DAFTAR DI WHATSAPP',86,-88,'800 38px Poppins','#fff'); tulis('017-396 1538',86,5,'112px Anton','#fff','center',2);
+    tulis('Taip “Menengah” · Happy Edukids',86,96,'700 32px Poppins','#EFFFE0'); x.restore(); }
+  x.restore();
+}
+
+/* ===== 8 SARI KATA: babak 1 masa sebenar; babak 2-7 anggaran sehingga suara dijana ===== */
+const AYAT = [null,'Tingkatan Satu. Enam subjek, 24 sesi, RM380.','Tingkatan Dua. Harga pakej sama, tapi susunan harinya lain. Semak betul-betul.',
+ 'Tingkatan Tiga. Lima subjek, RM320. Dengan dua add on, RM399.','Tingkatan Empat. Empat subjek teras, RM320, dan tiga pilihan add on.',
+ 'Tingkatan Lima pun sama. Empat subjek teras, RM320.','Kelas bermula 4 Januari. Simpan video ni, dan hubungi Happy Edukids untuk daftar!'];
+const LAMA = [0,4.9,4.6,6.5,5.3,4.4,5.0];
+const KATA = [['Jadual',0,.4],['kelas',.48,.64],['online',.72,1.12],['menengah',1.28,1.6],['Januari',1.68,2.16],['2027',2.24,3.36],['dah',3.52,3.6],['keluar!',3.68,4.3]].map(([w,t0,t1])=>({w,t0:t0+VO1,t1:t1+VO1}));
+AYAT.forEach((s,i)=>{ if(!s) return; const ks=s.split(' '), b=ks.map(w=>w.length+2+(/^RM/.test(w)?18:0)+(/[.,]$/.test(w)?4:0)), n=b.reduce((p,q)=>p+q,0); let c=0;
+  ks.forEach((w,j)=>{ const t0=MULA[i]+.4+LAMA[i]*c/n; c+=b[j]; KATA.push({w,t0,t1:MULA[i]+.4+LAMA[i]*c/n-.04}); }); });
+
+/* ===== 9 SCENE ===== */
+const sfx=(n,at,vol)=>({src:`assets/audio/sfx-${n}.wav`,at,vol});
+const LAP=[1,3,4,6];   /* babak yang dibuka dengan petak warna memenuhi skrin */
 const SCENE = {
-  dur: 6.2, babak1: 6.2, kulit: 3.2,
-  /* masa perkataan sebenar daripada ElevenLabs (saat dalam klip + VO1) */
-  kata: [['Jadual',0,.4],['kelas',.48,.64],['online',.72,1.12],['menengah',1.28,1.6],['Januari',1.68,2.16],['2027',2.24,3.36],['dah',3.52,3.6],['keluar!',3.68,4.3]].map(([w,t0,t1])=>({w,t0:t0+VO1,t1:t1+VO1})),
-  sub: {gaya:'polos', font:"800 64px 'Poppins'", warna:'#FDFFEE', aksen:'#C4E84A', kunci:['menengah','2027','keluar'], maks:3, y:.82},
+  dur: DUR, babak1: 6.2, kulit: 3.2, kata: KATA,
+  sub: {gaya:'polos', font:"800 64px 'Poppins'", warna:'#FDFFEE', aksen:'#C4E84A', kunci:['menengah','2027','keluar','satu','dua','tiga','empat','lima','RM380','RM320','RM399','Januari','Edukids'], maks:3, y:.82},
   audio: {
     vo: [{src:'assets/audio/vo1.mp3', at:VO1, teks:'Jadual kelas online menengah Januari dua ribu dua puluh tujuh dah keluar!'}],
-    sfx: [...WAKTU.koyak.map((k,i)=>({src:'assets/audio/sfx-helai.wav', at:Math.max(0,k), vol:i?.16:.3})),
-          {src:'assets/audio/sfx-ding.wav', at:WAKTU.nyala, vol:.14},
-          ...[0,1,2,3,4].map(i=>({src:'assets/audio/sfx-pop.wav', at:WAKTU.lencana+i*.13+.05, vol:.2})),
-          ...[0,1,2,3,4].map(i=>({src:'assets/audio/sfx-tik.wav', at:WAKTU.giliran+i*WAKTU.sela, vol:.22})),
-          {src:'assets/audio/sfx-whoosh.wav', at:WAKTU.zum-.05, vol:.4}],
+    sfx: [...WAKTU.koyak.map((k,i)=>sfx('helai',Math.max(0,k),i?.16:.3)), sfx('ding',WAKTU.nyala,.14),
+      ...[0,1,2,3,4].map(i=>sfx('pop',WAKTU.lencana+i*.13+.05,.2)), ...[0,1,2,3,4].map(i=>sfx('tik',WAKTU.giliran+i*WAKTU.sela,.22)),
+      ...LAP.map(b=>sfx('whoosh',MULA[b]-.5,.4)), ...[2,5].flatMap(b=>[0,1,2,3,4,5].map(j=>sfx('tik',MULA[b]+.2+j*.085,.2))),
+      ...HARGA.flatMap((h,i)=>h.map(k=>sfx('ding',MULA[i+1]+k+.5,.16))),
+      sfx('helai',MULA[6]+.6,.25), sfx('pop',MULA[6]+1.75,.3), sfx('pop',MULA[6]+2.75,.3), sfx('ding',MULA[6]+3.0,.2)],
     music: null},
   frame(t){
-    const g=Math.floor((t-WAKTU.giliran)/WAKTU.sela), aktif=t<WAKTU.giliran?-1:(t<WAKTU.zum?Math.min(4,g):0);
     x.setTransform(1,0,0,1,0,0); latar(t);
-    /* kamera: tolak perlahan, kemudian menyelam ke lencana Tingkatan 1 (peralihan ke babak 2) */
-    const z=E.in(seg(t,WAKTU.zum,WAKTU.habis)), s=(1+.022*E.io(seg(t,0,5.6)))*(1+z*7), fx=lerp(505,LX(0),Math.min(1,z*3)), fy=lerp(940,LY,Math.min(1,z*3));
-    x.save(); x.translate(fx+nz(t*.4,1)*5,fy+nz(t*.4,2)*5); x.scale(s,s); x.translate(-fx,-fy);
-    tajuk(t); kalendar(t,aktif); lencana(t,aktif); koyakan(t); x.restore();
-    DEBU.forEach(d=>{ const y=((d.y-t*d.v)%H+H)%H; x.globalAlpha=.25+.25*Math.sin(t*2+d.p); x.fillStyle=C.limau; x.beginPath(); x.arc(d.x+Math.sin(t+d.p)*24,y,d.r,0,7); x.fill(); }); x.globalAlpha=1;
+    let b=0; while(b<6&&t>=MULA[b+1]-1e-6) b++;
+    const u=t-MULA[b];
+    if(b===0){
+      const g=Math.floor((t-WAKTU.giliran)/WAKTU.sela), aktif=t<WAKTU.giliran?-1:(t<WAKTU.zum?Math.min(4,g):0);
+      const z=E.in(seg(t,WAKTU.zum,WAKTU.habis)), s=(1+.022*E.io(seg(t,0,5.6)))*(1+z*7), fx=lerp(505,LX(0),Math.min(1,z*3)), fy=lerp(940,LY,Math.min(1,z*3));
+      x.save(); x.translate(fx+nz(t*.4,1)*5,fy+nz(t*.4,2)*5); x.scale(s,s); x.translate(-fx,-fy);
+      tajuk(t); kalendar(t,aktif); lencana(t,aktif); koyakan(t); x.restore();
+    } else if(b<6) babakJadual(b-1,u,TEMPOH[b]); else babakAkhir(u);
+    DEBU.forEach(d=>{ const y=((d.y-t*d.v)%H+H)%H; x.globalAlpha=(b>0&&b<6?.45:1)*(.25+.25*Math.sin(t*2+d.p)); x.fillStyle=C.limau; x.beginPath(); x.arc(d.x+Math.sin(t+d.p)*24,y,d.r,0,7); x.fill(); }); x.globalAlpha=1;
+    /* peralihan petak warna: membesar di hujung babak, mengecil jadi kepala babak baharu */
+    LAP.forEach(q=>{ const m=MULA[q], masuk=E.in(seg(t,m-.32,m)), keluar=E.io(seg(t,m,m+.42)); if(t<m-.32||t>=m+.42) return;
+      if(q<6) petak(q-1,t<m?masuk:1-keluar,q===1&&t<m?{x:LX(0)-300,y:LY-300,s:600}:PETAK);
+      else { x.fillStyle=C.oren; const r=2300*(t<m?masuk:1); x.beginPath(); x.arc(505,960,r,0,7); if(t>=m) x.arc(505,960,2300*keluar,0,7,true); x.fill(); } });
     jenama();
   }
 };

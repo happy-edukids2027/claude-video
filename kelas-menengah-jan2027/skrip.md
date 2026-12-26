@@ -1,6 +1,6 @@
 # Skrip: Kelas Online Menengah Januari 2027
 
-Pembetulan pengguna: B.Inggeris T5 = RABU, 6, 13, 20 & 27 Januari (bukan Ahad), 5.00PM - 6.30PM. Babak 7 ada nombor WhatsApp.
+Pembetulan pengguna: B.Inggeris T5 = RABU, 6, 13, 20 & 27 Januari (bukan Ahad), 5.00PM - 6.30PM. Babak 7: WhatsApp 017-396 1538 (wa.me/60173961538?text=Menengah).
 
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|
