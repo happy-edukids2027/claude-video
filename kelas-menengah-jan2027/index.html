@@ -188,7 +188,9 @@ const TING = [
   {w:'#1E9E5A', hari:[0,1,3,4,5,6]}, {w:'#2F5BE0', hari:[0,2,3,4,5,6]}, {w:'#EC9E22', hari:[0,1,2,4,5]},
   {w:'#8A3FD6', hari:[0,1,3,4,5,6]}, {w:'#1588D8', hari:[0,1,2,3,4]}];
 /* ===== 3 MASA ===== */
-const WAKTU = {koyak:[-.12,.28,.62,.96], nyala:1.35, lencana:2.0, giliran:3.05, sela:.5, zum:5.65, habis:6.2};
+const WAKTU = {koyak:[-.12,.28,.62,.96], nyala:1.75, lencana:2.55, giliran:3.35, sela:.46, zum:5.65, habis:6.2};
+
+const VO1 = .4;
 
 const cv = kanvas(W, H, $('#dunia')), x = cv.getContext('2d');
 const R = rng(27);
@@ -280,11 +282,18 @@ function jenama(){ x.save(); x.globalAlpha=.92; x.font='700 36px Poppins'; const
 
 /* ===== 7 SCENE ===== */
 const SCENE = {
-  dur: 6.2, babak1: 6.2, kulit: 2.9,
-  /* masa anggaran; diganti kata.js selepas suara Hadi dijana */
-  kata: [['Jadual',.3,.7],['kelas',.7,1.0],['online',1.0,1.4],['menengah',1.4,2.0],['Januari',2.1,2.6],['2027',2.6,3.9],['dah',4.0,4.25],['keluar!',4.25,4.9]].map(([w,t0,t1])=>({w,t0,t1})),
+  dur: 6.2, babak1: 6.2, kulit: 3.2,
+  /* masa perkataan sebenar daripada ElevenLabs (saat dalam klip + VO1) */
+  kata: [['Jadual',0,.4],['kelas',.48,.64],['online',.72,1.12],['menengah',1.28,1.6],['Januari',1.68,2.16],['2027',2.24,3.36],['dah',3.52,3.6],['keluar!',3.68,4.3]].map(([w,t0,t1])=>({w,t0:t0+VO1,t1:t1+VO1})),
   sub: {gaya:'polos', font:"800 64px 'Poppins'", warna:'#FDFFEE', aksen:'#C4E84A', kunci:['menengah','2027','keluar'], maks:3, y:.82},
-  audio: {vo:[], sfx:[], music:null},
+  audio: {
+    vo: [{src:'assets/audio/vo1.mp3', at:VO1, teks:'Jadual kelas online menengah Januari dua ribu dua puluh tujuh dah keluar!'}],
+    sfx: [...WAKTU.koyak.map((k,i)=>({src:'assets/audio/sfx-helai.wav', at:Math.max(0,k), vol:i?.16:.3})),
+          {src:'assets/audio/sfx-ding.wav', at:WAKTU.nyala, vol:.14},
+          ...[0,1,2,3,4].map(i=>({src:'assets/audio/sfx-pop.wav', at:WAKTU.lencana+i*.13+.05, vol:.2})),
+          ...[0,1,2,3,4].map(i=>({src:'assets/audio/sfx-tik.wav', at:WAKTU.giliran+i*WAKTU.sela, vol:.22})),
+          {src:'assets/audio/sfx-whoosh.wav', at:WAKTU.zum-.05, vol:.4}],
+    music: null},
   frame(t){
     const g=Math.floor((t-WAKTU.giliran)/WAKTU.sela), aktif=t<WAKTU.giliran?-1:(t<WAKTU.zum?Math.min(4,g):0);
     x.setTransform(1,0,0,1,0,0); latar(t);
