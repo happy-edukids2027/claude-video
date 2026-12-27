@@ -1,0 +1,129 @@
+<!--@TITLE Kenapa Kita Menguap?-->
+<!--@NISBAH 9:16-->
+<!--@HEAD-->
+<style>
+@font-face{font-family:'Baloo 2';font-weight:700 800;src:url(assets/fon/baloo2.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800 900;src:url(assets/fon/nunito.woff2) format('woff2')}
+#stage{background:#D9CCF1}
+#dunia{position:absolute;inset:0;transform-origin:50% 52%}
+.judul{position:absolute;left:60px;right:60px;text-align:center;font:800 100px/1.02 'Baloo 2';color:#3A3357;opacity:0;text-shadow:0 3px 0 #fff,0 0 30px #fff}
+.judul em{font-style:normal;color:#C25A7C}
+.jenama{position:absolute;left:0;width:100%;text-align:center;font:800 34px 'Baloo 2';color:#3A3357;opacity:.75;letter-spacing:.04em}
+</style>
+<!--@BODY-->
+<div id="dunia"></div>
+<div class="judul" id="tJudul">Tahan diri<br>kalau <em>boleh...</em></div>
+<div class="jenama" id="tJenama">✦ Happy Edukids</div>
+<!--@SCRIPT-->
+const cv = kanvas(W, H, $('#dunia')), x = cv.getContext('2d');
+const R = rng(7), BOKEH = Array.from({length: 26}, () => ({x: R() * W, y: R() * H, r: 18 + R() * 60, s: 8 + R() * 18, f: R() * 6}));
+const DAKWAT = '#3A3357', KULIT = '#F6C9A8', KULIT2 = '#E9AE8E', RAMBUT = '#4A3A52';
+
+const bulat = (cx, cy, rx, ry, warna, a = 0) => { x.fillStyle = warna; x.beginPath(); x.ellipse(cx, cy, rx, ry, a, 0, 7); x.fill(); };
+const garis = (w, warna = DAKWAT) => { x.lineWidth = w; x.strokeStyle = warna; x.lineCap = x.lineJoin = 'round'; x.stroke(); };
+
+function latar(t) {
+  let g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#FFF3E6'); g.addColorStop(.5, '#D9CCF1'); g.addColorStop(1, '#BFDDF2');
+  x.fillStyle = g; x.fillRect(-60, -60, W + 120, H + 120);
+  // tingkap + bulan di belakang
+  x.save(); x.fillStyle = '#A9C6EC'; x.beginPath(); x.roundRect(90, 500, 900, 760, [450, 450, 40, 40]); x.fill(); x.clip();
+  bulat(800, 660, 66, 66, '#FFF3C9'); bulat(770, 645, 58, 58, '#A9C6EC');
+  for (let i = 0; i < 4; i++) { const ax = ((i * 310 + t * (14 + i * 4)) % 1300) - 150, ay = 640 + i * 90;
+    for (let j = 0; j < 4; j++) bulat(ax + j * 55, ay + (j % 2) * 14, 62, 34, 'rgba(255,255,255,.55)'); }
+  x.restore();
+  x.beginPath(); x.roundRect(90, 500, 900, 760, [450, 450, 40, 40]); garis(22, '#FFF8F0');
+  const sinar = x.createRadialGradient(150, 250, 0, 150, 250, 1300);
+  sinar.addColorStop(0, 'rgba(255,244,214,.75)'); sinar.addColorStop(1, 'rgba(255,244,214,0)');
+  x.fillStyle = sinar; x.fillRect(0, 0, W, H);
+  BOKEH.forEach(b => bulat(b.x + Math.sin(t * .4 + b.f) * 20, ((b.y - t * b.s) % H + H) % H, b.r, b.r, 'rgba(255,255,255,.22)'));
+}
+
+/* buka = bukaan mulut 0..1 */
+function watak(t, buka) {
+  const cx = 540, naik = buka * 26, cy = 920 - naik, miring = -.05 * buka + nz(t * .5, 3) * .012;
+  // bahu + hoodie
+  x.fillStyle = '#9C8AD0'; x.beginPath(); x.moveTo(60, H + 40); x.bezierCurveTo(90, 1420 - naik, 320, 1270 - naik, 540, 1270 - naik);
+  x.bezierCurveTo(760, 1270 - naik, 990, 1420 - naik, 1020, H + 40); x.fill();
+  bulat(540, 1280 - naik, 190, 70, '#7F6CB8');
+  bulat(cx, 1200 - naik, 105, 100, KULIT2);
+  x.save(); x.translate(cx, 1230 - naik); x.rotate(miring); x.translate(-cx, -(1230 - naik));
+  bulat(cx, cy - 100, 345, 320, RAMBUT);
+  bulat(cx - 312, cy + 20, 58, 76, KULIT); bulat(cx + 312, cy + 20, 58, 76, KULIT);
+  // muka (dagu turun bila mulut terbuka)
+  const dagu = cy + 300 + buka * 80;
+  x.fillStyle = KULIT; x.beginPath(); x.moveTo(cx - 310, cy - 60);
+  x.bezierCurveTo(cx - 320, cy + 190, cx - 210, dagu, cx, dagu);
+  x.bezierCurveTo(cx + 210, dagu, cx + 320, cy + 190, cx + 310, cy - 60);
+  x.bezierCurveTo(cx + 290, cy - 330, cx - 290, cy - 330, cx - 310, cy - 60); x.fill();
+  // jambul
+  x.fillStyle = RAMBUT; x.beginPath(); x.moveTo(cx - 330, cy - 30);
+  x.bezierCurveTo(cx - 360, cy - 420, cx + 120, cy - 500, cx + 260, cy - 330);
+  x.bezierCurveTo(cx + 350, cy - 270, cx + 345, cy - 140, cx + 325, cy - 30);
+  x.bezierCurveTo(cx + 280, cy - 170, cx + 220, cy - 200, cx + 160, cy - 215);
+  x.bezierCurveTo(cx + 40, cy - 130, cx - 130, cy - 140, cx - 190, cy - 190);
+  x.bezierCurveTo(cx - 260, cy - 180, cx - 300, cy - 120, cx - 330, cy - 30); x.fill();
+  // kening + mata
+  const picit = sstep(.45, .85, buka), kelip = (t > 5.45 && t < 5.6) ? 1 : 0;
+  for (const s of [-1, 1]) {
+    const ex = cx + s * 135, ey = cy - 30;
+    x.beginPath(); x.moveTo(ex - 62, ey - 88 - (s < 0 ? 0 : 26) * buka + (s < 0 ? -26 : 0) * buka);
+    x.quadraticCurveTo(ex, ey - 118 - 22 * buka, ex + 62, ey - 88 - (s > 0 ? 0 : 26) * buka + (s > 0 ? -26 : 0) * buka); garis(18, RAMBUT);
+    if (picit > .5 || kelip) { x.beginPath(); x.moveTo(ex - 55 * s, ey - 26); x.lineTo(ex + 45 * s, ey + 2); x.lineTo(ex - 55 * s, ey + 28); 
+      if (kelip && picit <= .5) { x.beginPath(); x.moveTo(ex - 45, ey); x.quadraticCurveTo(ex, ey + 22, ex + 45, ey); } garis(17); }
+    else { const h = 52 * (1 - picit * 1.1); bulat(ex, ey, 46, Math.max(h, 12), '#fff'); bulat(ex + nz(t, 5) * 3, ey + 4, 28, Math.max(h - 18, 9), DAKWAT); bulat(ex + 10, ey - 8, 9, 9, '#fff'); }
+    bulat(cx + s * 215, cy + 82, 62, 36, 'rgba(235,120,130,.38)');
+  }
+  x.beginPath(); x.moveTo(cx - 18, cy + 50); x.quadraticCurveTo(cx, cy + 68 - buka * 14, cx + 20, cy + 48); garis(12, KULIT2);
+  // mulut
+  const my = cy + 165 + buka * 25, mw = 62 + buka * 58, mh = 8 + buka * 135;
+  if (buka > .07) {
+    x.save(); x.beginPath(); x.ellipse(cx, my + buka * 20, mw, mh, 0, 0, 7); x.fillStyle = '#6E2E4C'; x.fill(); x.clip();
+    bulat(cx, my + buka * 20 + mh * .82, mw * .85, mh * .55, '#E97F8F');
+    x.fillStyle = '#FFF9F2'; x.beginPath(); x.roundRect(cx - mw * .65, my + buka * 20 - mh - 8, mw * 1.3, 12 + mh * .24, 22); x.fill();
+    bulat(cx, my + buka * 20 - mh * .42, 14 * buka, 28 * buka, '#C9566F');
+    x.restore(); x.beginPath(); x.ellipse(cx, my + buka * 20, mw, mh, 0, 0, 7); garis(12);
+  } else { x.beginPath(); x.moveTo(cx - 70, my - 8); x.quadraticCurveTo(cx + 5, my + 45, cx + 75, my - 18); garis(16); }
+  // air mata mengantuk
+  if (buka > .7) { const a = seg(t, 1.5, 3.6); x.save(); x.translate(cx + 218, cy - 8 + a * 70);
+    x.beginPath(); x.moveTo(0, -30); x.bezierCurveTo(24, 0, 20, 24, 0, 24); x.bezierCurveTo(-20, 24, -24, 0, 0, -30); x.fillStyle = '#9BD3F5'; x.fill(); garis(5, '#fff'); x.restore(); }
+  x.restore();
+  // tangan naik menutup sebahagian mulut
+  const tg = E.back(seg(t, 1.9, 2.6)) * (1 - E.io(seg(t, 3.7, 4.4)));
+  if (tg > .001) { const hx = lerp(1150, 735, tg), hy = lerp(1750, 1195, tg);
+    x.beginPath(); x.moveTo(hx + 330, H + 40); x.quadraticCurveTo(hx + 190, hy + 210, hx + 30, hy + 40); garis(162, '#6F5CA8'); garis(146, '#8E7BC4');
+    x.save(); x.translate(hx, hy); x.rotate(-.55); bulat(0, 0, 92, 78, KULIT);
+    for (let i = 0; i < 4; i++) { x.beginPath(); x.roundRect(-165 + i * 8, -72 + i * 38, 150, 44, 22); x.fillStyle = KULIT; x.fill(); garis(6, KULIT2); }
+    x.restore(); }
+}
+
+/* gelung udara menguap */
+function udara(t, buka) {
+  const kuat = sstep(.55, .9, buka);
+  for (let i = 0; i < 7; i++) {
+    const f = ((t * .55 + i / 7) % 1), s = i % 2 ? 1 : -1;
+    const px = 540 + s * (170 + f * 270), py = 1060 - f * 380 + Math.sin(i * 3 + t * 2) * 26, r = 16 + f * 34;
+    x.globalAlpha = kuat * Math.sin(f * Math.PI);
+    x.beginPath(); x.arc(px, py, r, i, i + 4.6); garis(11, '#fff');
+  }
+  x.globalAlpha = 1;
+}
+
+const JUD = $('#tJudul'); JUD.style.top = (AMAN.atas + 100) + 'px';
+$('#tJenama').style.top = (AMAN.atas + 8) + 'px';
+
+const SCENE = {
+  dur: 6, babak1: 6, kulit: 2.5,
+  kata: 'Jujur sekarang... masa awak baca tajuk ni, ada rasa nak menguap tak?'.split(' ').map((w, i) =>
+    ({w, t0: [.4, .8, 1.7, 2.0, 2.35, 2.65, 3.05, 3.5, 3.75, 4.05, 4.35, 4.85][i], t1: [.8, 1.5, 2.0, 2.35, 2.65, 3.05, 3.35, 3.75, 4.05, 4.35, 4.85, 5.3][i]})),
+  sub: {gaya: 'polos', font: "900 68px 'Nunito'", warna: '#FFFFFF', aktif: '#FFD66B', aksen: '#FFD66B', kunci: ['menguap'], y: .725,
+        bayang: '0 4px 6px rgba(30,20,55,.95),0 0 18px rgba(30,20,55,.85),0 0 40px rgba(30,20,55,.6)'},
+  audio: {vo: [], sfx: [], music: null},
+  build(tl) { wIn(tl, JUD, -.25, {st: .07}); },
+  frame(t) {
+    const buka = t < 1.5 ? lerp(.3, 1, E.io(seg(t, 0, 1.5))) : t < 3.6 ? 1 + nz(t * 2, 8) * .025 : lerp(1, 0, E.io(seg(t, 3.6, 4.6)));
+    x.clearRect(0, 0, W, H); latar(t); watak(t, buka); udara(t, buka);
+    const s = 1.0 + .09 * E.io(seg(t, 0, 6));
+    $('#dunia').style.transform = `translate(${nz(t * .3, 1) * 5}px,${nz(t * .3, 2) * 4}px) scale(${s})`;
+  }
+};
