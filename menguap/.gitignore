@@ -2,3 +2,6 @@
 .sandaran/
 index.html
 assets/vendor/
+*.mp4
+.video-sunyi.mp4
+.mix.m4a

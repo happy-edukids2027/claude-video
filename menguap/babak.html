@@ -114,11 +114,22 @@ $('#tJenama').style.top = (AMAN.atas + 8) + 'px';
 
 const SCENE = {
   dur: 6, babak1: 6, kulit: 2.5,
-  kata: 'Jujur sekarang... masa awak baca tajuk ni, ada rasa nak menguap tak?'.split(' ').map((w, i) =>
-    ({w, t0: [.4, .8, 1.7, 2.0, 2.35, 2.65, 3.05, 3.5, 3.75, 4.05, 4.35, 4.85][i], t1: [.8, 1.5, 2.0, 2.35, 2.65, 3.05, 3.35, 3.75, 4.05, 4.35, 4.85, 5.3][i]})),
+  kata: [
+    {w:'Jujur',t0:0.40,t1:0.88},
+    {w:'sekarang...',t0:1.12,t1:2.16},
+    {w:'masa',t0:2.28,t1:2.48},
+    {w:'awak',t0:2.52,t1:2.64},
+    {w:'baca',t0:2.68,t1:2.96},
+    {w:'tajuk',t0:3.04,t1:3.28},
+    {w:'ni,',t0:3.36,t1:3.84},
+    {w:'ada',t0:3.96,t1:4.08},
+    {w:'rasa',t0:4.20,t1:4.40},
+    {w:'nak',t0:4.48,t1:4.56},
+    {w:'menguap',t0:4.60,t1:5.04},
+    {w:'tak?',t0:5.08,t1:5.52}],
   sub: {gaya: 'polos', font: "900 68px 'Nunito'", warna: '#FFFFFF', aktif: '#FFD66B', aksen: '#FFD66B', kunci: ['menguap'], y: .725,
         bayang: '0 4px 6px rgba(30,20,55,.95),0 0 18px rgba(30,20,55,.85),0 0 40px rgba(30,20,55,.6)'},
-  audio: {vo: [], sfx: [], music: null},
+  audio: {vo: [{src: 'assets/audio/vo1.mp3', at: 0.4, teks: 'Jujur sekarang... masa awak baca tajuk ni, ada rasa nak menguap tak?'}], sfx: [], music: null},
   build(tl) { wIn(tl, JUD, -.25, {st: .07}); },
   frame(t) {
     const buka = t < 1.5 ? lerp(.3, 1, E.io(seg(t, 0, 1.5))) : t < 3.6 ? 1 + nz(t * 2, 8) * .025 : lerp(1, 0, E.io(seg(t, 3.6, 4.6)));
