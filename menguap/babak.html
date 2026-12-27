@@ -12,7 +12,7 @@
 </style>
 <!--@BODY-->
 <div id="dunia"></div>
-<div class="judul" id="tJudul">Tahan diri<br>kalau <em>boleh...</em></div>
+<div class="judul" id="tJudul"></div>
 <div class="jenama" id="tJenama">✦ Happy Edukids</div>
 <!--@SCRIPT-->
 const cv = kanvas(W, H, $('#dunia')), x = cv.getContext('2d');
@@ -40,15 +40,18 @@ function latar(t) {
 }
 
 /* buka = bukaan mulut 0..1 */
-function watak(t, buka) {
+function watak(t, buka, o = {}) {
+  const O = Object.assign({badan: true, tangan: true, baju: '#9C8AD0', rambut: RAMBUT, pipi: 0, mata: null, air: true}, o);
   const cx = 540, naik = buka * 26, cy = 920 - naik, miring = -.05 * buka + nz(t * .5, 3) * .012;
   // bahu + hoodie
-  x.fillStyle = '#9C8AD0'; x.beginPath(); x.moveTo(60, H + 40); x.bezierCurveTo(90, 1420 - naik, 320, 1270 - naik, 540, 1270 - naik);
-  x.bezierCurveTo(760, 1270 - naik, 990, 1420 - naik, 1020, H + 40); x.fill();
+  if (O.badan) {
+  x.fillStyle = O.baju; x.beginPath(); x.moveTo(60, H + 900); x.bezierCurveTo(90, 1420 - naik, 320, 1270 - naik, 540, 1270 - naik);
+  x.bezierCurveTo(760, 1270 - naik, 990, 1420 - naik, 1020, H + 900); x.fill();
   bulat(540, 1280 - naik, 190, 70, '#7F6CB8');
   bulat(cx, 1200 - naik, 105, 100, KULIT2);
+  }
   x.save(); x.translate(cx, 1230 - naik); x.rotate(miring); x.translate(-cx, -(1230 - naik));
-  bulat(cx, cy - 100, 345, 320, RAMBUT);
+  bulat(cx, cy - 100, 345, 320, O.rambut);
   bulat(cx - 312, cy + 20, 58, 76, KULIT); bulat(cx + 312, cy + 20, 58, 76, KULIT);
   // muka (dagu turun bila mulut terbuka)
   const dagu = cy + 300 + buka * 80;
@@ -57,27 +60,28 @@ function watak(t, buka) {
   x.bezierCurveTo(cx + 210, dagu, cx + 320, cy + 190, cx + 310, cy - 60);
   x.bezierCurveTo(cx + 290, cy - 330, cx - 290, cy - 330, cx - 310, cy - 60); x.fill();
   // jambul
-  x.fillStyle = RAMBUT; x.beginPath(); x.moveTo(cx - 330, cy - 30);
+  x.fillStyle = O.rambut; x.beginPath(); x.moveTo(cx - 330, cy - 30);
   x.bezierCurveTo(cx - 360, cy - 420, cx + 120, cy - 500, cx + 260, cy - 330);
   x.bezierCurveTo(cx + 350, cy - 270, cx + 345, cy - 140, cx + 325, cy - 30);
   x.bezierCurveTo(cx + 280, cy - 170, cx + 220, cy - 200, cx + 160, cy - 215);
   x.bezierCurveTo(cx + 40, cy - 130, cx - 130, cy - 140, cx - 190, cy - 190);
   x.bezierCurveTo(cx - 260, cy - 180, cx - 300, cy - 120, cx - 330, cy - 30); x.fill();
   // kening + mata
-  const picit = sstep(.45, .85, buka), kelip = (t > 5.45 && t < 5.6) ? 1 : 0;
+  const picit = O.mata === 'picit' ? 1 : O.mata ? 0 : sstep(.45, .85, buka), kelip = (t > 5.45 && t < 5.6) ? 1 : 0;
   for (const s of [-1, 1]) {
     const ex = cx + s * 135, ey = cy - 30;
     x.beginPath(); x.moveTo(ex - 62, ey - 88 - (s < 0 ? 0 : 26) * buka + (s < 0 ? -26 : 0) * buka);
-    x.quadraticCurveTo(ex, ey - 118 - 22 * buka, ex + 62, ey - 88 - (s > 0 ? 0 : 26) * buka + (s > 0 ? -26 : 0) * buka); garis(18, RAMBUT);
+    x.quadraticCurveTo(ex, ey - 118 - 22 * buka, ex + 62, ey - 88 - (s > 0 ? 0 : 26) * buka + (s > 0 ? -26 : 0) * buka); garis(18, O.rambut);
     if (picit > .5 || kelip) { x.beginPath(); x.moveTo(ex - 55 * s, ey - 26); x.lineTo(ex + 45 * s, ey + 2); x.lineTo(ex - 55 * s, ey + 28); 
       if (kelip && picit <= .5) { x.beginPath(); x.moveTo(ex - 45, ey); x.quadraticCurveTo(ex, ey + 22, ex + 45, ey); } garis(17); }
     else { const h = 52 * (1 - picit * 1.1); bulat(ex, ey, 46, Math.max(h, 12), '#fff'); bulat(ex + nz(t, 5) * 3, ey + 4, 28, Math.max(h - 18, 9), DAKWAT); bulat(ex + 10, ey - 8, 9, 9, '#fff'); }
-    bulat(cx + s * 215, cy + 82, 62, 36, 'rgba(235,120,130,.38)');
+    bulat(cx + s * 215, cy + 82, 62 + O.pipi * 45, 36 + O.pipi * 40, 'rgba(235,120,130,.38)');
   }
   x.beginPath(); x.moveTo(cx - 18, cy + 50); x.quadraticCurveTo(cx, cy + 68 - buka * 14, cx + 20, cy + 48); garis(12, KULIT2);
   // mulut
   const my = cy + 165 + buka * 25, mw = 62 + buka * 58, mh = 8 + buka * 135;
-  if (buka > .07) {
+  if (O.pipi > .5) { x.beginPath(); x.moveTo(cx - 45, my); x.quadraticCurveTo(cx - 20, my - 16, cx, my); x.quadraticCurveTo(cx + 20, my + 16, cx + 45, my); garis(16); }
+  else if (buka > .07) {
     x.save(); x.beginPath(); x.ellipse(cx, my + buka * 20, mw, mh, 0, 0, 7); x.fillStyle = '#6E2E4C'; x.fill(); x.clip();
     bulat(cx, my + buka * 20 + mh * .82, mw * .85, mh * .55, '#E97F8F');
     x.fillStyle = '#FFF9F2'; x.beginPath(); x.roundRect(cx - mw * .65, my + buka * 20 - mh - 8, mw * 1.3, 12 + mh * .24, 22); x.fill();
@@ -85,11 +89,11 @@ function watak(t, buka) {
     x.restore(); x.beginPath(); x.ellipse(cx, my + buka * 20, mw, mh, 0, 0, 7); garis(12);
   } else { x.beginPath(); x.moveTo(cx - 70, my - 8); x.quadraticCurveTo(cx + 5, my + 45, cx + 75, my - 18); garis(16); }
   // air mata mengantuk
-  if (buka > .7) { const a = seg(t, 1.5, 3.6); x.save(); x.translate(cx + 218, cy - 8 + a * 70);
+  if (buka > .7 && O.air) { const a = (t * .4) % 1; x.save(); x.translate(cx + 218, cy - 8 + a * 70);
     x.beginPath(); x.moveTo(0, -30); x.bezierCurveTo(24, 0, 20, 24, 0, 24); x.bezierCurveTo(-20, 24, -24, 0, 0, -30); x.fillStyle = '#9BD3F5'; x.fill(); garis(5, '#fff'); x.restore(); }
   x.restore();
   // tangan naik menutup sebahagian mulut
-  const tg = E.back(seg(t, 1.9, 2.6)) * (1 - E.io(seg(t, 3.7, 4.4)));
+  const tg = O.tangan ? E.back(seg(t, 1.9, 2.6)) * (1 - E.io(seg(t, 3.7, 4.4))) : 0;
   if (tg > .001) { const hx = lerp(1150, 735, tg), hy = lerp(1750, 1195, tg);
     x.beginPath(); x.moveTo(hx + 330, H + 40); x.quadraticCurveTo(hx + 190, hy + 210, hx + 30, hy + 40); garis(162, '#6F5CA8'); garis(146, '#8E7BC4');
     x.save(); x.translate(hx, hy); x.rotate(-.55); bulat(0, 0, 92, 78, KULIT);
@@ -109,32 +113,201 @@ function udara(t, buka) {
   x.globalAlpha = 1;
 }
 
-const JUD = $('#tJudul'); JUD.style.top = (AMAN.atas + 100) + 'px';
+/* ============ MASA ============ */
+const AT = [0.4, 6.1, 13.0, 33.2, 53.5, 74.7, 85.6];
+const S = [0, 5.95, 12.65, 32.75, 53.05, 74.25, 85.15], DUR = 99.5;
+/* perkataan:mula,tamat (saat dalam klip, daripada ElevenLabs) */
+const UCAP = [
+"Jujur:0,.48 sekarang...:.72,1.76 masa:1.88,2.08 awak:2.12,2.24 baca:2.28,2.56 tajuk:2.64,2.88 ni,:2.96,3.44 ada:3.56,3.68 rasa:3.8,4 nak:4.08,4.16 menguap:4.2,4.64 tak?:4.68,5.12",
+"Pelik:0,.32 kan,:.44,.8 kenapa:.88,1.28 menguap:1.32,1.68 ni:1.72,1.76 macam:1.84,2 berjangkit?:2.08,2.72 Cuba:3.2,3.44 tahan:3.48,3.76 sampai:3.88,4.04 habis:4.08,4.4 video:4.52,4.64 ni,:4.72,5.12 kalau:5.2,5.32 boleh.:5.36,5.85",
+"Dulu:0,.32 ramai:.4,.8 ingat:.88,1.04 kita:1.08,1.28 menguap:1.32,1.76 sebab:1.84,2 otak:2.08,2.4 kurang:2.48,2.64 oksigen.:2.76,3.28 Tapi:3.76,4.16 bila:4.32,4.56 penyelidik:4.64,5.04 bagi:5.16,5.32 orang:5.36,5.6 sedut:5.68,6.08 lebih:6.12,6.32 banyak:6.4,6.72 oksigen,:6.84,7.52 kekerapan:7.6,8 menguap:8.04,8.4 tak:8.56,8.64 berubah:8.72,9.04 pun.:9.2,9.64 Kajian:9.92,10.24 lebih:10.28,10.48 baru:10.64,10.8 pula:10.84,11.12 cadangkan:11.2,11.68 menguap:11.72,12.16 berkait:12.28,12.72 dengan:12.8,12.96 kawalan:13.04,13.44 suhu:13.52,13.76 otak,:13.88,14.48 dan:14.56,14.72 peralihan:14.8,15.28 keadaan:15.36,15.68 sedar,:15.76,16.32 contohnya:16.44,16.8 bila:16.88,17.12 kita:17.17,17.28 mengantuk:17.32,17.84 atau:18,18.32 baru:18.44,18.56 bangun.:18.68,19.12",
+"Tapi:0,.29 menguap:.4,.96 bila:1.04,1.28 nampak:1.32,1.6 orang:1.72,1.84 lain:1.92,2 menguap,:2.04,2.8 ceritanya:2.88,3.36 lain:3.52,3.68 sikit.:3.72,4.16 Ramai:4.64,4.88 saintis:4.96,5.36 kaitkan:5.4,5.76 benda:5.8,6.08 ni:6.16,6.32 dengan:6.4,6.56 empati:6.64,7.2 dan:7.28,7.44 rangkaian:7.56,7.92 sosial:8,8.4 dalam:8.44,8.64 otak,:8.76,9.28 walaupun:9.32,9.84 masih:9.96,10.16 dikaji.:10.2,10.8 Tanpa:11.28,11.52 sedar,:11.64,12.08 kita:12.12,12.4 memang:12.52,12.72 suka:12.8,13.2 meniru:13.28,13.6 keadaan:13.68,14.08 orang:14.2,14.32 sekeliling.:14.36,14.96 Kadang-kadang,:15.28,16 dengar:16.04,16.48 atau:16.6,16.76 baca:16.8,17.12 pasal:17.2,17.36 menguap:17.44,17.92 pun:18,18.08 dah:18.24,18.4 boleh:18.48,18.61 terkena.:18.67,19.2",
+"Menariknya,:0,.96 ada:1.12,1.36 kajian:1.4,1.76 dapati:1.84,2.32 kita:2.48,2.72 lebih:2.8,2.96 mudah:3.04,3.36 menguap:3.4,3.92 bila:3.96,4.16 tengok:4.2,4.48 orang:4.64,4.8 yang:4.88,4.96 kita:5.01,5.12 rapat,:5.24,5.84 macam:5.92,6.24 keluarga:6.32,6.96 atau:7.04,7.28 kawan:7.36,7.6 baik,:7.68,8.16 berbanding:8.24,8.72 orang:8.8,8.96 asing.:9.16,9.44 Kanak-kanak:9.84,10.2 kecil:10.24,10.56 pula:10.64,10.96 biasanya:11.04,11.68 lambat:11.76,12.08 sikit.:12.12,12.8 Reaksi:12.88,13.2 ni:13.28,13.44 selalunya:13.52,14 baru:14.12,14.24 jelas:14.32,14.64 sekitar:14.72,15.04 umur:15.12,15.44 empat:15.52,15.92 atau:16,16.28 lima:16.32,16.52 tahun,:16.56,17.28 masa:17.4,17.6 kemahiran:17.68,18.08 sosial:18.16,18.48 mereka:18.6,18.88 makin:19.04,19.36 berkembang.:19.44,20.1",
+"Jadi,:0,.56 bukan:.8,1.04 sebab:1.12,1.28 ada:1.36,1.52 virus:1.6,1.92 menguap:1.96,2.24 terapung:2.32,2.64 di:2.68,2.72 udara.:2.8,3.52 Ia:3.76,3.88 lebih:3.92,4.16 kepada:4.24,4.56 resonans:4.64,5.12 emosi:5.2,5.76 dan:5.92,6 perhatian,:6.08,6.96 bila:7.04,7.2 otak:7.28,7.44 kita:7.52,7.76 macam:7.84,8.16 sync:8.4,8.72 dengan:8.8,9.04 orang:9.12,9.2 lain.:9.28,9.78",
+"Kalau:0,.24 awak:.32,.48 dah:.52,.64 menguap:.68,1.12 tadi,:1.23,1.68 tahniah,:1.72,2.56 radar:2.68,2.88 sosial:2.92,3.2 awak:3.28,3.52 aktif!:3.6,4.36 Tak:4.56,4.64 menguap:4.68,5.12 pun:5.24,5.36 jangan:5.44,5.68 risau,:5.8,6.4 itu:6.52,6.64 normal.:6.88,7.32 Komen:7.52,7.76 kat:7.8,7.84 bawah,:7.92,8.32 berapa:8.48,8.64 kali:8.72,9.04 awak:9.12,9.28 menguap:9.36,9.6 masa:9.68,9.84 tengok:9.88,10.08 video:10.2,10.32 ni!:10.4,10.75"];
+const KATA = UCAP.map((u, i) => u.split(' ').map(p => { const j = p.lastIndexOf(':'), [a, b] = p.slice(j + 1).split(',').map(Number); return {w: p.slice(0, j), t0: AT[i] + a, t1: AT[i] + b}; }));
+
+/* ============ PERKAKAS LUKIS ============ */
+const muncul = (u, a, d = .45) => E.back(seg(u, a, a + d));
+function di(px, py, s, f) { if (s <= .002) return; x.save(); x.translate(px, py); x.scale(s, s); f(); x.restore(); }
+function teks(t, px, py, saiz, warna = DAKWAT, tepi = '#fff') { x.font = `800 ${saiz}px 'Baloo 2'`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  if (tepi) { x.lineWidth = saiz * .2; x.strokeStyle = tepi; x.lineJoin = 'round'; x.strokeText(t, px, py); } x.fillStyle = warna; x.fillText(t, px, py); }
+function kad(px, py, w, h, warna = 'rgba(255,255,255,.82)', r = 44) { x.save(); x.shadowColor = 'rgba(58,51,87,.2)'; x.shadowBlur = 30; x.shadowOffsetY = 14;
+  x.fillStyle = warna; x.beginPath(); x.roundRect(px - w / 2, py - h / 2, w, h, r); x.fill(); x.restore(); }
+/* kepala watak pada (px,py), skala s */
+function kepala(px, py, s, t, buka, o = {}) { di(px, py, s, () => { x.translate(-540, -920); watak(t, buka, Object.assign({badan: false, tangan: false}, o)); }); }
+/* lengkung menguap: naik, tahan, turun */
+const uap = (u, a, tahan = 1.3) => E.io(seg(u, a, a + .5)) * (1 - E.io(seg(u, a + .5 + tahan, a + 1.1 + tahan)));
+
+function otak(px, py, s, warna = '#F29BB2') { di(px, py, s, () => {
+  for (const [a, b, r] of [[-95, -20, 78], [-35, -75, 85], [55, -70, 82], [105, -5, 72], [55, 50, 78], [-45, 50, 82], [0, -5, 100]]) bulat(a, b, r + 9, r + 9, DAKWAT);
+  for (const [a, b, r] of [[-95, -20, 78], [-35, -75, 85], [55, -70, 82], [105, -5, 72], [55, 50, 78], [-45, 50, 82], [0, -5, 100]]) bulat(a, b, r, r, warna);
+  for (const [a, b, r] of [[-70, -40, 42], [30, -80, 40], [70, 10, 44], [-30, 40, 46], [5, -20, 34]]) { x.beginPath(); x.arc(a, b, r, .3, 3.6); garis(10, '#C9607E'); } }); }
+function paru(px, py, s, nafas) { di(px, py, s * (1 + .05 * nafas), () => {
+  x.beginPath(); x.moveTo(0, -170); x.lineTo(0, -40); x.moveTo(0, -60); x.lineTo(-55, -5); x.moveTo(0, -60); x.lineTo(55, -5); garis(24, '#8AA9D6');
+  for (const k of [-1, 1]) { x.beginPath(); x.moveTo(k * 40, -100); x.bezierCurveTo(k * 190, -100, k * 205, 130, k * 170, 150); x.bezierCurveTo(k * 90, 175, k * 25, 130, k * 28, 40); x.closePath(); x.fillStyle = '#F4A9A0'; x.fill(); garis(10); } }); }
+function panah(ax, ay, bx, by, warna = DAKWAT) { const a = Math.atan2(by - ay, bx - ax); x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by);
+  x.moveTo(bx - 34 * Math.cos(a - .6), by - 34 * Math.sin(a - .6)); x.lineTo(bx, by); x.lineTo(bx - 34 * Math.cos(a + .6), by - 34 * Math.sin(a + .6)); garis(14, warna); }
+
+/* ============ BABAK 1 & 2 ============ */
+function b12(t) {
+  let buka = t < 1.5 ? lerp(.3, 1, E.io(seg(t, 0, 1.5))) : t < 3.6 ? 1 + nz(t * 2, 8) * .025 : lerp(1, 0, E.io(seg(t, 3.6, 4.6)));
+  const kecil = E.io(seg(t, 6.0, 6.9)) * (1 - E.io(seg(t, 9.0, 9.6))), tahan = sstep(9.4, 9.9, t) * (1 - sstep(11.3, 11.5, t));
+  const lepas = E.io(seg(t, 11.35, 11.75));
+  if (t > 9) buka = lepas;
+  const sk = 1 - .42 * kecil;
+  x.save(); x.translate(540 + tahan * Math.sin(t * 38) * 6, 960); x.scale(sk, sk); x.translate(-540, -960);
+  watak(t, buka, {pipi: tahan, mata: tahan > .5 ? 'bulat' : t > 5.45 && t < 6.6 ? 'bulat' : null, tangan: t < 5});
+  x.restore(); udara(t, buka);
+  /* jeda komedi */
+  if (t > 5.2 && t < 6.2) for (let i = 0; i < 3; i++) if (t > 5.3 + i * .2) bulat(850 + i * 55, 540, 16, 16, DAKWAT);
+  /* rantaian berjangkit */
+  [[190, 640], [890, 660], [200, 1190], [880, 1180]].forEach(([px, py], i) => {
+    const a = 7.4 + i * .35, m = muncul(t, a - .4) * (1 - sstep(9.0, 9.35, t));
+    kepala(px, py, .27 * m, t, uap(t, a, 1), {rambut: ['#7A4B32', '#2F2A3A', '#A9643F', '#43405C'][i]});
+  });
+}
+
+/* ============ BABAK 3: oksigen & suhu otak ============ */
+function b3(u, t) {
+  const f1 = 1 - sstep(9.6, 10.0, u), f2 = sstep(9.8, 10.2, u) * (1 - sstep(14.4, 14.8, u)), f3 = sstep(14.6, 15.0, u);
+  if (f1 > 0) { x.globalAlpha = f1;
+    const naik = E.io(seg(u, 7.6, 8.4));
+    otak(330, 660 - naik * 40, muncul(u, .1) * (1 - naik * .25)); paru(750, 660 - naik * 40, muncul(u, .4) * (1 - naik * .25), Math.sin(t * 2.4));
+    if (u < 3.7) teks('?', 540, 560 + Math.sin(t * 4) * 14, 160 * clamp(muncul(u, 2.4), 0, 1.2) + 1, '#C25A7C');
+    for (let i = 0; i < 12; i++) { const f = (u * .5 + i / 12) % 1; if (u < 4.3) continue; const k = sstep(4.3, 5.2, u);
+      di(lerp(1080, 760, f) + Math.sin(i * 2) * 60 * (1 - f), lerp(520, 640, f) - naik * 40, k * Math.sin(f * Math.PI), () => { bulat(0, 0, 40, 40, '#BFE6FF'); teks('O₂', 0, 3, 34, DAKWAT, null); }); }
+    [['Udara biasa', 330, 8.0], ['Lebih oksigen', 750, 8.3]].forEach(([n, px, a]) => { const m = E.out(seg(u, a, a + .7)); if (m <= 0) return;
+      kad(px, 1060, 250, 400 * m); x.fillStyle = '#9C8AD0'; x.beginPath(); x.roundRect(px - 70, 1180 - 210 * m, 140, 210 * m, 22); x.fill(); teks(n, px, 1225, 38); });
+    if (u > 8.6) di(540, 850, muncul(u, 8.6), () => { kad(0, 0, 640, 110, '#FFD66B'); teks('Kekerapan menguap: SAMA', 0, 6, 48, DAKWAT, null); });
+  }
+  if (f2 > 0) { x.globalAlpha = f2;
+    const sejuk = E.io(seg(u, 11.6, 14.2));
+    otak(450, 800, 1.55 * muncul(u, 9.9), sejuk > .5 ? '#E9A6C4' : '#F2909B');
+    for (let i = 0; i < 9; i++) { const f = (u * .45 + i / 9) % 1; x.globalAlpha = f2 * sstep(11.4, 12.2, u) * Math.sin(f * Math.PI);
+      x.beginPath(); const py = 590 + (i % 5) * 105; x.moveTo(80 + f * 190, py); x.quadraticCurveTo(140 + f * 190, py - 34, 200 + f * 190, py); garis(14, '#6FBCEB'); }
+    x.globalAlpha = f2; kad(850, 800, 130, 520); x.fillStyle = '#E8E3F2'; x.beginPath(); x.roundRect(825, 590, 50, 380, 25); x.fill();
+    const h = lerp(330, 190, sejuk), w = sejuk > .5 ? '#6FBCEB' : '#E9707F';
+    x.fillStyle = w; x.beginPath(); x.roundRect(825, 970 - h, 50, h, 25); x.fill(); bulat(850, 985, 46, 46, w);
+    teks('Kawalan suhu otak', 540, 1150, 68); teks('(masih dikaji)', 540, 1225, 42, '#6B6390');
+  }
+  if (f3 > 0) { x.globalAlpha = f3;
+    teks('Peralihan keadaan sedar', 540, 540, 62);
+    di(300, 850, muncul(u, 14.8), () => { kad(0, 0, 400, 460, '#D9CCF1'); bulat(0, -50, 100, 100, '#FFF3C9'); bulat(42, -75, 88, 88, '#D9CCF1'); teks('Mengantuk', 0, 150, 56); });
+    di(775, 850, muncul(u, 15.5), () => { kad(0, 0, 400, 460, '#FFE9C2'); for (let i = 0; i < 10; i++) { x.save(); x.translate(0, -50); x.rotate(i * .628 + t * .4); x.beginPath(); x.moveTo(0, -110); x.lineTo(0, -145); garis(16, '#F2B33D'); x.restore(); } bulat(0, -50, 85, 85, '#FFD66B'); teks('Baru bangun', 0, 150, 56); });
+    kepala(540, 1200, .36 * muncul(u, 16.2), t, uap(u, 16.6, 2), {});
+  }
+  x.globalAlpha = 1;
+}
+
+/* ============ BABAK 4: empati ============ */
+function b4(u, t) {
+  const tiru = u > 11.2 && u < 15.2;
+  const bA = u < 11 ? uap(u, .4, 3.0) : uap(u, 17.2, 1.5), bB = u < 11 ? uap(u, 2.0, 2.0) : uap(u, 17.9, 1.2);
+  const nA = muncul(u, 0), y = 930;
+  kepala(280, y, .52 * nA, t, bA, {}); kepala(800, y, .52 * nA, t + 1.3, bB, {rambut: '#8A4F33'});
+  const k = sstep(4.4, 5.2, u) * (1 - sstep(15.0, 15.4, u));
+  if (k > 0) { x.globalAlpha = k; otak(280, 580, .55); otak(800, 580, .55, '#A9C6EC');
+    x.beginPath(); x.moveTo(380, 540); x.quadraticCurveTo(540, 440, 700, 540); x.moveTo(380, 610); x.quadraticCurveTo(540, 710, 700, 610); x.setLineDash([4, 26]); garis(10, '#6B6390'); x.setLineDash([]);
+    for (let i = 0; i < 6; i++) { const f = (u * .6 + i / 6) % 1, atas = i % 2, a = atas ? f : 1 - f;
+      const px = (1 - a) * (1 - a) * 380 + 2 * (1 - a) * a * 540 + a * a * 700, cy = atas ? 440 : 710, ey = atas ? 540 : 610; bulat(px, (1 - a) * (1 - a) * ey + 2 * (1 - a) * a * cy + a * a * ey, 17, 17, '#FFB84D'); }
+    if (u > 6.6 && u < 11.2) di(540, 575, muncul(u, 6.6) * (1 + .08 * Math.sin(t * 6)) * .9, () => { x.beginPath(); x.moveTo(0, 55); x.bezierCurveTo(-110, -20, -65, -100, 0, -45); x.bezierCurveTo(65, -100, 110, -20, 0, 55); x.fillStyle = '#E9707F'; x.fill(); garis(8, '#fff'); });
+    x.globalAlpha = 1; }
+  if (u > 9.3 && u < 11.2) di(540, 1215, muncul(u, 9.3), () => { kad(0, 0, 420, 86); teks('masih dikaji', 0, 6, 46, '#6B6390', null); });
+  if (tiru) { const n = u > 13.3 ? 'kerut dahi' : 'senyum';
+    di(540, 1215, muncul(u, u > 13.3 ? 13.3 : 11.6), () => { kad(0, 0, 420, 100, '#FFD66B'); teks('tiru: ' + n, 0, 6, 52, DAKWAT, null); });
+    if (u > 13.3) for (const px of [280, 800]) for (let i = 0; i < 3; i++) { x.beginPath(); x.moveTo(px - 70 + i * 55, 795); x.lineTo(px - 45 + i * 55, 735); garis(12, '#C25A7C'); } }
+  if (u > 15.8) di(540, 560, muncul(u, 15.8), () => { kad(0, 0, 720, 190); x.fillStyle = 'rgba(255,255,255,.82)'; x.beginPath(); x.moveTo(-60, 90); x.lineTo(-10, 170); x.lineTo(40, 90); x.fill(); teks('"menguap..."  hoaaam', 0, 8, 60, DAKWAT, null); });
+}
+
+/* ============ BABAK 5: siapa ============ */
+function b5(u, t) {
+  const lima = sstep(14.7, 15.2, u);
+  if (lima < 1) { x.globalAlpha = 1 - lima;
+    [['Keluarga & kawan rapat', 4.9, 1, '#F29BB2', 610], ['Orang asing', 8.4, .5, '#A9C6EC', 880], ['Kanak-kanak kecil', 9.9, .14, '#FFD66B', 1150]].forEach(([n, a, v, w, py], i) => {
+      const m = muncul(u, i ? a : 1.2); if (m <= 0) return;
+      di(540, py, m, () => { kad(0, 0, 900, 250);
+        kepala(-330, 5, i === 2 ? .2 : .24, t, i === 0 ? uap(u, 6.0, 4) : i === 1 ? uap(u, 9.0, .5) * .6 : 0, {rambut: ['#8A4F33', '#2F2A3A', '#A9643F'][i], air: false});
+        teks(n, 110, -55, 52, DAKWAT, null);
+        x.fillStyle = '#EDE8F6'; x.beginPath(); x.roundRect(-190, 20, 590, 54, 27); x.fill();
+        x.fillStyle = w; x.beginPath(); x.roundRect(-190, 20, 590 * Math.max(.09, v * E.out(seg(u, a, a + 1))), 54, 27); x.fill(); }); });
+    if (u > 5) { x.globalAlpha = (1 - lima) * sstep(5, 5.5, u); teks('peluang terjangkit (ilustrasi, bukan skala sebenar)', 540, 1305, 32, '#6B6390'); } }
+  if (lima > 0) { x.globalAlpha = lima;
+    const g = E.io(seg(u, 17.2, 19.8));
+    kepala(540, 720, lerp(.4, .56, g), t, uap(u, 17.8, 1.6), {rambut: '#A9643F'});
+    di(540, 1140, muncul(u, 15.4), () => { kad(0, 0, 680, 200, '#FFD66B'); teks('±4–5 tahun', 0, -28, 100, DAKWAT, null); teks('baru mula jelas', 0, 58, 46, DAKWAT, null); });
+    for (let i = 0; i < 6; i++) { const m = muncul(u, 17.8 + i * .2), a = -2.9 + i * .52; bulat(540 + Math.cos(a) * 370, 750 + Math.sin(a) * 300, 34 * m, 34 * m, ['#F29BB2', '#A9C6EC', '#FFD66B'][i % 3]); } }
+  x.globalAlpha = 1;
+}
+
+/* ============ BABAK 6: bukan virus ============ */
+function b6(u, t) {
+  const pergi = E.io(seg(u, 3.5, 4.2));
+  di(540, 820 - pergi * 200, muncul(u, .1) * (1.35 - pergi * .75), () => { x.rotate(Math.sin(t) * .15);
+    for (let i = 0; i < 12; i++) { x.save(); x.rotate(i * .5236); x.beginPath(); x.moveTo(0, -130); x.lineTo(0, -200); garis(22, '#7FBF8E'); bulat(0, -208, 27, 27, '#7FBF8E'); x.restore(); }
+    bulat(0, 0, 150, 150, '#9DD6A8'); for (const k of [-1, 1]) { bulat(k * 52, -20, 24, 30, DAKWAT); } x.beginPath(); x.arc(0, 62, 34, 3.5, 5.9); garis(14);
+    const p = E.out(seg(u, .9, 1.3)), q = E.out(seg(u, 1.3, 1.7));
+    if (p > 0) { x.beginPath(); x.moveTo(-190, -190); x.lineTo(-190 + 380 * p, -190 + 380 * p); garis(48, '#E05468'); }
+    if (q > 0) { x.beginPath(); x.moveTo(190, -190); x.lineTo(190 - 380 * q, -190 + 380 * q); garis(48, '#E05468'); } });
+  if (pergi > .1) { const m = muncul(u, 3.8);
+    kepala(230, 1070, .34 * m, t, uap(u, 7.9, 1), {}); kepala(850, 1070, .34 * m, t + 1, uap(u, 8.4, 1), {rambut: '#8A4F33'});
+    const sync = E.io(seg(u, 5.0, 8.4));
+    [['#C25A7C', 0], ['#4F86C6', 1]].forEach(([w, i]) => { x.beginPath();
+      for (let px = 90; px <= 990; px += 10) { const py = 790 + Math.sin(px * .022 - t * 4 + i * 2.6 * (1 - sync)) * 75 + (i ? 1 : -1) * 55 * (1 - sync); px > 90 ? x.lineTo(px, py) : x.moveTo(px, py); }
+      x.globalAlpha = sstep(3.8, 4.4, u); garis(i ? 14 : 24, w); x.globalAlpha = 1; });
+    if (u > 8.4) di(540, 620 , muncul(u, 8.4), () => { teks('SYNC ✓', 0, 0, 80, '#C25A7C'); }); }
+}
+
+/* ============ BABAK 7: penutup ============ */
+function b7(u, t) {
+  for (let i = 0; i < 4; i++) { const f = (u * .5 + i / 4) % 1; x.globalAlpha = sstep(2.6, 3.0, u) * (1 - sstep(6.8, 7.4, u)) * (1 - f);
+    x.beginPath(); x.arc(540, 800, 250 + f * 380, 0, 7); garis(14, '#8E7BC4'); }
+  x.globalAlpha = 1;
+  const naik = E.io(seg(u, 7.2, 7.9));
+  kepala(540, 850 - naik * 80, .82 - naik * .17, t, uap(u, 10.9, 2), {mata: u > 10.9 ? null : 'bulat'});
+  if (u > 4.5 && u < 7.5) di(540, 1220, muncul(u, 4.5), () => { kad(0, 0, 720, 110); teks('Tak menguap pun normal', 0, 6, 54, DAKWAT, null); });
+  if (u > 7.4) di(520, 1130, muncul(u, 7.4), () => { kad(0, 0, 800, 270, '#fff'); teks('💬 Komen kat bawah', 0, -60, 62, DAKWAT, null); teks('Berapa kali awak menguap?', 0, 40, 52, '#C25A7C', null); });
+}
+
+/* ============ PENGARAH ============ */
+const TAJUK = [ /* mula, tamat, html */
+  [-1, 5.9, 'Tahan diri<br>kalau <em>boleh...</em>'], [6.1, 9.2, 'Kenapa<br><em>berjangkit?</em>'], [9.3, 12.5, 'Cuba <em>tahan...</em>'],
+  [12.9, 32.6, 'Menguap ≠<br><em>Kurang Oksigen</em>'], [33.0, 52.9, 'Empati &amp;<br><em>Isyarat Sosial</em>'], [53.4, 74.1, '<span style="font-size:80px">Siapa paling mudah<br><em>berjangkit?</em></span>'],
+  [74.6, 85.0, 'Bukan virus,<br><em>cuma resonans</em>'], [85.5, 100, 'Dah menguap<br><em>ke belum?</em>']];
+const BABAK = [b => b12(b), b3, b4, b5, b6, b7], MULA = [0, ...S.slice(2)], KLIP = [0, 13.0, 33.2, 53.5, 74.7, 85.6];
+const WARNA = [null, 'rgba(191,221,242,.0)', 'rgba(247,195,166,.28)', 'rgba(255,233,194,.35)', 'rgba(190,232,208,.3)', 'rgba(247,195,166,.22)'];
+function lukisBabak(i, t, geser) { x.save(); x.translate(geser, 0);
+  if (WARNA[i]) { x.fillStyle = WARNA[i]; x.beginPath(); x.roundRect(30, 390, 1020, 900, 60); x.fill(); x.fillStyle = 'rgba(255,255,255,.4)'; x.fill(); }
+  i ? BABAK[i](Math.max(0, t - KLIP[i]), t) : b12(t); x.restore(); }
+
+const JUD = $('#tJudul'); JUD.style.top = (AMAN.atas + 100) + 'px'; JUD.style.fontSize = '92px';
 $('#tJenama').style.top = (AMAN.atas + 8) + 'px';
+let tajukKini = -1;
 
 const SCENE = {
-  dur: 6, babak1: 6, kulit: 2.5,
-  kata: [
-    {w:'Jujur',t0:0.40,t1:0.88},
-    {w:'sekarang...',t0:1.12,t1:2.16},
-    {w:'masa',t0:2.28,t1:2.48},
-    {w:'awak',t0:2.52,t1:2.64},
-    {w:'baca',t0:2.68,t1:2.96},
-    {w:'tajuk',t0:3.04,t1:3.28},
-    {w:'ni,',t0:3.36,t1:3.84},
-    {w:'ada',t0:3.96,t1:4.08},
-    {w:'rasa',t0:4.20,t1:4.40},
-    {w:'nak',t0:4.48,t1:4.56},
-    {w:'menguap',t0:4.60,t1:5.04},
-    {w:'tak?',t0:5.08,t1:5.52}],
-  sub: {gaya: 'polos', font: "900 68px 'Nunito'", warna: '#FFFFFF', aktif: '#FFD66B', aksen: '#FFD66B', kunci: ['menguap'], y: .725,
+  dur: DUR, babak1: 6, kulit: 2.5,
+  muat: () => Promise.all([document.fonts.load("800 40px 'Baloo 2'"), document.fonts.load("900 40px 'Nunito'")]),
+  kata: KATA.flat(),
+  sub: {gaya: 'polos', font: "900 64px 'Nunito'", warna: '#FFFFFF', aktif: '#FFD66B', aksen: '#FFD66B', kunci: ['menguap'], y: .725,
         bayang: '0 4px 6px rgba(30,20,55,.95),0 0 18px rgba(30,20,55,.85),0 0 40px rgba(30,20,55,.6)'},
-  audio: {vo: [{src: 'assets/audio/vo1.mp3', at: 0.4, teks: 'Jujur sekarang... masa awak baca tajuk ni, ada rasa nak menguap tak?'}], sfx: [], music: null},
-  build(tl) { wIn(tl, JUD, -.25, {st: .07}); },
+  audio: {
+    vo: KATA.map((k, i) => ({src: `assets/audio/vo${i + 1}.mp3`, at: AT[i], teks: k.map(w => w.w).join(' ')})),
+    sfx: [...S.slice(2).map(a => ({src: 'assets/audio/sfx-whoosh.wav', at: a - .25, vol: .35})),
+      ...[7.0, 7.35, 7.7, 8.05, 11.4].map(a => ({src: 'assets/audio/sfx-pop.wav', at: a, vol: .18})),
+      {src: 'assets/audio/sfx-pop.wav', at: 5.6, vol: .4},
+      {src: 'assets/audio/sfx-ting.wav', at: 32.5, vol: .12}, {src: 'assets/audio/sfx-ting.wav', at: 96.55, vol: .35}],
+    music: null},
   frame(t) {
-    const buka = t < 1.5 ? lerp(.3, 1, E.io(seg(t, 0, 1.5))) : t < 3.6 ? 1 + nz(t * 2, 8) * .025 : lerp(1, 0, E.io(seg(t, 3.6, 4.6)));
-    x.clearRect(0, 0, W, H); latar(t); watak(t, buka); udara(t, buka);
-    const s = 1.0 + .09 * E.io(seg(t, 0, 6));
-    $('#dunia').style.transform = `translate(${nz(t * .3, 1) * 5}px,${nz(t * .3, 2) * 4}px) scale(${s})`;
+    x.clearRect(0, 0, W, H); latar(t);
+    let i = 0; while (i < MULA.length - 1 && t >= MULA[i + 1]) i++;
+    const p = i ? E.io(seg(t, MULA[i] - 0, MULA[i] + .5)) : 1;
+    if (p < 1) { lukisBabak(i - 1, t, -W * p); lukisBabak(i, t, W * (1 - p)); } else lukisBabak(i, t, 0);
+    const n = TAJUK.findIndex(q => t >= q[0] && t < q[1]);
+    if (n >= 0) { if (n !== tajukKini) { JUD.innerHTML = TAJUK[n][2]; tajukKini = n; }
+      const [a, b] = TAJUK[n], k = E.out(seg(t, a, a + .4));
+      JUD.style.opacity = n ? k * (1 - seg(t, b - .2, b)) : 1 - seg(t, b - .2, b); JUD.style.transform = `translateY(${(1 - k) * (n ? 40 : 0)}px)`; }
+    else JUD.style.opacity = 0;
+    const z = 1.0 + .045 * E.io(seg(t, MULA[i], MULA[i + 1] || DUR));
+    $('#dunia').style.transform = `translate(${nz(t * .3, 1) * 5}px,${nz(t * .3, 2) * 4}px) scale(${z})`;
   }
 };
