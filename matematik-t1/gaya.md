@@ -1,9 +1,7 @@
-# Gaya: Kartun Cel Cerah (set C "Kelas sains")
-- Palet: dinding #E6ECFF, papan hijau #2F6B57, magenta #FF4FD8, cyan #16D3F0, dakwat #2B1A3F
-- Fon: Bangers (tajuk) + Rubik 800 (balon kata)
-- Watak: HADI, penyampai lelaki berkemeja + tali leher, pegang kalkulator
-- Sari kata: balon kata, perkataan menyala ikut suara
-- Kamera: dekat ke kalkulator, crane naik, zoom kejut
-- Tandatangan gerak: simbol matematik (x, y, +, ÷, =) terpancut dan terapung
+# Gaya: Studygram — kad nota bertukar satu per satu (diminta pengguna; "kartun cel" ditolak)
+- Palet: kertas #FFFDF8, latar #F6E9DF bertitik, pastel pink/biru/kuning/hijau/ungu, dakwat #3B3350
+- Fon: Fredoka (tajuk, sari kata) + Patrick Hand (nota)
+- Susun atur: timbunan 11 kad bergaris, pita washi, nota lekat, nombor kad; tiada penyampai
+- Tandatangan gerak: kad atas meluncur keluar ke kiri, isi kad muncul satu-satu
 - Jenama: "Happy Edukids" kecil, atas kiri, sepanjang video
 - Render: --hemat (720p) untuk telefon
