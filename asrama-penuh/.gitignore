@@ -1,0 +1,6 @@
+.potret/
+.sandaran/
+.render*/
+frames/
+*.tmp
+*.mp4
