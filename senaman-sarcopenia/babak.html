@@ -104,7 +104,7 @@ function b1(u) {
 /* ---- babak 2: sarcopenia ---- */
 function b2(u) {
   latar(u, '#E7F4F1', '#D3ECE7');
-  const k = E.io(seg(u, 2, 9));
+  const k = E.io(seg(u, 2.5, 9));
   const rumpun = (cx, cy, saiz, tajuk, warna) => {
     bulat(cx, cy, 195, C.putih); bulat(cx, cy, 172, '#FBD9C9');
     for (let i = 0; i < 19; i++) { const a = i < 1 ? 0 : i < 7 ? i / 6 * TAU : i / 12 * TAU, d = i < 1 ? 0 : i < 7 ? 66 : 128;
@@ -115,7 +115,7 @@ function b2(u) {
   rumpun(760, 750, lerp(1, .55, k), 'Mengecil', C.coral);
   teks('➜', 530, 750, 70, C.ink);
   teks('Serat otot (ilustrasi)', 540, 510, 34, C.ink, 'center', 600);
-  [['Risiko jatuh', 8], ['Risiko patah tulang', 9.5], ['Risiko hilang berdikari', 11]].forEach(([s, a], i) => {
+  [['Risiko jatuh', 13.6], ['Risiko patah tulang', 14.8], ['Risiko hilang berdikari', 15.9]].forEach(([s, a], i) => {
     const p = E.back(seg(u, a, a + .6)); if (p <= 0) return;
     const y = 1085 + i * 108; x.save(); x.translate(540, y); x.scale(p, p);
     kotak(-380, -44, 760, 88, 44, C.putih); bulat(-322, 0, 32, C.coral); teks('↑', -322, 0, 42, C.putih); teks(s, 30, 0, 40, C.ink); x.restore();
@@ -125,7 +125,8 @@ function b2(u) {
 /* ---- babak 3: senaman ---- */
 function b3(u) {
   latar(u, '#FFF0DE', '#FFE3C2');
-  const aktif = Math.min(2, Math.floor(seg(u, 2, 38) * 3));
+  const aktif = u < 10 ? -1 : u < 20 ? 0 : u < 29 ? 1 : 2;
+  const mula = [10, 20, 29][aktif];
   const ayun = .5 - .5 * Math.cos(u * 2.4);
   const panel = [['Squat', '1', 'Sintesis protein', 'Kekalkan otot'], ['Push-up dinding', '2', 'Tulang & sendi', 'Lebih kuat'], ['Dumbbell row', '3', 'Otot aktif', 'Gula darah & metabolisme']];
   panel.forEach(([nama, no, t1, t2], i) => {
@@ -135,7 +136,8 @@ function b3(u) {
     bulat(590, y + 80, 36, on ? C.coral : C.teal); teks(no, 590, y + 81, 40, C.putih);
     teks(nama, 645, y + 80, nama.length > 12 ? 34 : 40, C.ink, 'left');
     teks(t1, 560, y + 165, 42, C.coral, 'left'); teks(t2, 560, y + 222, t2.length > 18 ? 28 : 34, C.ink, 'left', 600);
-    const g = on || u < 2 ? ayun : .4;
+    const g = on || aktif < 0 ? (on ? .5 - .5 * Math.cos((u - mula) * 2.4) : ayun) : .15;
+    if (on) { const n = Math.floor((u - mula) * 2.4 / TAU) + 1; kotak(830, y + 12, 160, 44, 22, C.ink); teks('Ulangan ' + n, 910, y + 35, 26, C.krim); }
     x.save(); x.translate(300, y + 268); x.scale(.37, .37);
     if (i === 0) { const k = g; orang({pinggul: [-30 - 60 * k, -330 + 130 * k], bahu: [-5, -550 + 150 * k], kepala: [15, -655 + 160 * k],
         lutut: [40 + 60 * k, -170 - 10 * k], tapak: [20, -15], siku: [90, -460 + 150 * k], tangan: [200, -480 + 140 * k]}, {s: 1.1}); }
@@ -153,10 +155,11 @@ function b3(u) {
 /* ---- babak 4: 3 tiang ---- */
 function b4(u) {
   latar(u, '#E7F4F1', '#D3ECE7');
-  const T = [['2–3×', 'seminggu', 'Latihan rintangan', C.teal, 2], ['Naik', 'sikit demi sikit', 'Ulangan atau beban', C.coral, 10], ['Protein', '+ tidur', 'Supaya otot pulih', C.ink, 18]];
+  const T = [['2–3×', 'seminggu', 'Latihan rintangan', C.teal, 7], ['Naik', 'sikit demi sikit', 'Ulangan atau beban', C.coral, 14.5], ['Protein', '+ tidur', 'Supaya otot pulih', C.ink, 22]];
   kotak(70, 1250, 940, 40, 20, C.ink);
   T.forEach(([a, b, c, w, at], i) => {
     const k = E.back(seg(u, at, at + .9)), px = 90 + i * 310, tinggi = 660 * k, y = 1250 - tinggi;
+    if (k <= .2) { x.setLineDash([18, 16]); x.strokeStyle = 'rgba(18,52,59,.28)'; x.lineWidth = 5; x.beginPath(); x.roundRect(px, 590, 280, 660, 30); x.stroke(); x.setLineDash([]); teks(String(i + 1), px + 140, 920, 120, 'rgba(18,52,59,.22)'); }
     if (k <= .01) return;
     kotak(px, y, 280, tinggi, 30, w);
     x.save(); x.beginPath(); x.rect(px, y, 280, tinggi); x.clip();
@@ -179,7 +182,7 @@ function b5(u) {
   latar(u, '#FFF0DE', '#FFE3C2');
   bayang(520, 1185, 300); kerusi(430, 1180);
   sosokBangun(470, 1180, .5 - .5 * Math.cos(u * 2.1), false);
-  const p = E.back(seg(u, 2, 2.8));
+  const p = E.back(seg(u, 4.6, 5.4));
   if (p > 0) { x.save(); x.translate(540, 1280); const s = p * (1 + .025 * Math.sin(u * 5)); x.scale(s, s);
     kotak(-390, -62, 780, 124, 62, C.coral); teks('2 set chair squat hari ini', 0, 2, 50, C.putih); x.restore(); }
 }
@@ -189,8 +192,9 @@ const KAPSYEN = ['Selepas 30-an, latih otot anda', 'Jisim, kekuatan & fungsi', '
 
 const SCENE = {
   dur: 120, kulit: 9,
-  sub: {gaya: 'pil', font: "800 52px 'Plus Jakarta Sans'", aksen: '#F5B42C', kunci: ['sarcopenia', 'otot'], y: .73},
-  audio: {vo: [], sfx: [], music: null},
+  sub: {gaya: 'pil', maks: 3, font: "800 48px 'Plus Jakarta Sans'", aksen: '#F5B42C', kunci: ['sarcopenia', 'otot'], y: .745},
+  audio: {"vo": [{"src": "assets/audio/k00.mp3", "at": 0.5, "teks": "Pernah rasa tangga makin tinggi, atau beg barang runcit makin berat? Itu bukan sekadar \"penat biasa\". Selepas umur 30-an, badan kita mula kehilangan jisim otot secara perlahan kalau kita tak latih."}, {"src": "assets/audio/k01.mp3", "at": 15.6, "teks": "Keadaan ini dipanggil sarcopenia, iaitu kehilangan jisim otot, kekuatan, dan fungsi fizikal."}, {"src": "assets/audio/k02.mp3", "at": 23.9, "teks": "Kesannya bukan setakat nampak kurus atau lemah."}, {"src": "assets/audio/k03.mp3", "at": 28.6, "teks": "Risiko jatuh, patah tulang, dan hilang berdikari pun meningkat."}, {"src": "assets/audio/k04.mp3", "at": 35.8, "teks": "Di sinilah senaman kekuatan masuk sebagai penyelamat. Manfaatnya bukan untuk bodybuilder saja."}, {"src": "assets/audio/k05.mp3", "at": 45, "teks": "Satu, ia rangsang sintesis protein untuk kekalkan otot."}, {"src": "assets/audio/k06.mp3", "at": 55, "teks": "Dua, ia kuatkan tulang dan sendi."}, {"src": "assets/audio/k07.mp3", "at": 64, "teks": "Tiga, otot yang aktif bantu kawal gula darah dan metabolisme."}, {"src": "assets/audio/k08.mp3", "at": 75.8, "teks": "Nak cegah sarcopenia secara praktikal? Pegang 3 peraturan ni."}, {"src": "assets/audio/k09.mp3", "at": 82, "teks": "Pertama, buat latihan rintangan 2 hingga 3 kali seminggu."}, {"src": "assets/audio/k10.mp3", "at": 89.5, "teks": "Kedua, naikkan cabaran sikit demi sedikit, tambah ulangan atau beban."}, {"src": "assets/audio/k11.mp3", "at": 97, "teks": "Ketiga, cukupkan protein harian dan tidur berkualiti supaya otot sempat pulih."}, {"src": "assets/audio/k12.mp3", "at": 106, "teks": "Tak perlu tunggu masuk gim mahal."}, {"src": "assets/audio/k13.mp3", "at": 109.6, "teks": "Mulakan dengan 2 set chair squat hari ini."}, {"src": "assets/audio/k14.mp3", "at": 114, "teks": "Konsistensi kecil itulah yang lindungi masa depan anda."}], "sfx": [{"src": "assets/audio/sfx-whoosh.wav", "at": 14.65, "vol": 0.35}, {"src": "assets/audio/sfx-whoosh.wav", "at": 34.65, "vol": 0.35}, {"src": "assets/audio/sfx-whoosh.wav", "at": 74.65, "vol": 0.35}, {"src": "assets/audio/sfx-whoosh.wav", "at": 104.65, "vol": 0.35}, {"src": "assets/audio/sfx-pop.wav", "at": 28.55, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 29.8, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 30.85, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 45, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 55, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 64, "vol": 0.3}, {"src": "assets/audio/sfx-thud.wav", "at": 82, "vol": 0.45}, {"src": "assets/audio/sfx-thud.wav", "at": 89.5, "vol": 0.45}, {"src": "assets/audio/sfx-thud.wav", "at": 97, "vol": 0.45}, {"src": "assets/audio/sfx-ding.wav", "at": 110.9, "vol": 0.3}], "music": {"src": "assets/audio/muzik.wav", "vol": 0.16}},
+
   build(tl) { BABAK.forEach((_, i) => { const el = $('#j' + (i + 1)); wIn(tl, el, WAKTU[i] + .25, {st: .06, b: 8, sy: 1.1}); if (i < 4) wOut(tl, el, WAKTU[i + 1] - .7); }); },
   frame(t) {
     let i = 0; while (i < 4 && t >= WAKTU[i + 1]) i++;
