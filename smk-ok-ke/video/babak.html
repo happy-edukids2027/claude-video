@@ -7,7 +7,8 @@
 <div id="dunia"></div>
 <!--@SCRIPT-->
 const cv = kanvas(W, H, $('#dunia')), c = cv.getContext('2d');
-const BABAK = [0, 18, 45, 72, 98, 118];
+const BABAK = [0.0, 18.89, 38.04, 56.69, 75.42, 93.31];
+const VO = [{"src": "assets/audio/vo1.mp3", "at": 0.4, "teks": "Ramai ibu ayah diam-diam rasa risau bila anak tak dapat masuk asrama penuh. Soalan yang selalu bermain di fikiran… “Belajar di S-M-K okey ke? Anak saya boleh berjaya ke?” Jawapannya ringkas. Bukan sekadar okey, ramai yang sangat cemerlang di S-M-K!"}, {"src": "assets/audio/vo2.mp3", "at": 19.29, "teks": "Di S-M-K, anak masih pulang ke rumah setiap hari. Untuk sesetengah anak, sokongan emosi daripada ibu ayah dan tidur di bilik sendiri buat mereka lebih stabil. Tak semua remaja sesuai berjauhan seawal umur tiga belas tahun. Bila emosi tenang, otak lebih senang menerima ilmu."}, {"src": "assets/audio/vo3.mp3", "at": 38.44, "teks": "S-M-K mengajar anak bergaul dengan masyarakat yang lebih luas — pelbagai latar belakang, tahap akademik, dan personaliti. Ini sebenarnya soft skill yang sangat mahal bila mereka masuk universiti dan alam kerja nanti. Mereka belajar menyesuaikan diri, bukan hanya hidup dalam satu acuan."}, {"src": "assets/audio/vo4.mp3", "at": 57.09, "teks": "Silibus tetap sama. S-P-M tetap sama. Yang membezakan keputusan anak selalunya tiga benda: kawan yang dia pilih, konsistensi rutin di rumah, dan bimbingan guru. Ramai pelajar S-M-K yang dapat keputusan cemerlang sebab mereka guna masa balik sekolah dengan bijak."}, {"src": "assets/audio/vo5.mp3", "at": 75.82, "teks": "Jadi kalau anak dapat S-M-K, jangan rasa itu plan B. Anggap itu tempat terbaik untuk kita bentuk anak sambil masih dekat di mata. Ibu ayah pula, apa pengalaman paling manis masa sekolah di S-M-K dulu? Kongsi di ruangan komen ya."}];
 const TAU = Math.PI * 2;
 
 function grad(y0, y1, stops) { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); return g; }
@@ -119,7 +120,8 @@ const BABAK_LUKIS = [
     pendar(740, 1270, 430, '255,190,110', .65); pendar(560, 1145, 170, '255,200,120', .6);
     orang(742, 1440, 270, 'ibu', { t, lambai: true });
     poli([[660, 1440], [820, 1440], [720, 2000], [180, 2000]], '#7a4a55');
-    orang(430, 1700, 500, 'lelaki', { t, beg: true });
+    const j = E.io(seg(t, BABAK[1], BABAK[1] + 9));
+    orang(360 + 190 * j, 1760 - 200 * j - Math.abs(Math.sin(t * 6)) * 8 * (j < .99 ? 1 : 0), 560 - 150 * j, 'lelaki', { t, beg: true });
     bukit(1760, 30, '#1d1230', 15);
   },
   t => { /* 3: kawan pelbagai latar, universiti dan kerja di kejauhan */
@@ -182,18 +184,24 @@ function tekstur() {
   for (let i = 0; i < 2600; i++) { g.save(); g.translate(R() * 540, R() * 960); g.rotate(-.5 + R() * .4); g.fillStyle = R() > .5 ? 'rgba(255,235,210,.09)' : 'rgba(30,10,45,.10)'; g.beginPath(); g.ellipse(0, 0, 6 + R() * 26, 1.5 + R() * 4, 0, 0, TAU); g.fill(); g.restore(); }
 }
 
+const SFX = [{"src": "assets/audio/sfx_whoosh.wav", "at": 0, "vol": 0.45}, {"src": "assets/audio/sfx_whoosh.wav", "at": 18.44, "vol": 0.4}, {"src": "assets/audio/sfx_whoosh.wav", "at": 37.59, "vol": 0.4}, {"src": "assets/audio/sfx_whoosh.wav", "at": 56.24, "vol": 0.4}, {"src": "assets/audio/sfx_whoosh.wav", "at": 74.97, "vol": 0.4}];
+const W2 = (w, n, d) => { const k = cariKata(w, n || 1); return k ? k.t0 : d; };
 const SCENE = {
-  dur: 118, kulit: 6, babak1: 18,
+  dur: BABAK[5], kulit: 6, babak1: 18,
+  audio: { vo: VO, sfx: SFX },
+  sub: { gaya: 'polos', y: .79, maks: 4, font: "700 60px 'Zen Maru Gothic'", warna: '#fff6e6', aksen: '#ffd27a', aktif: '#ffd27a', kunci: ['SMK', 'SPM', 'risau', 'cemerlang', 'emosi', 'kawan', 'rutin', 'guru'], bayang: '0 3px 6px rgba(20,8,35,.95), 0 0 22px rgba(20,8,35,.9)' },
   muat: () => Promise.all([document.fonts.load("800 100px 'Shippori Mincho B1'"), document.fonts.load("700 50px 'Zen Maru Gothic'")]),
   frame(t) {
     if (!butir) tekstur();
     let i = 0; while (i < 4 && t >= BABAK[i + 1]) i++;
     const a = t - BABAK[i], p = a / (BABAK[i + 1] - BABAK[i]);
     c.save();
-    const z = 1.02 + .07 * E.s(clamp(p, 0, 1)) + .3 * (1 - E.out(seg(t, 0, 1.8)));
+    const z = 1.02 + .07 * E.s(clamp(p, 0, 1)) + .3 * (1 - E.out(seg(t, 0, 1.8))) + .13 * E.io(seg(p, .44, .56));
     c.translate(W / 2 + nz(t * .25, 1) * 6, 1200 + nz(t * .25, 2) * 6); c.scale(z, z); c.translate(-W / 2, -1200);
     BABAK_LUKIS[i](t);
     c.restore();
+    const R = rng(31);
+    for (let k = 0; k < 26; k++) { const x = (R() * W + t * (14 + R() * 26)) % W, yk = H - ((R() * H + t * (18 + R() * 30)) % H); elips(x + Math.sin(t + k) * 18, yk, 4 + R() * 4, 3 + R() * 3, `rgba(255,205,130,${.18 + .22 * Math.abs(Math.sin(t * 1.3 + k))})`); }
     c.globalCompositeOperation = 'soft-light'; c.drawImage(butir, 0, 0, W, H); c.globalCompositeOperation = 'source-over';
     const v = c.createRadialGradient(W / 2, 1050, 500, W / 2, 1050, 1250); v.addColorStop(0, 'rgba(20,8,35,0)'); v.addColorStop(1, 'rgba(20,8,35,.6)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
 
@@ -201,9 +209,11 @@ const SCENE = {
     let y = 350;
     TAJUK[i].forEach(([s, w, z2], k) => { c.globalAlpha = sstep(seg(a, k * .25, .5 + k * .25)) * .0 + clamp(.35 + a * 1.3 - k * .25, 0, 1); teks(s, W / 2 - 20, y + z2 / 2, z2, w); y += z2 * 1.18; });
     c.globalAlpha = 1;
-    if (i === 3) ['Kawan', 'Rutin', 'Guru'].forEach((s, k) => pil(s, 240 + k * 280, 760 + (k === 1 ? 90 : 0), t, k));
-    if (i === 2) { pil('Universiti', 210, 790, t, 0); pil('Alam kerja', 810, 740, t, 1); }
-    if (i === 4 && a > 2) pil('Kongsi di komen ya!', W / 2 - 20, 760, t, 0);
+    const muncul = (s2, x, y2, t0, k) => { const m = E.back(seg(t, t0, t0 + .45)); if (m <= 0) return; c.save(); c.translate(x, y2); c.scale(m, m); c.translate(-x, -y2); pil(s2, x, y2, t, k); c.restore(); };
+    if (i === 1) muncul('Emosi tenang', W / 2 - 20, 760, W2('tenang', 1, BABAK[1] + 15), 0);
+    if (i === 2) { muncul('Universiti', 230, 760, W2('universiti', 1, BABAK[2] + 11), 0); muncul('Alam kerja', 790, 760, W2('alam', 1, BABAK[2] + 12), 1); }
+    if (i === 3) { muncul('Kawan', 240, 760, W2('kawan', 1, BABAK[3] + 7), 0); muncul('Rutin', 520, 850, W2('rutin', 1, BABAK[3] + 9), 1); muncul('Guru', 800, 760, W2('guru', 1, BABAK[3] + 11), 2); muncul('Keputusan cemerlang', W / 2 - 20, 960, W2('cemerlang', 1, BABAK[3] + 14), 0); }
+    if (i === 4) muncul('Kongsi di komen ya!', W / 2 - 20, 760, W2('kongsi', 1, BABAK[4] + 14), 0);
 
     teks('Happy Edukids', AMAN.kiri + 130, AMAN.atas + 26, 30, 'rgba(255,246,230,.88)', "700 Xpx 'Zen Maru Gothic'");
 
