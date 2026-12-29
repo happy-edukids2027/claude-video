@@ -9,7 +9,9 @@
 /* GAYA: PROMO BERSIH · 7 pentas · semua daripada t. Masa pentas = MULA[] (ikut suara nanti). */
 const cv=kanvas(W,H);cv.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px`;$('#stage').prepend(cv);
 const X=cv.getContext('2d'),PI=Math.PI,TAU=PI*2,KUNING='#FFC94A',NAVY='#0E2A3B';
-const MULA=[0,19,44,63,87,115,134],TAMAT=149;
+const LAMA=[16.77,20.11,16.19,21.31,23.62,16.35,10.99];   /* tempoh klip suara */
+const AT=[.2];for(let i=1;i<7;i++)AT.push(+(AT[i-1]+LAMA[i-1]+.4).toFixed(2));
+const MULA=AT.map((a,i)=>i?+(a-.3).toFixed(2):0),TAMAT=+(AT[6]+LAMA[6]+1.3).toFixed(2);
 const babakKe=t=>{let i=0;while(i<6&&t>=MULA[i+1])i++;return i;};
 
 /* == alat == */
@@ -71,7 +73,7 @@ function tajuk(u,no,baris){X.save();X.font="800 760px 'Plus Jakarta Sans'";teks(
   const m=(a)=>E.out(seg(u,a,a+.5)),mk=(a,f)=>{X.save();X.globalAlpha=m(a);X.translate((1-m(a))*-80,0);f();X.restore();};
   mk(.05,()=>teks('BARANG NO. '+no,80,330,38,KUNING));baris.forEach((s,i)=>mk(.15+i*.1,()=>teks(s,76,440+i*116,108,'#FFFFFF')));
   X.fillStyle=KUNING;X.fillRect(80,500+(baris.length-1)*116+14,180*m(.4),12);}
-function cip(u,a,x,y,s,gelap){const k=E.back(seg(u,a,a+.45));if(k<=0)return;X.font="800 40px 'Plus Jakarta Sans'";const w=X.measureText(s).width+64;X.save();X.translate(x,y+Math.sin(u*2+x)*5);X.scale(k,k);
+function cip(u,a,x,y,s,gelap){const k=E.back(seg(u,a,a+.45));if(k<=0)return;X.font="800 40px 'Plus Jakarta Sans'";const w=X.measureText(s).width+64;X.save();X.translate(x,y-42+Math.sin(u*2+x)*5);X.scale(k,k);
   timbul(rr(-w/2,-42,w,84,42),gelap?'#FFFFFF':KUNING,24,10);teks(s,0,3,40,NAVY,'center');X.restore();}
 function tanda(u,a,x,y,ok){const k=E.back(seg(u,a,a+.4));if(k<=0)return;lukisDi(x,y,k,0,()=>{timbul(bj(0,0,54,54),ok?'#2FB574':'#E5533D',20,10);X.strokeStyle='#FFFFFF';X.lineWidth=14;X.lineCap='round';X.lineJoin='round';X.beginPath();
   if(ok){X.moveTo(-24,2);X.lineTo(-6,20);X.lineTo(26,-18);}else{X.moveTo(-18,-18);X.lineTo(18,18);X.moveTo(18,-18);X.lineTo(-18,18);}X.stroke();});}
@@ -80,7 +82,7 @@ const apung=(u,f=0)=>Math.sin(u*1.6+f)*10;
 
 /* == PENTAS == */
 function p1(u){
-  X.save();X.translate(540,1190);X.scale(1.2,1.2);X.translate(-525,-1150);lantaiBayang(520,1440,380);
+  X.save();X.translate(540,1130);X.scale(1.1,1.1);X.translate(-525,-1150);lantaiBayang(520,1440,380);
   const b=(a,x,y,s,r,f)=>{const k=masuk(u,a);if(k>0)lukisDi(x,y+apung(u,x),s*(.6+.4*k),r,f);};
   b(.5,780,985,.42,.08,()=>bajuLabel(u+2,true));
   b(.0,300,990,.48,-.09,()=>mangga(u,false));
@@ -90,39 +92,44 @@ function p1(u){
   teks('5 Barang Kecil',540,350,104,'#FFFFFF','center');teks('Wajib Ada Untuk',540,466,86,'#FFFFFF','center');
   lukisDi(540,610,.9+.1*masuk(u,.1),-.025,()=>{timbul(rr(-390,-76,780,152,30),KUNING,30,14);teks('Budak Asrama!',0,4,94,NAVY,'center');});}
 function p2(u){tajuk(u,1,['Kunci Mangga','Locker']);
-  lantaiBayang(520,1360,330);lukisDi(500,1070+apung(u),.98+.02*masuk(u,.2),-.06,()=>mangga(u,true));
-  const k=masuk(u,3);if(k>0){lukisDi(830,1370,.8*k,.5,anakKunci);tanda(u,3.3,872,1310,false);}
-  cip(u,3.6,310,1420,'✓ Guna nombor');cip(u,4.2,520,1530,'Anak kunci mudah hilang',true);}
+  lantaiBayang(520,1360,330);lukisDi(500,1015+apung(u),.88+.02*masuk(u,.2),-.06,()=>mangga(u,true));
+  const k=masuk(u,6.3);if(k>0){lukisDi(830,1270,.8*k,.5,anakKunci);tanda(u,6.9,872,1210,false);}
+  cip(u,5.3,310,1380,'✓ Guna nombor');cip(u,13.5,520,1475,'Anak kunci mudah hilang',true);}
 function p3(u){tajuk(u,2,['Jam Loceng']);
   lantaiBayang(520,1345,330);lukisDi(500,1010,.98,0,()=>jamLoceng(u,true));
-  const k=masuk(u,2.2);if(k>0){lukisDi(835,1270,k,.14,()=>{timbul(rr(-78,-150,156,300,28),'#10171D',30,16);isi(rr(-66,-134,132,262,16),'#33434F');isi(rr(-28,-140,56,14,7),'#05080A');});tanda(u,2.6,895,1150,false);}
-  cip(u,3.2,300,1430,'Kejut Subuh');cip(u,3.8,680,1440,'Telefon dilarang',true);}
+  const k=masuk(u,3.5);if(k>0){lukisDi(835,1270,k,.14,()=>{timbul(rr(-78,-150,156,300,28),'#10171D',30,16);isi(rr(-66,-134,132,262,16),'#33434F');isi(rr(-28,-140,56,14,7),'#05080A');});tanda(u,5.5,895,1150,false);}
+  cip(u,14.8,300,1430,'Kejut Subuh');cip(u,5.6,680,1440,'Telefon dilarang',true);}
 function p4(u){tajuk(u,3,['Label Baju &','Barang Anak']);
   lantaiBayang(500,1370,340);lukisDi(470,1050+apung(u),.98,-.04,()=>bajuLabel(u,true));
-  const k=masuk(u,.8);if(k>0)lukisDi(815+Math.sin(u*5)*6,1140,k,.55,marker);
-  cip(u,2.4,300,1440,'Iron-on label');cip(u,3,690,1440,'Permanent marker',true);}
+  const k=masuk(u,1.5);if(k>0)lukisDi(815+Math.sin(u*5)*6,1140,k,.55,marker);
+  cip(u,17.2,300,1440,'Iron-on label');cip(u,19.0,690,1440,'Permanent marker',true);}
 function p5(u){tajuk(u,4,['Syiling','Secukupnya']);
-  lantaiBayang(510,1350,310);lukisDi(510,1050,.98,0,()=>bekasSyiling(u));
+  lantaiBayang(510,1350,310);lukisDi(510,1010,.88,0,()=>bekasSyiling(u));
   for(let i=0;i<4;i++){const k=ulang(u*.55+i*.25,1);syiling(430+i*56+(hash(i)-.5)*40,690+k*k*150,46,u*5+i*1.4,i%2);}
-  cip(u,1.6,240,1395,'Telefon awam');cip(u,2.2,675,1395,'Mesin air',true);cip(u,2.8,300,1495,'Dobi',true);cip(u,3.4,655,1495,'Kecemasan');}
+  cip(u,11.7,240,1385,'Telefon awam');cip(u,15.6,675,1385,'Mesin air',true);cip(u,16.6,300,1475,'Dobi',true);cip(u,17.8,655,1475,'Kecemasan');}
 function p6(u){tajuk(u,5,['Ubat-Ubatan','Asas']);
   lantaiBayang(540,1365,390);
   const b=(a,x,y,r,f)=>{const k=masuk(u,a);if(k>0)lukisDi(x,y+apung(u,x)+(1-k)*120,Math.max(.01,k),r,f);};
   b(.6,295,930,-.1,()=>botol('#E58A2B','UBAT','DEMAM'));b(1.2,540,890,-.4,()=>{plaster();X.translate(10,100);X.rotate(.6);plaster();});b(1.8,785,930,.1,()=>botol('#2E8B5A','MINYAK','ANGIN'));
   lukisDi(540,1100,1,0,()=>beg(u));
-  cip(u,2.4,230,1440,'Ubat demam');cip(u,2.8,535,1440,'Plaster',true);cip(u,3.2,800,1440,'Minyak angin');}
+  cip(u,7.6,230,1440,'Ubat demam');cip(u,8.6,535,1440,'Plaster',true);cip(u,9.7,800,1440,'Minyak angin');}
 function p7(u){teks('CHECKLIST ASRAMA',80,330,38,KUNING);teks('Save dulu,',76,440,108,'#FFFFFF');teks('pek kemudian!',76,556,108,'#FFFFFF');
   const ikon=[()=>lukisDi(0,0,.14,0,()=>mangga(u,false)),()=>lukisDi(0,4,.14,0,()=>jamLoceng(u,false)),()=>lukisDi(0,0,.135,0,()=>bajuLabel(u+3,true)),()=>lukisDi(0,0,.14,0,()=>bekasSyiling(u)),()=>lukisDi(0,-12,.14,0,()=>beg(u))];
   ['Kunci mangga nombor','Jam loceng','Label nama','Duit syiling','Ubat asas'].forEach((s,i)=>{const y=710+i*132,k=E.out(seg(u,.2+i*.25,.7+i*.25));X.save();X.globalAlpha=k;X.translate((1-k)*120,0);
     timbul(rr(70,y-58,860,116,30),'#FFFFFF',26,12);lukisDi(140,y,1,0,ikon[i]);teks(s,225,y+3,46,NAVY);tanda(u,.8+i*.35,865,y,true);X.restore();});
-  cip(u,3,500,1390,'Save video ni sebagai checklist!');cip(u,3.8,500,1495,'Ada barang lain? Komen bawah',true);}
+  cip(u,3.6,500,1390,'Save video ni sebagai checklist!');cip(u,8.9,500,1485,'Ada barang lain? Komen bawah',true);}
 const PENTAS=[p1,p2,p3,p4,p5,p6,p7];
 function jenama(){X.font="800 30px 'Plus Jakarta Sans'";const w=X.measureText('Happy Edukids').width+84;isi(rr(72,190,w,56,28),'rgba(255,255,255,.92)');isi(bj(102,218,13,13),KUNING);teks('Happy Edukids',126,220,30,NAVY);}
 
+const TEKS=["Baju sekolah, cadar, baldi… semua tu memang mak ayah wajib ingat bila anak nak masuk asrama. Tapi tahu tak, ada lima barang kecil yang selalu orang terlepas pandang, tapi bila dah sampai dorm nanti, inilah barang yang paling menyelamatkan anak kita!", "Nombor satu: kunci mangga locker. Tip saya, lebih baik beli yang jenis siap nombor berbanding jenis pakai anak kunci. Kenapa? Budak asrama ni kadang-kadang kelam-kabut nak ke kelas atau mandi, senang sangat anak kunci hilang atau tertinggal dalam locker. Kalau pakai nombor, memang selamat, asalkan anak ingat kod dialah!", "Nombor dua: jam loceng. Ingat ya, telefon bimbit biasanya memang dilarang di asrama. Jadi jangan harap anak nak bangun sendiri atau mengharap kawan kejut. Belikan satu jam loceng yang bunyi kuat sikit supaya tak terlepas Subuh dan perhimpunan pagi.", "Nombor tiga: label baju dan barang milik anak. Ini wajib! Kat asrama, semua orang pakai baju sekolah warna sama, selipar serupa, baldi pun sama. Kalau tak label nama siap-siap, memang senang sangat tertukar atau hilang kat ampaian. Sama ada guna iron-on label atau tulis pakai permanent marker, janji ada nama.", "Nombor empat: duit syiling secukupnya. Mungkin ramai fikir sekarang semua guna kad telefon, jadi tak perlu syiling. Sebenarnya, kat asrama masih ramai sangat yang guna telefon awam atau mesin yang perlukan duit syiling, contohnya untuk mesin air, dobi, atau kecemasan bila kad telefon habis kredit. Jadi sediakanlah sikit syiling dalam bekas kecil untuk anak.", "Dan yang kelima: ubat-ubatan asas. Tak perlu bawa satu farmasi, cukup sekadar bekalkan yang penting macam ubat demam, plaster luka, dan minyak angin. Sangat berguna kalau anak tiba-tiba rasa tak sedap badan, pening, atau luka kecil waktu malam.", "Mak ayah yang anak nak masuk asrama tahun ni, jangan lupa save video ni sebagai checklist nanti ya! Kalau ada barang lain yang korang rasa wajib bawa, komen dekat bawah, kita kongsi ramai-ramai."];
+/* kesan bunyi: [pentas, saat dalam klip, nama, volum] */
+const SFX=[...[1,2,3,4,5,6].map(i=>({src:'assets/audio/sfx-whoosh.mp3',at:+(MULA[i]-.2).toFixed(2),vol:.35})),
+  ...[[0,7.0,'pop',.35],[1,2.6,'klik',.5],[1,7.6,'pop',.3],[2,2.0,'loceng',.22],[2,16.3,'loceng',.2],[3,4.5,'pop',.35],[3,15.6,'pop',.35],[4,3.1,'syiling',.35],[4,8.15,'syiling',.3],[5,2.7,'pop',.35],[5,10.3,'pop',.35],[6,5.45,'ding',.35],[6,11.0,'ding',.35]]
+    .map(([i,u,n,v])=>({src:`assets/audio/sfx-${n}.mp3`,at:+(AT[i]+u).toFixed(2),vol:v}))];
 const SCENE={
   dur:TAMAT,kulit:5,babak1:MULA[1],kata:[],
-  sub:{gaya:'pil',font:`800 52px 'Plus Jakarta Sans'`,warna:'#FFFFFF',aksen:KUNING,kunci:['asrama','nombor','loceng','label','syiling','ubat','save'],y:.83,maks:4},
-  audio:{vo:[],sfx:[],music:null},
+  sub:{gaya:'pil',font:`800 52px 'Plus Jakarta Sans'`,warna:'#FFFFFF',aksen:KUNING,kunci:['asrama','nombor','loceng','label','syiling','ubat','save'],y:.80,maks:4},
+  audio:{vo:AT.map((at,i)=>({src:`assets/audio/vo${i+1}.mp3`,at,teks:TEKS[i]})),sfx:SFX,music:null},
   muat(){return Promise.all([document.fonts.load("800 40px 'Plus Jakarta Sans'"),document.fonts.load("600 40px 'Plus Jakarta Sans'")]);},
   frame(t){const i=babakKe(t),u=t-MULA[i];let dx=0,bl=0;
     for(let j=1;j<7;j++){const T=MULA[j];if(t>=T-.25&&t<T){const k=seg(t,T-.25,T);dx=-110*k*k;bl=10*k*k;}else if(t>=T&&t<T+.4){const g=Math.pow(1-seg(t,T,T+.4),3);dx=110*g;bl=10*g;}}

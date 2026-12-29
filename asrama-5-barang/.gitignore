@@ -4,3 +4,6 @@ index.html
 gsap.min.js
 lembaran.jpg
 assets/vendor/
+*.mp4
+.video-sunyi.mp4
+.mix.m4a
