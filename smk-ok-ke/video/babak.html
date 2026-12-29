@@ -1,0 +1,213 @@
+<!--@TITLE Belajar di SMK ok ke?-->
+<!--@NISBAH 9:16-->
+<!--@HEAD-->
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Zen+Maru+Gothic:wght@700&display=block" rel="stylesheet">
+<style>canvas{display:block}</style>
+<!--@BODY-->
+<div id="dunia"></div>
+<!--@SCRIPT-->
+const cv = kanvas(W, H, $('#dunia')), c = cv.getContext('2d');
+const BABAK = [0, 18, 45, 72, 98, 118];
+const TAU = Math.PI * 2;
+
+function grad(y0, y1, stops) { const g = c.createLinearGradient(0, y0, 0, y1); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); return g; }
+function kotak(x, y, w, h, f, r = 0) { c.fillStyle = f; c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); }
+function elips(x, y, rx, ry, f) { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); }
+function poli(pts, f) { c.fillStyle = f; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); }
+function pendar(x, y, r, rgb, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore(); }
+
+function awan(x, y, s, warna, rim, sd) {
+  const R = rng(sd), b = [];
+  for (let i = 0; i < 16; i++) { const k = i / 15 - .5; b.push([x + k * 520 * s + (R() - .5) * 40 * s, y - (1 - Math.abs(k) * 1.8) * 55 * s * R(), (38 + R() * 62) * s * (1 - Math.abs(k) * .7)]); }
+  c.save(); c.filter = 'blur(3px)';
+  b.forEach(q => elips(q[0], q[1] + 9 * s, q[2], q[2] * .72, rim));
+  b.forEach(q => elips(q[0], q[1], q[2], q[2] * .68, warna));
+  c.restore();
+}
+function langit(t, o = {}) {
+  c.fillStyle = grad(0, o.ufuk || 1350, o.warna || ['#221a3d', '#4a2f63', '#a8506f', '#ee8a63', '#ffcf85']);
+  c.fillRect(-100, -100, W + 200, H + 200);
+  const R = rng(5);
+  for (let i = 0; i < 40; i++) { c.globalAlpha = (.25 + .5 * R()) * (.7 + .3 * Math.sin(t * 2 + i)); elips(R() * W, R() * 420, 2.4, 2.4, '#fff3d8'); }
+  c.globalAlpha = 1;
+  awan(240 + t * 5 % 900, 560, 1.15, '#6d3f6e', '#ff9d78', 3);
+  awan(850 + Math.sin(t * .1) * 40, 700, .9, '#8d4a72', '#ffb482', 8);
+  awan(420 + t * 3 % 700, 880, .75, '#b9627a', '#ffd09a', 12);
+}
+function bukit(y, amp, warna, sd, kabut) {
+  const p = [[-100, H + 100]];
+  for (let x = -100; x <= W + 100; x += 30) p.push([x, y + nz(x / 260, sd) * amp]);
+  p.push([W + 100, H + 100]); poli(p, warna);
+  if (kabut) { c.fillStyle = grad(y - 20, y + 190, ['rgba(255,190,150,0)', 'rgba(255,190,150,.34)', 'rgba(255,190,150,0)']); c.fillRect(-100, y - 20, W + 200, 210); }
+}
+function pokok(x, y, s, f) { kotak(x - 9 * s, y - 130 * s, 18 * s, 140 * s, f); const R = rng(Math.round(x)); for (let i = 0; i < 14; i++) elips(x + (R() - .5) * 150 * s, y - 160 * s - R() * 130 * s, (34 + R() * 36) * s, (30 + R() * 30) * s, f); }
+
+/* watak tanpa muka, dilihat separa belakang, rim cahaya hangat */
+function torso(h, w0, w1, atas, bawah, f) {
+  c.fillStyle = f; c.beginPath(); c.moveTo(-w0 * h, -atas * h);
+  c.quadraticCurveTo(0, -(atas + .045) * h, w0 * h, -atas * h);
+  c.lineTo(w1 * h, -bawah * h); c.quadraticCurveTo(0, -(bawah - .02) * h, -w1 * h, -bawah * h); c.closePath(); c.fill();
+}
+function orang(x, y, h, jenis, o = {}) {
+  const K = { ibu: { baju: '#7d3f68', bawah: '#5d2f55', tudung: '#d98a7a' }, ayah: { baju: '#2f5a72', bawah: '#2a2540', rambut: '#17111f' },
+    lelaki: { baju: '#efe0d4', bawah: '#2f5f52', rambut: '#1c1320' }, perempuan: { baju: '#efe0d4', bawah: '#35467a', tudung: '#f6e9df' } }[jenis];
+  const kulit = o.kulit || '#b9785c', nafas = 1 + Math.sin((o.t || 0) * 2 + x) * .006;
+  c.save(); c.translate(x, y);
+  if (!o.tanpaBayang) elips(0, 0, h * .2, h * .03, 'rgba(20,10,30,.35)');
+  c.scale(o.cermin ? -1 : 1, nafas);
+  const lukis = (rim) => {
+    const F = w => rim ? '#ffc08a' : w;
+    const kain = jenis === 'ibu' || jenis === 'perempuan';
+    if (!o.duduk) {
+      if (kain) { torso(h, .085, .155, .46, .03, F(K.bawah)); }
+      else { kotak(-h * .095, -h * .48, h * .085, h * .48, F(K.bawah), 14); kotak(h * .012, -h * .48, h * .085, h * .48, F(K.bawah), 14); }
+      elips(-h * .05, -h * .008, h * .05, h * .018, F('#171120')); elips(h * .058, -h * .008, h * .05, h * .018, F('#171120'));
+    }
+    c.lineCap = 'round'; c.strokeStyle = F(K.baju); c.lineWidth = h * .057;
+    const angkat = o.lambai ? -.86 + Math.sin((o.t || 0) * 5) * .03 : -.43;
+    c.beginPath(); c.moveTo(-h * .115, -h * .7); c.quadraticCurveTo(-h * .17, -h * .57, -h * .14, -h * .43); c.stroke();
+    c.beginPath(); c.moveTo(h * .115, -h * .7); c.quadraticCurveTo(h * .2, -h * (o.lambai ? .66 : .57), h * (o.lambai ? .21 : .14), h * angkat); c.stroke();
+    elips(-h * .14, -h * .415, h * .024, h * .028, F(kulit)); elips(h * (o.lambai ? .21 : .14), h * angkat - h * .015, h * .024, h * .028, F(kulit));
+    torso(h, .13, kain ? .14 : .1, .73, kain ? (jenis === 'ibu' ? .3 : .34) : .46, F(K.baju));
+    if (jenis === 'perempuan') torso(h, .075, .125, .6, .24, F(K.bawah));
+    kotak(-h * .028, -h * .79, h * .056, h * .07, F(kulit), 8);
+    elips(0, -h * .845, h * .082, h * .092, F(kulit));
+    if (K.tudung) {
+      c.fillStyle = F(K.tudung); c.beginPath(); c.moveTo(-h * .092, -h * .86);
+      c.bezierCurveTo(-h * .1, -h * .975, h * .1, -h * .975, h * .092, -h * .86);
+      c.bezierCurveTo(h * .1, -h * .76, h * .16, -h * .7, h * .14, -h * .64);
+      c.quadraticCurveTo(0, -h * .58, -h * .14, -h * .64);
+      c.bezierCurveTo(-h * .16, -h * .7, -h * .1, -h * .76, -h * .092, -h * .86); c.fill();
+    } else {
+      c.fillStyle = F(K.rambut); c.beginPath(); c.ellipse(0, -h * .875, h * .09, h * .075, 0, Math.PI * .92, Math.PI * 2.08); c.quadraticCurveTo(h * .02, -h * .83, -h * .086, -h * .855); c.fill();
+    }
+    if (o.beg) { kotak(-h * .095, -h * .7, h * .19, h * .23, F('#c4573f'), h * .06); if (!rim) kotak(-h * .065, -h * .58, h * .13, h * .08, '#9e3f35', h * .025); }
+  };
+  c.save(); c.translate(o.rim === undefined ? 7 : o.rim, -4); lukis(true); c.restore(); lukis(false);
+  c.restore();
+}
+
+function ruang(t, malam) {
+  c.fillStyle = grad(0, H, malam ? ['#171230', '#2a2048', '#3a2440'] : ['#2c1d3c', '#59304f', '#3b2036']); c.fillRect(-100, -100, W + 200, H + 200);
+}
+function tingkap(t, x, y, w, h, malam) {
+  c.save(); c.beginPath(); c.roundRect(x, y, w, h, [w / 2, w / 2, 8, 8]); c.clip();
+  if (malam) { c.fillStyle = grad(y, y + h, ['#0e1334', '#38386c', '#9a5c7e']); c.fillRect(x, y, w, h); const R = rng(9); for (let i = 0; i < 30; i++) elips(x + R() * w, y + R() * h * .6, 3, 3, '#fdf1d0'); pendar(x + w * .7, y + h * .25, 190, '255,235,190', .6); elips(x + w * .7, y + h * .25, 52, 52, '#ffeec4'); }
+  else { c.fillStyle = grad(y, y + h, ['#4a2f63', '#c25f70', '#ffc27a']); c.fillRect(x, y, w, h); pendar(x + w * .66, y + h * .66, 330, '255,200,120', .9); elips(x + w * .66, y + h * .66, 70, 70, '#ffe6ac'); awan(x + w * .35 + Math.sin(t * .1) * 20, y + h * .36, .8, '#8d4a72', '#ffb482', 8); }
+  c.translate(0, 0); bukit(y + h * .8, 34, '#4a2a52', 4); pokok(x + w * .14, y + h * .95, .9, '#2b1a39'); bukit(y + h * .93, 20, '#2b1a39', 7);
+  c.restore();
+  c.strokeStyle = '#d9a179'; c.lineWidth = 20; c.beginPath(); c.roundRect(x, y, w, h, [w / 2, w / 2, 8, 8]); c.stroke();
+  c.lineWidth = 10; c.beginPath(); c.moveTo(x + w / 2, y); c.lineTo(x + w / 2, y + h); c.moveTo(x, y + h * .55); c.lineTo(x + w, y + h * .55); c.stroke();
+  kotak(x - 30, y + h, w + 60, 30, '#b9785c', 6);
+}
+function lampu(x, y, t) { kotak(x - 7, y - 190, 14, 190, '#2a1a30'); elips(x, y, 70, 14, '#2a1a30'); poli([[x - 96, y - 160], [x + 96, y - 160], [x + 58, y - 260], [x - 58, y - 260]], '#ffd58f'); pendar(x, y - 185, 420 + Math.sin(t * 3) * 8, '255,190,110', .55); }
+
+const BABAK_LUKIS = [
+  t => { /* 1: ibu ayah risau di ruang tamu */
+    ruang(t); tingkap(t, 190, 640, 700, 700);
+    kotak(-100, 1480, W + 200, 600, '#2a1729');
+    orang(300, 1640, 640, 'ibu', { t, tanpaBayang: true }); orang(790, 1640, 700, 'ayah', { t, rim: -7, tanpaBayang: true });
+    kotak(70, 1400, 940, 46, '#a5634c', 14); kotak(100, 1440, 880, 520, '#43222f');
+    c.save(); c.translate(530, 1385); c.rotate(-.05); kotak(-110, -34, 220, 56, '#fbeedb', 6); for (let i = 0; i < 3; i++) kotak(-80, -22 + i * 13, 150 - i * 30, 4, '#8a6a72'); c.restore();
+    lampu(930, 1400, t);
+  },
+  t => { /* 2: anak pulang ke rumah */
+    langit(t); bukit(1180, 60, '#7a4670', 2, true); bukit(1310, 40, '#4d2f58', 6, true);
+    pokok(120, 1420, 1.5, '#2b1a3a'); bukit(1400, 12, '#33203f', 11);
+    kotak(470, 940, 520, 500, '#6e3f55'); poli([[420, 960], [730, 720], [1040, 960]], '#2e1b37'); poli([[470, 960], [730, 762], [990, 960]], '#8c4a55');
+    kotak(660, 1150, 160, 290, '#ffd08a', 8); kotak(505, 1080, 110, 130, '#ffc870', 8); kotak(865, 1080, 90, 130, '#ffc870', 8);
+    pendar(740, 1270, 430, '255,190,110', .65); pendar(560, 1145, 170, '255,200,120', .6);
+    orang(742, 1440, 270, 'ibu', { t, lambai: true });
+    poli([[660, 1440], [820, 1440], [720, 2000], [180, 2000]], '#7a4a55');
+    orang(430, 1700, 500, 'lelaki', { t, beg: true });
+    bukit(1760, 30, '#1d1230', 15);
+  },
+  t => { /* 3: kawan pelbagai latar, universiti dan kerja di kejauhan */
+    langit(t, { warna: ['#2b2356', '#5b4a86', '#c07484', '#ffad6e', '#ffe0a0'] });
+    pendar(560, 1050, 520, '255,205,130', .8);
+    c.globalAlpha = .55; [[60, 880, 90, 300], [170, 940, 70, 240], [860, 820, 100, 360], [975, 900, 90, 280]].forEach(b => kotak(b[0], b[1], b[2], b[3], '#7d4f7e', 6)); kotak(720, 1020, 130, 160, '#7d4f7e'); elips(785, 1020, 62, 50, '#7d4f7e'); c.globalAlpha = 1;
+    bukit(1150, 30, '#6b3f68', 3, true);
+    kotak(80, 1060, 920, 280, '#4b2c50'); poli([[50, 1070], [150, 990], [930, 990], [1030, 1070]], '#2f1c3c');
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 2; j++) kotak(125 + i * 98, 1100 + j * 108, 52, 70, (i + j) % 3 ? '#ffc870' : '#8a5a6a', 6);
+    kotak(-100, 1330, W + 200, 700, grad(1330, 1920, ['#8a5258', '#2b1a35']));
+    pokok(30, 1400, 1.6, '#261636'); pokok(1060, 1390, 1.4, '#261636');
+    orang(190, 1600, 520, 'perempuan', { t, beg: true }); orang(420, 1570, 490, 'lelaki', { t, kulit: '#8a543f' });
+    orang(650, 1575, 500, 'perempuan', { t, kulit: '#e0a883', lambai: true }); orang(885, 1605, 540, 'lelaki', { t, beg: true, kulit: '#d99a72', rim: -7 });
+  },
+  t => { /* 4: rutin di rumah */
+    ruang(t, true); tingkap(t, 560, 620, 430, 620, true);
+    for (let i = 0; i < 3; i++) { kotak(60, 780 + i * 200, 330, 20, '#6a3f4a'); const R = rng(20 + i); let x = 80; while (x < 340) { const w = 22 + R() * 26, h = 90 + R() * 70; kotak(x, 780 + i * 200 - h, w, h, ['#7d3f68', '#2f5a72', '#c4573f', '#2f5f52', '#d9a15f'][Math.floor(R() * 5)], 4); x += w + 6; } }
+    pendar(330, 1330, 560, '255,185,105', .7);
+    orang(590, 1760, 790, 'lelaki', { t, duduk: true, tanpaBayang: true, rim: -8 });
+    kotak(390, 1370, 400, 340, '#43243a', 60);
+    kotak(-100, 1600, W + 200, 40, '#a5634c'); kotak(-100, 1635, W + 200, 400, '#321a2a');
+    [[180, '#c4573f'], [180, '#2f5f52'], [180, '#d9a15f']].forEach((b, i) => kotak(800 + i * 8, 1565 - i * 34, b[0], 32, b[1], 5));
+    lampu(210, 1600, t);
+  },
+  t => { /* 5: sekeluarga memandang sekolah */
+    langit(t, { warna: ['#1f1b45', '#54356b', '#c2566e', '#ff9560', '#ffd98a'] });
+    pendar(540, 1090, 620, '255,200,120', .9); elips(540, 1120, 130, 130, '#fff0bd');
+    bukit(1180, 55, '#7e4670', 9, true); kotak(330, 1160, 420, 120, '#432a52'); poli([[310, 1165], [370, 1115], [710, 1115], [770, 1165]], '#2d1c40'); for (let i = 0; i < 7; i++) kotak(355 + i * 55, 1190, 26, 36, '#ffd27a');
+    kotak(538, 1030, 6, 90, '#2d1c40'); poli([[544, 1030], [596 + Math.sin(t * 3) * 4, 1045], [544, 1062]], '#e8b06a');
+    bukit(1310, 35, '#4a2b55', 14, true);
+    c.fillStyle = '#21132f'; c.beginPath(); c.moveTo(-100, 1680); c.quadraticCurveTo(540, 1470, W + 100, 1640); c.lineTo(W + 100, 2100); c.lineTo(-100, 2100); c.fill();
+    pokok(80, 1640, 1.7, '#1b0f28');
+    orang(345, 1650, 540, 'ibu', { t }); orang(560, 1625, 430, 'lelaki', { t, beg: true }); orang(770, 1645, 590, 'ayah', { t, rim: -7 });
+  }
+];
+
+const TAJUK = [
+  [['Belajar di SMK', '#fff6e6', 106], ['ok ke?', '#ffd27a', 168]],
+  [['POIN 1', '#ffd27a', 48], ['Balik rumah', '#fff6e6', 112], ['setiap hari', '#fff6e6', 112]],
+  [['POIN 2', '#ffd27a', 48], ['Pandai bergaul', '#fff6e6', 112], ['soft skill mahal', '#ffe9c4', 70]],
+  [['POIN 3', '#ffd27a', 48], ['Silibus sama,', '#fff6e6', 112], ['SPM sama', '#fff6e6', 112]],
+  [['SMK bukan', '#fff6e6', 116], ['plan B', '#ffd27a', 180]]
+];
+function teks(s, x, y, saiz, warna, fon = "800 Xpx 'Shippori Mincho B1'") {
+  c.font = fon.replace('X', saiz); c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.shadowColor = 'rgba(20,8,35,.85)'; c.shadowBlur = 24; c.shadowOffsetY = 5; c.fillStyle = warna; c.fillText(s, x, y);
+  c.shadowBlur = 6; c.fillText(s, x, y); c.shadowBlur = 0; c.shadowOffsetY = 0;
+}
+function pil(s, x, y, t, i) {
+  const yy = y + Math.sin(t * 1.6 + i * 2) * 7;
+  c.font = "700 46px 'Zen Maru Gothic'"; const w = c.measureText(s).width + 64;
+  pendar(x, yy, 150, '255,200,120', .35); kotak(x - w / 2, yy - 42, w, 84, 'rgba(33,19,47,.86)', 42);
+  c.strokeStyle = '#ffd27a'; c.lineWidth = 3; c.stroke(); teks(s, x, yy + 2, 46, '#fff6e6', "700 Xpx 'Zen Maru Gothic'");
+}
+
+let butir;
+function tekstur() {
+  butir = document.createElement('canvas'); butir.width = 540; butir.height = 960;
+  const g = butir.getContext('2d'), R = rng(77);
+  for (let i = 0; i < 2600; i++) { g.save(); g.translate(R() * 540, R() * 960); g.rotate(-.5 + R() * .4); g.fillStyle = R() > .5 ? 'rgba(255,235,210,.09)' : 'rgba(30,10,45,.10)'; g.beginPath(); g.ellipse(0, 0, 6 + R() * 26, 1.5 + R() * 4, 0, 0, TAU); g.fill(); g.restore(); }
+}
+
+const SCENE = {
+  dur: 118, kulit: 6, babak1: 18,
+  muat: () => Promise.all([document.fonts.load("800 100px 'Shippori Mincho B1'"), document.fonts.load("700 50px 'Zen Maru Gothic'")]),
+  frame(t) {
+    if (!butir) tekstur();
+    let i = 0; while (i < 4 && t >= BABAK[i + 1]) i++;
+    const a = t - BABAK[i], p = a / (BABAK[i + 1] - BABAK[i]);
+    c.save();
+    const z = 1.02 + .07 * E.s(clamp(p, 0, 1)) + .3 * (1 - E.out(seg(t, 0, 1.8)));
+    c.translate(W / 2 + nz(t * .25, 1) * 6, 1200 + nz(t * .25, 2) * 6); c.scale(z, z); c.translate(-W / 2, -1200);
+    BABAK_LUKIS[i](t);
+    c.restore();
+    c.globalCompositeOperation = 'soft-light'; c.drawImage(butir, 0, 0, W, H); c.globalCompositeOperation = 'source-over';
+    const v = c.createRadialGradient(W / 2, 1050, 500, W / 2, 1050, 1250); v.addColorStop(0, 'rgba(20,8,35,0)'); v.addColorStop(1, 'rgba(20,8,35,.6)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
+
+    if (t < 1.4) { c.fillStyle = `rgba(20,8,35,${.75 * (1 - E.out(seg(t, 0, 1.4)))})`; c.fillRect(0, 0, W, H); }
+    let y = 350;
+    TAJUK[i].forEach(([s, w, z2], k) => { c.globalAlpha = sstep(seg(a, k * .25, .5 + k * .25)) * .0 + clamp(.35 + a * 1.3 - k * .25, 0, 1); teks(s, W / 2 - 20, y + z2 / 2, z2, w); y += z2 * 1.18; });
+    c.globalAlpha = 1;
+    if (i === 3) ['Kawan', 'Rutin', 'Guru'].forEach((s, k) => pil(s, 240 + k * 280, 760 + (k === 1 ? 90 : 0), t, k));
+    if (i === 2) { pil('Universiti', 210, 790, t, 0); pil('Alam kerja', 810, 740, t, 1); }
+    if (i === 4 && a > 2) pil('Kongsi di komen ya!', W / 2 - 20, 760, t, 0);
+
+    teks('Happy Edukids', AMAN.kiri + 130, AMAN.atas + 26, 30, 'rgba(255,246,230,.88)', "700 Xpx 'Zen Maru Gothic'");
+
+    const tb = BABAK.slice(1, 5).find(b => Math.abs(t - b) < .45);
+    if (tb !== undefined) { const k = 1 - Math.abs(t - tb) / .45; c.fillStyle = `rgba(255,214,160,${E.io(k)})`; c.fillRect(0, 0, W, H); }
+  }
+};
