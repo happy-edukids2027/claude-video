@@ -5,7 +5,7 @@
 <style>
 #stage{background:#FFF6E9}
 #dunia{position:absolute;inset:0}
-.judul{position:absolute;left:70px;width:940px;top:200px;text-align:center;font:800 82px/1.12 'Plus Jakarta Sans',sans-serif;color:#12343B;opacity:0;letter-spacing:-.02em}
+.judul{position:absolute;left:70px;width:940px;top:275px;text-align:center;font:800 82px/1.12 'Plus Jakarta Sans',sans-serif;color:#12343B;opacity:0;letter-spacing:-.02em}
 .judul em{font-style:normal;color:#E8593C}
 </style>
 <!--@BODY-->
@@ -64,21 +64,12 @@ function sosokBangun(px, lantai, k, beg) {
     bulat(a - 25, b + 36, 26, '#4CAF50'); bulat(a + 22, b + 30, 20, C.gold); teks('beg', a, b + 112, 30, C.krim); }
 }
 
-/* Coach Mizie: watak kartun kecil, sentiasa di bucu kiri bawah */
-function coach(t, cakap) {
-  const cx = 160, cy = 1590 + Math.sin(t * 2.2) * 5, r = 92;
-  bulat(cx, cy, r + 9, C.putih); bulat(cx, cy, r, '#BFE6DF');
-  x.save(); x.beginPath(); x.arc(cx, cy, r, 0, TAU); x.clip();
-  kotak(cx - 66, cy + 38, 132, 90, 40, C.coral); garis([[cx, cy + 45], [cx, cy + 110]], 5, C.krim);
-  garis([[cx - 28, cy + 45], [cx, cy + 74], [cx + 28, cy + 45]], 4, C.ink); kotak(cx - 11, cy + 68, 22, 16, 6, C.gold);
-  bulat(cx, cy - 2, 50, C.kulit);
-  x.fillStyle = C.ink; x.beginPath(); x.arc(cx, cy - 16, 52, Math.PI, TAU); x.fill();
-  kotak(cx - 58, cy - 22, 116, 13, 6, C.teal); teks('CM', cx, cy - 43, 22, C.krim);
-  const kelip = (t % 3.4) < .12;
-  [-18, 18].forEach(d => kelip ? garis([[cx + d - 7, cy + 2], [cx + d + 7, cy + 2]], 4, C.ink) : bulat(cx + d, cy + 2, 6, C.ink));
-  x.fillStyle = '#7A2E22'; x.beginPath(); x.ellipse(cx, cy + 26, 17, cakap ? 4 + 9 * Math.abs(Math.sin(t * 11)) : 6, 0, 0, Math.PI); x.fill();
-  x.restore();
-  kotak(cx - 90, cy + 80, 180, 40, 20, C.ink); teks('Coach Mizie', cx, cy + 101, 23, C.krim);
+/* Coach Mizie: nama di bahagian atas sepanjang video */
+function namaCoach() {
+  const tulis = 'Coach Mizie - Personal Trainer';
+  x.font = `800 50px ${F}`; const w = x.measureText(tulis).width + 80;
+  kotak(540 - w / 2, 160, w, 92, 46, C.ink);
+  teks(tulis, 540, 208, 50, C.gold);
 }
 
 function latar(t, c1, c2) {
@@ -192,7 +183,7 @@ const KAPSYEN = ['Selepas 30-an, latih otot anda', 'Jisim, kekuatan & fungsi', '
 
 const SCENE = {
   dur: 120, kulit: 9,
-  sub: {gaya: 'pil', maks: 3, font: "800 48px 'Plus Jakarta Sans'", aksen: '#F5B42C', kunci: ['sarcopenia', 'otot'], y: .745},
+  sub: {gaya: 'pil', maks: 3, font: "800 48px 'Plus Jakarta Sans'", aksen: '#F5B42C', kunci: ['sarcopenia', 'otot'], y: .79},
   audio: {"vo": [{"src": "assets/audio/k00.mp3", "at": 0.5, "teks": "Pernah rasa tangga makin tinggi, atau beg barang runcit makin berat? Itu bukan sekadar \"penat biasa\". Selepas umur 30-an, badan kita mula kehilangan jisim otot secara perlahan kalau kita tak latih."}, {"src": "assets/audio/k01.mp3", "at": 15.6, "teks": "Keadaan ini dipanggil sarcopenia, iaitu kehilangan jisim otot, kekuatan, dan fungsi fizikal."}, {"src": "assets/audio/k02.mp3", "at": 23.9, "teks": "Kesannya bukan setakat nampak kurus atau lemah."}, {"src": "assets/audio/k03.mp3", "at": 28.6, "teks": "Risiko jatuh, patah tulang, dan hilang berdikari pun meningkat."}, {"src": "assets/audio/k04.mp3", "at": 35.8, "teks": "Di sinilah senaman kekuatan masuk sebagai penyelamat. Manfaatnya bukan untuk bodybuilder saja."}, {"src": "assets/audio/k05.mp3", "at": 45, "teks": "Satu, ia rangsang sintesis protein untuk kekalkan otot."}, {"src": "assets/audio/k06.mp3", "at": 55, "teks": "Dua, ia kuatkan tulang dan sendi."}, {"src": "assets/audio/k07.mp3", "at": 64, "teks": "Tiga, otot yang aktif bantu kawal gula darah dan metabolisme."}, {"src": "assets/audio/k08.mp3", "at": 75.8, "teks": "Nak cegah sarcopenia secara praktikal? Pegang 3 peraturan ni."}, {"src": "assets/audio/k09.mp3", "at": 82, "teks": "Pertama, buat latihan rintangan 2 hingga 3 kali seminggu."}, {"src": "assets/audio/k10.mp3", "at": 89.5, "teks": "Kedua, naikkan cabaran sikit demi sedikit, tambah ulangan atau beban."}, {"src": "assets/audio/k11.mp3", "at": 97, "teks": "Ketiga, cukupkan protein harian dan tidur berkualiti supaya otot sempat pulih."}, {"src": "assets/audio/k12.mp3", "at": 106, "teks": "Tak perlu tunggu masuk gim mahal."}, {"src": "assets/audio/k13.mp3", "at": 109.6, "teks": "Mulakan dengan 2 set chair squat hari ini."}, {"src": "assets/audio/k14.mp3", "at": 114, "teks": "Konsistensi kecil itulah yang lindungi masa depan anda."}], "sfx": [{"src": "assets/audio/sfx-whoosh.wav", "at": 14.65, "vol": 0.35}, {"src": "assets/audio/sfx-whoosh.wav", "at": 34.65, "vol": 0.35}, {"src": "assets/audio/sfx-whoosh.wav", "at": 74.65, "vol": 0.35}, {"src": "assets/audio/sfx-whoosh.wav", "at": 104.65, "vol": 0.35}, {"src": "assets/audio/sfx-pop.wav", "at": 28.55, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 29.8, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 30.85, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 45, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 55, "vol": 0.3}, {"src": "assets/audio/sfx-pop.wav", "at": 64, "vol": 0.3}, {"src": "assets/audio/sfx-thud.wav", "at": 82, "vol": 0.45}, {"src": "assets/audio/sfx-thud.wav", "at": 89.5, "vol": 0.45}, {"src": "assets/audio/sfx-thud.wav", "at": 97, "vol": 0.45}, {"src": "assets/audio/sfx-ding.wav", "at": 110.9, "vol": 0.3}], "music": {"src": "assets/audio/muzik.wav", "vol": 0.16}},
 
   build(tl) { BABAK.forEach((_, i) => { const el = $('#j' + (i + 1)); wIn(tl, el, WAKTU[i] + .25, {st: .06, b: 8, sy: 1.1}); if (i < 4) wOut(tl, el, WAKTU[i + 1] - .7); }); },
@@ -202,16 +193,16 @@ const SCENE = {
     x.setTransform(1, 0, 0, 1, 0, 0);
     /* kamera: tolak masuk perlahan setiap babak */
     const s = 1 + .035 * E.io(seg(u, 0, lama));
-    x.setTransform(s, 0, 0, s, W / 2 * (1 - s) + nz(t * .25, 1) * 4, 900 * (1 - s) + nz(t * .25, 2) * 3);
+    x.setTransform(s, 0, 0, s, W / 2 * (1 - s) + nz(t * .25, 1) * 4, 900 * (1 - s) + nz(t * .25, 2) * 3 + 75);
+    x.fillStyle = [C.krim, '#E7F4F1', '#FFF0DE', '#E7F4F1', '#FFF0DE'][i]; x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.fillRect(0, 0, W, H); x.restore();
     BABAK[i](u);
     x.setTransform(1, 0, 0, 1, 0, 0);
     /* kapsyen pendek */
     x.font = `800 34px ${F}`; const w = x.measureText(KAPSYEN[i]).width + 60;
-    kotak(540 - w / 2, 408 + 0, w, 58, 29, C.ink); teks(KAPSYEN[i], 540, 438, 34, C.krim);
-    const kata = SCENE.kata || [];
-    coach(t, kata.length ? kata.some(k => t >= k.t0 && t <= k.t1) : (t % 2.6) < 1.7);
+    kotak(540 - w / 2, 483, w, 58, 29, C.ink); teks(KAPSYEN[i], 540, 513, 34, C.krim);
     /* peralihan: sapuan warna antara babak */
     for (let n = 1; n < 5; n++) { const d = t - (WAKTU[n] - .35); if (d > 0 && d < .7) { const p = d / .7;
       x.fillStyle = n % 2 ? C.teal : C.coral; const y0 = p < .5 ? H * (1 - E.io(p * 2)) : 0, y1 = p < .5 ? H : H * (1 - E.io((p - .5) * 2)); x.fillRect(0, y0, W, y1 - y0); } }
+    namaCoach();
   }
 };
