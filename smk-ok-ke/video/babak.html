@@ -212,7 +212,7 @@ const SCENE = {
     const muncul = (s2, x, y2, t0, k) => { const m = E.back(seg(t, t0, t0 + .45)); if (m <= 0) return; c.save(); c.translate(x, y2); c.scale(m, m); c.translate(-x, -y2); pil(s2, x, y2, t, k); c.restore(); };
     if (i === 1) muncul('Emosi tenang', W / 2 - 20, 760, W2('tenang', 1, BABAK[1] + 15), 0);
     if (i === 2) { muncul('Universiti', 230, 760, W2('universiti', 1, BABAK[2] + 11), 0); muncul('Alam kerja', 790, 760, W2('alam', 1, BABAK[2] + 12), 1); }
-    if (i === 3) { muncul('Kawan', 240, 760, W2('kawan', 1, BABAK[3] + 7), 0); muncul('Rutin', 520, 850, W2('rutin', 1, BABAK[3] + 9), 1); muncul('Guru', 800, 760, W2('guru', 1, BABAK[3] + 11), 2); muncul('Keputusan cemerlang', W / 2 - 20, 960, W2('cemerlang', 1, BABAK[3] + 14), 0); }
+    if (i === 3) { muncul('Kawan', 240, 760, W2('kawan', 1, BABAK[3] + 7), 0); muncul('Rutin', 520, 760, W2('rutin', 1, BABAK[3] + 9), 1); muncul('Guru', 800, 760, W2('guru', 1, BABAK[3] + 11), 2); muncul('Keputusan cemerlang', W / 2 - 20, 870, W2('cemerlang', 1, BABAK[3] + 14), 0); }
     if (i === 4) muncul('Kongsi di komen ya!', W / 2 - 20, 760, W2('kongsi', 1, BABAK[4] + 14), 0);
 
     teks('Happy Edukids', AMAN.kiri + 130, AMAN.atas + 26, 30, 'rgba(255,246,230,.88)', "700 Xpx 'Zen Maru Gothic'");
