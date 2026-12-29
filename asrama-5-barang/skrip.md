@@ -1,5 +1,7 @@
 # Skrip — 5 Barang Kecil Wajib Ada Untuk Budak Asrama
 
+Suara: Hadi (J7ugyyiFOUHAEhlwZk7R) · model eleven_v4 · Bahasa Melayu · laluan: alat AI
+
 | # | Babak (yang kelihatan) | ±saat | Ayat VO |
 |---|---|---|---|
 | 1 | Hook: watak abang pegang mangga & jam, muka serius tapi mesra | 0–15 | Baju sekolah, cadar, baldi… semua tu memang mak ayah wajib ingat bila anak nak masuk asrama. Tapi tahu tak, ada lima barang kecil yang selalu orang terlepas pandang, tapi bila dah sampai dorm nanti, inilah barang yang paling menyelamatkan anak kita! |
