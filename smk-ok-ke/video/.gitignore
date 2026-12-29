@@ -4,3 +4,8 @@ index.html
 gsap.min.js
 lembaran.jpg
 assets/vendor/
+.bahagian*.mp4
+.senarai.txt
+.mix.m4a
+.video-sunyi.mp4
+__pycache__/

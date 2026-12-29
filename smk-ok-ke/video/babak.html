@@ -20,7 +20,7 @@ function pendar(x, y, r, rgb, a) { const g = c.createRadialGradient(x, y, 0, x, 
 function awan(x, y, s, warna, rim, sd) {
   const R = rng(sd), b = [];
   for (let i = 0; i < 16; i++) { const k = i / 15 - .5; b.push([x + k * 520 * s + (R() - .5) * 40 * s, y - (1 - Math.abs(k) * 1.8) * 55 * s * R(), (38 + R() * 62) * s * (1 - Math.abs(k) * .7)]); }
-  c.save(); c.filter = 'blur(3px)';
+  c.save(); c.globalAlpha = .92;
   b.forEach(q => elips(q[0], q[1] + 9 * s, q[2], q[2] * .72, rim));
   b.forEach(q => elips(q[0], q[1], q[2], q[2] * .68, warna));
   c.restore();
