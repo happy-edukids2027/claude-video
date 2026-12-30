@@ -361,9 +361,9 @@ const SCENE={
     lengan(c,[[330,180],[300,300],[195,268]],68,WARNA.bajuG);
     gelas(c,150,240);keping(c,bulatP(197,268,34,40),{isi:WARNA.kulit,tepi:7});
     huruf(c,'x',-390,-60,76,STABILO,-.15,ts,0);huruf(c,'?',40,-80,82,'#F8DCE2',.14,ts,2);huruf(c,'y',-430,120,62,'#B9DF9E',.1,ts,4);
-    [['Bukan anak',-640,KRIM,96],['tak pandai.',-515,KRIM,96],['Cuma ‘jantung’',-385,STABILO,96],['belum ditala.',-262,KRIM,88]].forEach(([s,y,isi,px],i)=>
+    [['Bukan anak',-640,KRIM,96],['tak pandai.',-515,KRIM,96],['Dia cuma belum kenal',-385,KRIM,80],['‘jantung’ matematik.',-262,STABILO,88]].forEach(([s,y,isi,px],i)=>
       jalur(c,s,0,y,px,{k:seg(ts,.3+i*.25,.7+i*.25),r:[-.022,.016,-.025,.018][i],benih:41+i,isi,maks:860,tampalPita:i===0}));
-    letak(c,420,-215,{k:seg(ts,1.5,1.9),r0:.3,benih:8},()=>jantung(c,420,-190,68*(1+.07*Math.max(0,Math.sin(ts*6)))));
+    letak(c,430,-135,{k:seg(ts,1.5,1.9),r0:.3,benih:8},()=>jantung(c,430,-120,68*(1+.07*Math.max(0,Math.sin(ts*6)))));
     jenama(c);
     c.setTransform(1,0,0,1,0,0);c.drawImage(VIN,0,0);
   }
