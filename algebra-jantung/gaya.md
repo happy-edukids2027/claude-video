@@ -1,8 +1,8 @@
-# Gaya: Kraf Kertas (varian Papan Kraf), 9:16
-- Palet: papan #C9A274 · krim #FBF3E4 · dakwat #3A2A1A · jingga #F26B2A · stabilo #F6C443 · merah #D2402B
-- Fon: Bagel Fat One (tajuk, sari kata) + Kalam 700 (tulisan tangan)
-- Watak: anak (baju jingga) dan ibu (tudung plum, baju teal), kertas potong
-- Sari kata: pil, kata kunci kuning, y .79
-- Tandatangan gerak: kepingan ditampal; jantung kertas berdenyut
+# Gaya: Papan Kapur (varian Papan Hijau Sekolah), 9:16
+- Palet: papan #1E2B26 · putih #F1EEE4 · kuning #F7D774 · merah jambu #F29AAE · biru #9CCFE8 · oren #F6A04D · hijau #8FD694
+- Fon: Cabin Sketch 700 (tajuk, label) + Kalam 700 (sari kata)
+- Watak: anak dan ibu dilukis dengan kapur
+- Sari kata: pil, kata kunci kuning, y .855
+- Tandatangan gerak: strok dilukis berperingkat; garis nadi dan jantung
 - Jenama "Happy Edukids" kecil, atas kiri, sepanjang video
-- Bunyi: kesan kertas disintesis dengan kod; ElevenLabs suara sahaja; tiada muzik
+- Bunyi: kesan kapur disintesis dengan kod; ElevenLabs suara sahaja; tiada muzik
