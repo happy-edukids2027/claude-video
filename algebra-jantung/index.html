@@ -20,6 +20,13 @@
 .babak{display:none}
 #j1{position:absolute;left:0;top:0}
 .l{position:absolute;transform:translate(-50%,-50%);font:900 40px/1.1 Overpass,sans-serif;color:#fff;background:#1d2f37;padding:14px 20px 11px;border-radius:10px;white-space:nowrap;text-align:center}
+#cta{position:absolute;inset:0;display:none;overflow:hidden;background:radial-gradient(circle at 50% 45%,#c3202a,#7a0c14 60%,#4a050b)}
+#cta .kil{position:absolute;left:-660px;top:-300px;width:2400px;height:2400px;background:repeating-conic-gradient(rgba(255,255,255,.055) 0 8deg,transparent 8deg 20deg)}
+#cta .ct1{position:absolute;left:0;width:1080px;top:285px;text-align:center;font:900 78px/1.08 Overpass,sans-serif;color:#ffd233;text-shadow:0 5px 0 rgba(0,0,0,.35)}
+#cta .gb{position:absolute;left:150px;top:490px;width:780px;height:780px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 8px #fff}
+#cta img{width:100%;height:100%;display:block}
+#cta i{position:absolute;top:-100px;width:110px;height:1000px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+#cta .btn{position:absolute;left:540px;top:1325px;white-space:nowrap;font:900 46px/1 Overpass,sans-serif;color:#4a050b;background:#ffd233;padding:30px 44px 24px;border-radius:60px;box-shadow:0 10px 0 #b98a00}
 </style>
 <style>
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -376,7 +383,16 @@ const KK=[[0,   [0,3.55,0],          1.0],
 function kamBabak(t){let i=0;while(i<KK.length-2&&t>KK[i+1][0])i++;const a=KK[i],b=KK[i+1],k=E.io(seg(t,a[0],b[0]));
   const T=new THREE.Vector3(...a[1]).lerp(new THREE.Vector3(...b[1]),k),az=(46-t*.35)*DEG,el=30*DEG,d=30;
   cam.position.set(T.x+d*Math.cos(el)*Math.sin(az),T.y+d*Math.sin(el),T.z+d*Math.cos(el)*Math.cos(az));cam.lookAt(T);cam.zoom=lerp(a[2],b[2],k);cam.updateProjectionMatrix();cam.updateMatrixWorld();}
-const MULA=[0,17.4,35.6,54.1,69.9,81];
+const MULA=[0,17.4,35.6,54.1,69.9,79.6,90];
+const PAS=[[35.8, 35.8], [36.08, 36.08], [36.64, 36.64], [36.88, 36.89], [37.08, 37.08], [37.32, 37.32], [37.72, 37.8], [37.92, 38.0], [38.84, 39.24], [39.08, 39.53], [39.4, 39.8], [39.88, 40.28], [40.2, 40.6], [40.6, 41.0], [40.84, 41.32], [41.32, 41.72], [41.6, 42.0], [41.88, 42.28], [42.52, 42.92], [42.92, 43.32], [43.24, 43.72], [44.2, 44.76], [44.44, 45.0], [44.84, 45.4], [45.0, 45.52], [45.75, 46.23], [46.04, 46.52], [46.88, 47.36], [47.4, 47.88], [48.36, 49.0], [48.68, 49.32], [48.92, 49.52], [49.44, 49.88], [49.76, 50.32], [49.88, 50.44], [50.2, 50.76], [51.04, 51.6], [51.28, 51.84], [51.72, 52.28], [51.96, 52.6], [52.32, 53.05], [53.0, 53.72]];   // masa video -> masa animasi (ayat babak 3 dipendekkan)
+function peta(t){if(t<=35.8)return t;const z=PAS[PAS.length-1];if(t>=z[0])return t+0.72;let i=0;while(t>PAS[i+1][0])i++;const a=PAS[i],b=PAS[i+1];return a[1]+(b[1]-a[1])*(t-a[0])/(b[0]-a[0]);}
+const CTA=document.createElement('div');CTA.id='cta';CTA.innerHTML='<div class="kil"></div><div class="ct1">Jom tambah<br>kefahaman anak!</div><div class="gb"><img src="assets/gambar/buku-algebra.jpg"><i></i></div><div class="btn">Dapatkan buku Kuasai Algebra</div>';
+$('#stage').insertBefore(CTA,$('#jenama'));
+function anim6(t){const u=t-MULA[5],k=E.out(seg(u,.05,.7)),img=CTA.querySelector('.gb'),j=CTA.querySelector('.ct1'),b=CTA.querySelector('.btn'),g=CTA.querySelector('i');
+  j.style.opacity=E.out(seg(u,.1,.5));j.style.transform=`translateY(${(1-E.out(seg(u,.1,.6)))*-60}px)`;
+  img.style.transform=`translateY(${(1-k)*900+Math.sin(u*1.8)*8}px) rotate(${(1-k)*9+Math.sin(u*1.1)*.5}deg) scale(${1+.035*seg(u,.7,7)})`;
+  g.style.left=(-300+1500*((u*.45)%1))+'px';const m=E.out(seg(u,1.1,1.6));b.style.opacity=m;b.style.transform=`translateX(-50%) scale(${(.7+.3*m)*(1+.045*Math.pow(Math.max(0,Math.sin(u*4.2)),4))})`;
+  CTA.querySelector('.kil').style.transform=`rotate(${u*7}deg)`;}
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),Pv=(u,y,v=0)=>{const p=P(u,y,v);return[p.x,p.y,p.z];};
 //          saat  sasaran          zum
 const KAM=[null,
@@ -457,22 +473,22 @@ function anim5(t){
   HATI5.scale.setScalar(.9*(1+.18*Math.pow(Math.max(0,Math.sin(t*5.5)),6))*(1+.25*E.io(seg(t,74.1,77))));
   ANAK5.p.scale.setScalar(1.15+.15*E.io(seg(t,76,78.5)));ANAK5.kp.rotation.z=Math.sin(t*2)*.05;
   cip('e0','Mula dari Tingkatan 1','#2b4a8c',antara(t,71.8,73.8),540,1400,48);cip('e1','Akar kuat → keyakinan tumbuh','#1f7a3d',antara(t,74.2,78.6),540,1400,44);
-  cip('e2','Jaga jantung matematik anak ♥','#c23b2a',muncul(t,79.0),540,1400,44);
+  cip('e2','Jaga jantung matematik anak ♥','#c23b2a',muncul(t,78.6),540,1400,44);
 }];
-const SCENE={dur:81,kulit:3,babak1:17.4,
+const SCENE={dur:86,kulit:3,babak1:17.4,
   sub:{gaya:'pil',font:"900 56px Overpass",aksen:'#ffd166',kunci:['huruf','algebra','jantungnya','lemah','negatif','berat','makna','sebelas','konsisten','keyakinan'],y:.80,maks:4},
-  audio:{vo:[{src:'assets/audio/vo1.mp3',at:0.4,teks:"Bila anak melangkah ke Tingkatan Satu, ramai mak ayah mula risau bila tengok buku latihan dah penuh huruf. Kita mudah rasa bimbang kalau anak tertinggal. Padahal, selalunya bukan anak tak pandai, tapi dia belum nampak peranan sebenar algebra."},{src:'assets/audio/vo2.mp3',at:17.6,teks:"Dalam matematik sekolah menengah, algebra ialah jantungnya. Kalau jantung lemah, anggota lain pun penat. Begitu juga bila anak keliru sebutan serupa, tanda negatif, atau pindah sebelah. Nanti bab graf, geometri, bahkan subjek kiraan lain pun rasa berat."},{src:'assets/audio/vo3.mp3',at:35.8,teks:"Di rumah, kita tak perlu ajar macam cikgu besar. Cuba tukar soalan dua x tambah tiga sama dengan sebelas jadi cerita harian. Dua paket yang sama, tambah tiga, jumlahnya sebelas. Bila anak faham makna di sebalik simbol, rasa takut tu turun mendadak."},{src:'assets/audio/vo4.mp3',at:54.3,teks:"Tahun pertama ni bukan soal kejar habis semua buku rujukan. Cukup lima belas minit yang konsisten. Latih kenal sebutan, jaga tanda positif negatif, dan biasakan semak jawapan sendiri. Konsisten kecil mengalahkan maraton last minute."},{src:'assets/audio/vo5.mp3',at:70.1,teks:"Jaga jantung matematik anak dari awal Tingkatan Satu. Bila akarnya kuat, keyakinan dia akan ikut tumbuh sampai ke menengah atas."}],
-    sfx:[{src:'assets/audio/sfx-whoosh.mp3',at:4.25,vol:0.35},{src:'assets/audio/sfx-pop.mp3',at:5.7,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:6.05,vol:0.2},{src:'assets/audio/sfx-whoosh.mp3',at:7.0,vol:0.3},{src:'assets/audio/sfx-whoosh.mp3',at:10.0,vol:0.3},{src:'assets/audio/sfx-jantung.mp3',at:13.0,vol:0.5},{src:'assets/audio/sfx-jantung.mp3',at:16.45,vol:0.5},{src:'assets/audio/sfx-whoosh.mp3',at:17.15,vol:0.4},{src:'assets/audio/sfx-pop.mp3',at:19.6,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:20.1,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:20.6,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:21.1,vol:0.25},{src:'assets/audio/sfx-jantung.mp3',at:21.8,vol:0.45},{src:'assets/audio/sfx-pop.mp3',at:26.75,vol:0.2},{src:'assets/audio/sfx-pop.mp3',at:28.05,vol:0.2},{src:'assets/audio/sfx-pop.mp3',at:28.95,vol:0.2},{src:'assets/audio/sfx-whoosh.mp3',at:35.35,vol:0.4},{src:'assets/audio/sfx-whoosh.mp3',at:39.0,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:44.85,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:45.25,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:46.3,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:47.4,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:47.8,vol:0.25},{src:'assets/audio/sfx-chime.mp3',at:49.0,vol:0.25},{src:'assets/audio/sfx-whoosh.mp3',at:53.85,vol:0.4},{src:'assets/audio/sfx-chime.mp3',at:58.3,vol:0.2},{src:'assets/audio/sfx-pop.mp3',at:60.5,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:62.1,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:64.2,vol:0.3},{src:'assets/audio/sfx-whoosh.mp3',at:69.65,vol:0.4},{src:'assets/audio/sfx-jantung.mp3',at:70.2,vol:0.45},{src:'assets/audio/sfx-chime.mp3',at:74.1,vol:0.3},{src:'assets/audio/sfx-chime.mp3',at:79.0,vol:0.3}],music:null},
-  muat(){return document.fonts.load("900 80px Overpass").then(()=>Promise.all(BUKU.map(i=>i.decode().then(()=>{}))));},
-  frame(t){let n=0;while(n<4&&t>=MULA[n+1])n++;
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:0.4,teks:"Bila anak melangkah ke Tingkatan Satu, ramai mak ayah mula risau bila tengok buku latihan dah penuh huruf. Kita mudah rasa bimbang kalau anak tertinggal. Padahal, selalunya bukan anak tak pandai, tapi dia belum nampak peranan sebenar algebra."},{src:'assets/audio/vo2.mp3',at:17.6,teks:"Dalam matematik sekolah menengah, algebra ialah jantungnya. Kalau jantung lemah, anggota lain pun penat. Begitu juga bila anak keliru sebutan serupa, tanda negatif, atau pindah sebelah. Nanti bab graf, geometri, bahkan subjek kiraan lain pun rasa berat."},{src:'assets/audio/vo3.mp3',at:35.8,teks:"Di rumah, kita tak perlu ajar macam cikgu. Cuba tukar soalan dua x tambah tiga sama dengan sebelas jadi cerita harian. Dua paket yang sama, tambah tiga, jumlahnya sebelas. Bila anak faham makna di sebalik simbol, rasa takut tu turun mendadak."},{src:'assets/audio/vo4.mp3',at:53.58,teks:"Tahun pertama ni bukan soal kejar habis semua buku rujukan. Cukup lima belas minit yang konsisten. Latih kenal sebutan, jaga tanda positif negatif, dan biasakan semak jawapan sendiri. Konsisten kecil mengalahkan maraton last minute."},{src:'assets/audio/vo5.mp3',at:69.38,teks:"Jaga jantung matematik anak dari awal Tingkatan Satu. Bila akarnya kuat, keyakinan dia akan ikut tumbuh sampai ke menengah atas."},{src:'assets/audio/vo6.mp3',at:79.18,teks:"Jom dapatkan buku Kuasai Algebra ni, untuk tambah kefahaman anak."}],
+    sfx:[{src:'assets/audio/sfx-whoosh.mp3',at:4.25,vol:0.35},{src:'assets/audio/sfx-pop.mp3',at:5.7,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:6.05,vol:0.2},{src:'assets/audio/sfx-whoosh.mp3',at:7.0,vol:0.3},{src:'assets/audio/sfx-whoosh.mp3',at:10.0,vol:0.3},{src:'assets/audio/sfx-jantung.mp3',at:13.0,vol:0.5},{src:'assets/audio/sfx-jantung.mp3',at:16.45,vol:0.5},{src:'assets/audio/sfx-whoosh.mp3',at:17.15,vol:0.4},{src:'assets/audio/sfx-pop.mp3',at:19.6,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:20.1,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:20.6,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:21.1,vol:0.25},{src:'assets/audio/sfx-jantung.mp3',at:21.8,vol:0.45},{src:'assets/audio/sfx-pop.mp3',at:26.75,vol:0.2},{src:'assets/audio/sfx-pop.mp3',at:28.05,vol:0.2},{src:'assets/audio/sfx-pop.mp3',at:28.95,vol:0.2},{src:'assets/audio/sfx-whoosh.mp3',at:35.35,vol:0.4},{src:'assets/audio/sfx-whoosh.mp3',at:38.66,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:44.29,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:44.69,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:45.82,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:46.92,vol:0.25},{src:'assets/audio/sfx-pop.mp3',at:47.32,vol:0.25},{src:'assets/audio/sfx-chime.mp3',at:48.36,vol:0.25},{src:'assets/audio/sfx-whoosh.mp3',at:53.13,vol:0.4},{src:'assets/audio/sfx-chime.mp3',at:57.58,vol:0.2},{src:'assets/audio/sfx-pop.mp3',at:59.78,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:61.38,vol:0.3},{src:'assets/audio/sfx-pop.mp3',at:63.48,vol:0.3},{src:'assets/audio/sfx-whoosh.mp3',at:68.93,vol:0.4},{src:'assets/audio/sfx-jantung.mp3',at:69.48,vol:0.45},{src:'assets/audio/sfx-chime.mp3',at:73.38,vol:0.3},{src:'assets/audio/sfx-chime.mp3',at:78.28,vol:0.3},{src:'assets/audio/sfx-whoosh.mp3',at:78.63,vol:0.4},{src:'assets/audio/sfx-pop.mp3',at:79.38,vol:0.3},{src:'assets/audio/sfx-chime.mp3',at:83.58,vol:0.3}],music:null},
+  muat(){return document.fonts.load("900 80px Overpass").then(()=>Promise.all([...BUKU,CTA.querySelector('img')].map(i=>i.decode().then(()=>{}))));},
+  frame(tv){const t=peta(tv);let n=0;while(n<5&&t>=MULA[n+1])n++;CTA.style.display=n===5?'block':'none';
     G.forEach((g,i)=>g.visible=i===n);for(let i=0;i<5;i++){const e=$('#j'+(i+1));e.style.display=i===n?'block':'none';
       if(i){const k=muncul(t,MULA[i]+.1,MULA[i]+.55);e.style.opacity=k;e.style.transform=`translateY(${40*(1-k)}px)`;}}
     Object.values(CIP).forEach(e=>e.style.display='none');
-    if(n===0)kamBabak(t);else kamera(KAM[n],t);
-    A[n+1](t);
+    if(n===0)kamBabak(t);else if(n<5)kamera(KAM[n],t);
+    if(n<5)A[n+1](t);else anim6(t);
     // peralihan: dunia meluncur keluar ke kiri, babak baharu masuk dari kanan
-    let dx=0;for(let i=1;i<5;i++){const d=t-MULA[i];if(d>-.25&&d<0)dx=-W*E.io(1+d/.25);else if(d>=0&&d<.3)dx=W*(1-E.out(d/.3));}
-    $('#dunia').style.transform=`translateX(${dx}px)`;if(Math.abs(dx)>40)Object.values(CIP).forEach(e=>e.style.display='none');
+    let dx=0;for(let i=1;i<6;i++){const d=t-MULA[i];if(d>-.25&&d<0)dx=-W*E.io(1+d/.25);else if(d>=0&&d<.3)dx=W*(1-E.out(d/.3));}
+    $('#dunia').style.transform=`translateX(${dx}px)`;CTA.style.transform=`translateX(${dx}px)`;if(Math.abs(dx)>40)Object.values(CIP).forEach(e=>e.style.display='none');
     R.render(S,cam);}
 };
 </script>
