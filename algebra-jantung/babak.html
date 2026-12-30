@@ -10,6 +10,7 @@
 #jenama{position:absolute;left:70px;top:200px;font:700 32px/1 'Overpass Mono',monospace;color:#1d2f37;background:rgba(255,255,255,.75);padding:12px 18px 10px;border-radius:8px}
 #jenama b{display:inline-block;width:16px;height:16px;border-radius:50%;background:#f26b2a;margin-right:12px}
 .babak{display:none}
+#j1{position:absolute;left:0;top:0}
 .l{position:absolute;transform:translate(-50%,-50%);font:900 40px/1.1 Overpass,sans-serif;color:#fff;background:#1d2f37;padding:14px 20px 11px;border-radius:10px;white-space:nowrap;text-align:center}
 </style>
 <!--@BODY-->
@@ -87,8 +88,8 @@ function patung(g,{baju,x,z,tinggi,tudung,risau}){const p=new THREE.Group();p.po
   if(tudung){bola(.47,tudung,0,.02,-.06,kp);sil(.3,.55,tudung,0,-.34,-.05,kp,.55);}
   bola(.38,'#edb98a',0,0,tudung?.12:0,kp);
   if(!tudung){const r=add(new THREE.SphereGeometry(.41,32,16,0,Math.PI*2,0,Math.PI*.46),m('#35241c'),0,.03,-.02,kp);r.rotation.x=-.28;}
-  const dz=tudung?.48:.37;for(const s of[-1,1]){bola(.045,'#2a1c14',s*.14,.01,dz,kp);const a=box(.16,.035,.04,'#2a1c14',s*.14,.13,dz-.015,kp);a.rotation.z=risau?-s*.35:s*.05;}
-  const mu=add(new THREE.TorusGeometry(.08,.017,8,20,Math.PI),m('#7a2f28'),0,risau?-.18:-.11,dz-.025,kp);if(!risau)mu.rotation.z=Math.PI;
+  const dz=tudung?.48:.37;for(const s of[-1,1]){bola(.045,'#2a1c14',s*.14,.01,dz,kp);const a=box(.16,.035,.04,'#2a1c14',s*.14,.13,dz-.015,kp);a.rotation.z=risau?-s*.35:s*.05;kp.userData[s]=a;}
+  const mu=add(new THREE.TorusGeometry(.08,.017,8,20,Math.PI),m('#7a2f28'),0,risau?-.18:-.11,dz-.025,kp);if(!risau)mu.rotation.z=Math.PI;kp.userData.mulut=mu;kp.userData.dz=dz;
   return {p,kp};}
 function lengan(a,b,c,r=.1){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),o=sil(r,d.length(),c,0,0,0);
   o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());bola(r,c,...a);bola(r*1.15,'#edb98a',...b);return o;}
@@ -193,13 +194,46 @@ const tinggi=19.2,asp=W/H,cam=new THREE.OrthographicCamera(-tinggi*asp/2,tinggi*
 const PANDANG=[[1,3.55],[1.27,3.1],[1.34,3.3],[1.36,2.3],[1.5,3.0]];
 function kam(t){const[zm,ty]=PANDANG[Math.min(4,Math.floor(t/8))];const az=(45-(t%8)*.25)*Math.PI/180,el=30*Math.PI/180,T=new THREE.Vector3(0,ty,0),d=30;
   cam.position.set(T.x+d*Math.cos(el)*Math.sin(az),T.y+d*Math.sin(el),T.z+d*Math.cos(el)*Math.cos(az));cam.lookAt(T);cam.zoom=zm*(1+.004*(t%8));cam.updateProjectionMatrix();cam.updateMatrixWorld();}
-let kini=-1;
-const SCENE={dur:40,kulit:3,babak1:4,kata:[],audio:{vo:[],sfx:[],music:null},
-  muat(){return document.fonts.load("900 80px Overpass").then(()=>Promise.all(BUKU.map(i=>i.decode().then(()=>{}))));},
-  frame(t){const n=Math.min(4,Math.floor(t/8));kam(t);G.forEach((g,i)=>g.visible=i===n);
-    for(let i=0;i<5;i++)document.getElementById('j'+(i+1)).style.display=i===n?'block':'none';
-    if(n!==kini){kini=n;document.getElementById('label').innerHTML=LABEL[n].map(([s,,,,w])=>`<div class="l"${w?` style="background:${w}"`:''}>${s}</div>`).join('');}
-    const el=document.getElementById('label').children;LABEL[n].forEach(([,u,y,v],i)=>{const p=P(u,y,v).project(cam);el[i].style.left=(p.x+1)/2*W+'px';el[i].style.top=(1-p.y)/2*H+'px';});
-    if(n===0){k1.position.y=3.05+Math.sin(t*1.6)*.1;k2.position.y=2.1+Math.sin(t*1.3+2)*.09;k3.position.y=3.75+Math.sin(t*1.8+4)*.1;jantung.scale.setScalar(1+.09*Math.max(0,Math.sin(t*5.5)));}
+// ---- babak 1: digerakkan ikut suara (masa skrin = masa suara + 0.4) ----
+const HURUF=['x','y','a','b','+','='].map((h,i)=>{const o=kiub(h,['#f6c443','#8cc06e','#a9dcf5','#f7a1b5','#f28a3c','#cbb6f0'][i],0,0,0,.26);G[0].add(o);return o;});
+const DEG=Math.PI/180;
+//        saat  sasaran (x,y,z)      zum
+const KK=[[0,   [0,3.55,0],          1.0],
+          [4.2, [0,3.45,0],          1.05],
+          [5.4, [-.3,1.7,.2],        2.5],
+          [6.9, [-.25,1.75,.2],      2.6],
+          [7.9, [1.55,2.3,.1],       2.15],
+          [9.8, [1.5,2.35,.1],       2.25],
+          [10.8,[-.6,2.15,-.7],      2.5],
+          [12.8,[-.6,2.2,-.7],       2.65],
+          [14.0,[.35,3.0,-.9],       1.45],
+          [17.6,[.45,3.1,-1.0],      1.55]];
+function kamBabak(t){let i=0;while(i<KK.length-2&&t>KK[i+1][0])i++;const a=KK[i],b=KK[i+1],k=E.io(seg(t,a[0],b[0]));
+  const T=new THREE.Vector3(...a[1]).lerp(new THREE.Vector3(...b[1]),k),az=(46-t*.35)*DEG,el=30*DEG,d=30;
+  cam.position.set(T.x+d*Math.cos(el)*Math.sin(az),T.y+d*Math.sin(el),T.z+d*Math.cos(el)*Math.cos(az));cam.lookAt(T);cam.zoom=lerp(a[2],b[2],k);cam.updateProjectionMatrix();cam.updateMatrixWorld();}
+const SCENE={dur:17.6,kulit:3,babak1:17.6,
+  sub:{gaya:'pil',font:"900 56px Overpass",aksen:'#ffd166',kunci:['huruf','risau','tertinggal','algebra','pandai'],y:.80,maks:4},
+  audio:{vo:[{src:'assets/audio/vo1.mp3',at:.4,teks:'Bila anak melangkah ke Tingkatan Satu, ramai mak ayah mula risau bila tengok buku latihan dah penuh huruf. Kita mudah rasa bimbang kalau anak tertinggal. Padahal, selalunya bukan anak tak pandai, tapi dia belum nampak peranan sebenar algebra.'}],
+    sfx:[{src:'assets/audio/sfx-whoosh.mp3',at:4.25,vol:.35},{src:'assets/audio/sfx-pop.mp3',at:5.7,vol:.25},{src:'assets/audio/sfx-pop.mp3',at:6.05,vol:.2},
+      {src:'assets/audio/sfx-whoosh.mp3',at:7.0,vol:.3},{src:'assets/audio/sfx-whoosh.mp3',at:10.0,vol:.3},{src:'assets/audio/sfx-jantung.mp3',at:13.0,vol:.5},
+      {src:'assets/audio/sfx-jantung.mp3',at:16.45,vol:.55},{src:'assets/audio/sfx-chime.mp3',at:16.55,vol:.3}],music:null},
+  muat(){return document.fonts.load("900 80px Overpass");},
+  frame(t){kamBabak(t);G.forEach((g,i)=>g.visible=i===0);
+    const j=document.getElementById('j1');j.style.display='block';const h=E.io(seg(t,4.2,4.9));j.style.opacity=1-h;j.style.transform=`translateY(${-60*h}px)`;
+    // blok terapung masuk dari atas, kemudian x terbang ke jantung pada "algebra"
+    const fly=E.io(seg(t,15.4,16.4)),J=jantung.position;
+    k1.position.set(lerp(-2.35,J.x-.2,fly),lerp(3.05+Math.sin(t*1.6)*.1,J.y,fly),lerp(.2,J.z+.3,fly));k1.visible=fly<.98;k1.rotation.y=.35+t*.4;
+    k2.position.y=2.1+Math.sin(t*1.3+2)*.09;k3.position.y=3.75+Math.sin(t*1.8+4)*.1;k3.rotation.y=.35+t*.5;
+    HURUF.forEach((o,i)=>{const k=seg(t,5.6+i*.13,6.3+i*.13),out=seg(t,7.6,8.0),a=i/6*Math.PI*2+t*.6;o.visible=k>0&&out<1;o.scale.setScalar(Math.max(.01,E.out(k)*(1-out)));
+      o.position.set(-.25+Math.cos(a)*.85*E.out(k),1.45+E.out(k)*(.55+(i%3)*.18),.4+Math.sin(a)*.45*E.out(k));o.rotation.set(.2,a,.15);});
+    // muka anak: risau -> lega pada "bukan anak tak pandai"
+    const u=anak.kp.userData,lega=E.io(seg(t,11.6,12.4));u[-1].rotation.z=lerp(.35,-.05,lega);u[1].rotation.z=lerp(-.35,.05,lega);
+    u.mulut.rotation.z=lega>.5?Math.PI:0;u.mulut.position.y=lerp(-.18,-.11,lega);
+    anak.kp.rotation.z=lerp(.14,0,lega)+Math.sin(t*1.7)*.02;ibu.kp.rotation.z=Math.sin(t*2.2)*.03-.1*E.io(seg(t,7.4,8.4))*(1-E.io(seg(t,9.6,10.4)));
+    const d1=Math.max(0,1-Math.abs(t-13.15)*5),d2=Math.max(0,1-Math.abs(t-16.6)*4),g=E.io(seg(t,13,14));
+    jantung.scale.setScalar(1+.35*g+.08*Math.max(0,Math.sin(t*5.5))+.25*(d1+d2));
+    // cip label
+    const L=document.getElementById('label');if(!L.children.length)L.innerHTML='<div class="l" style="background:#1f7a3d">✓ Bukan tak pandai</div><div class="l" style="background:#c23b2a">ALGEBRA = jantung</div>';
+    [[seg(t,11.7,12.1)*(1-seg(t,13,13.3)),new THREE.Vector3(540,520)],[seg(t,16.4,16.7),new THREE.Vector3(540,430)]].forEach(([o,p],i)=>{const e=L.children[i];e.style.opacity=o;e.style.left=p.x+'px';e.style.top=p.y+'px';e.style.transform=`translate(-50%,-50%) scale(${.8+.2*E.out(o)})`;});
     R.render(S,cam);}
 };
