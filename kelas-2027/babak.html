@@ -66,7 +66,97 @@ function scene1(t){
   const k=E.back(seg(t,.45,.9));if(k>0){X.save();X.translate(540,575);X.scale(k,k);X.font="800 42px 'Plus Jakarta Sans'";const s='Sebelum Masuk Kelas 2027',w=X.measureText(s).width+66;bayang(1,30,0,12,.5);kotak(-w/2,-40,w,80,'rgba(58,26,10,.88)',40);bayang(0);X.fillStyle='#FFF3DC';X.textAlign='center';X.textBaseline='middle';X.fillText(s,0,3);X.restore();}
   X.font="800 28px 'Plus Jakarta Sans'";X.textAlign='center';X.textBaseline='middle';const w=X.measureText('Happy Edukids').width+40;kotak(540-w/2,166,w,46,'rgba(255,243,220,.92)',23);X.fillStyle='#4A2410';X.fillText('Happy Edukids',540,191);
 }
-const SCENE={dur:8,babak1:8,sub:{gaya:'mati'},audio:{vo:[],sfx:[],music:null},
-  muat(){return Promise.all(["40px Caprasimo","800 40px 'Plus Jakarta Sans'"].map(f=>document.fonts.load(f)));},
-  frame(t){X.setTransform(1,0,0,1,0,0);scene1(t);}};
+
+/* == tambahan untuk babak 2-7 == */
+const F="'Plus Jakarta Sans'";
+function jenama(){X.font=`800 28px ${F}`;X.textAlign='center';X.textBaseline='middle';const w=X.measureText('Happy Edukids').width+40;kotak(540-w/2,166,w,46,'rgba(255,243,220,.92)',23);X.fillStyle='#4A2410';X.fillText('Happy Edukids',540,191);}
+function txt(s,x,y,uk,w='#3A1C0C',r='center',disp=false){X.font=disp?`${uk}px Caprasimo`:`800 ${uk}px ${F}`;X.textAlign=r;X.textBaseline='middle';X.fillStyle=w;X.fillText(s,x,y);}
+function pil(s,x,y,t,t0,uk=38,bg='rgba(58,26,10,.9)',fg='#FFF3DC'){const k=E.back(seg(t,t0,t0+.4));if(k<=0)return;X.save();X.translate(x,y);X.scale(k,k);X.font=`800 ${uk}px ${F}`;const w=X.measureText(s).width+uk*1.5;bayang(1,26,0,12,.5);kotak(-w/2,-uk,w,uk*2,bg,uk);bayang(0);txt(s,0,2,uk,fg);X.restore();}
+function tunjuk(px,py,x,y,s,t,t0){const k=seg(t,t0,t0+.4);if(k<=0)return;X.strokeStyle='#FFF3DC';X.lineWidth=5;bayang(1,10,0,4,.6);X.beginPath();X.moveTo(px,py);X.lineTo(lerp(px,x,E.out(k)),lerp(py,y,E.out(k)));X.stroke();X.fillStyle='#FFF3DC';X.beginPath();X.arc(px,py,10,0,TAU);X.fill();bayang(0);pil(s,x,y,t,t0+.2,34);}
+function lencana(n,t){const k=E.back(seg(t,.3,.75));if(k<=0)return;X.save();X.translate(150,635);X.scale(k,k);bayang(1,30,-8,16,.55);X.beginPath();X.arc(0,0,76,0,TAU);X.fillStyle=lg(-60,-60,60,60,'#FFE09A','#F2A93C');X.fill();bayang(0);txt(''+n,0,6,92,'#4A2410','center',true);X.restore();}
+function lembar(x,y,w,h,r,warna='#FFF6E4'){di(x,y,r,()=>{bayang(1,30,-14,20,.5);kotak(-w/2,-h/2,w,h,lg(-w/2,-h/2,w/2,h/2,warna,'#E8D3AE'),10);bayang(0);});}
+function cahaya(t){X.save();X.globalCompositeOperation='screen';for(let i=0;i<50;i++){const x=(hash(i)*W+t*14*(1+hash(i+5)))%W,y=hash(i+9)*1300+Math.sin(t*.7+i)*24;X.fillStyle=`rgba(255,224,170,${.1+hash(i+3)*.4})`;X.beginPath();X.arc(x,y,1.5+hash(i+7)*4,0,TAU);X.fill();}X.restore();}
+function vin(){X.fillStyle=rg(540,880,1250,'rgba(30,8,0,0)','rgba(30,8,0,0)','rgba(30,8,0,.6)');X.fillRect(0,0,W,H);}
+function tajuk2(a,b,t,ua=128,ub=128){teks(a,320,ua,'#FFF3DC',t,.05);teks(b,465,ub,'#FFCB6E',t,.2);}
+function latar(t){dinding(t);daunKabur(1100,180,320,-2.3,t);mejaKayu();}
+function gelas(x,y){bayang(1,30,-16,22,.55);kotak(x-72,y-180,144,180,lg(x-72,0,x+72,0,'#5A8F8A','#1F4A4C'),26);bayang(0);X.fillStyle='rgba(255,255,255,.22)';X.fillRect(x-48,y-160,16,135);}
+function zum(t,d,fn){const z=1+.045*E.io(clamp(t/d));X.save();X.translate(W/2*(1-z),H*.6*(1-z));X.scale(z,z);fn();X.restore();}
+
+const S2=t=>{zum(t,20,()=>{dinding(t);daunKabur(1100,180,320,-2.3,t);mejaKayu();
+  di(540,1100,0,()=>{bayang(1,50,-20,30,.55);kotak(-440,-290,880,580,lg(-440,-290,440,290,'#2F6663','#173C3E'),44);bayang(0);X.strokeStyle='rgba(240,194,122,.7)';X.lineWidth=4;X.setLineDash([14,12]);X.strokeRect(-412,-262,824,524);X.setLineDash([]);});
+  lembar(360,930,420,190,-.04);X.strokeStyle='rgba(30,90,190,.7)';X.lineWidth=8;X.setLineDash([26,20,6,34]);X.beginPath();for(let x=180;x<520;x+=16)X.lineTo(x,930+Math.sin(x*.085)*28);X.stroke();X.setLineDash([]);
+  pen(720,890,250,.2,'#4FA0E8','#1C4F8C',false);pen(300,1080,120,.1,'#F2644E','#9C2414',false);pen(580,1105,75,-.3,'#4A4458','#1F1A2C',false);
+  pen(520,1275,360,-.04,'#F3EDB8','#B9AC62',false);kotak(815,1085,50,100,lg(815,0,865,0,'#F2644E','#9C2414'),14);kotak(150,1215,50,100,lg(150,0,200,0,'#4FA0E8','#1C4F8C'),14);
+  cahaya(t);});vin();
+  tunjuk(760,878,745,765,'Dakwat habis',t,.8);tunjuk(300,1080,330,1180,'Pen kontot',t,1.2);tunjuk(560,1278,620,1365,'Highlighter pudar',t,1.6);lencana(1,t);tajuk2('Pen Kontot','& Kering',t);};
+
+const S3=t=>{zum(t,19,()=>{latar(t);
+  for(let i=0;i<15;i++){const y=1290-i*26;lembar(340+(hash(i)-.5)*46,y,450,56,(hash(i+4)-.5)*.09,i%3?'#F4E2B4':'#E9CF92');}
+  lembar(340,800,360,280,-.07,'#FBEBBE');txt('UJIAN 2025',335,720,38,'#6B4A24');txt('42/100',340,815,86,'#C03322','center',true);X.strokeStyle='#C03322';X.lineWidth=7;X.beginPath();X.ellipse(340,815,160,68,-.08,0,TAU);X.stroke();
+  bayang(1,44,-22,28,.55);X.beginPath();X.moveTo(650,920);X.lineTo(950,920);X.lineTo(915,1330);X.lineTo(685,1330);X.closePath();X.fillStyle=lg(650,0,950,0,'#4E94D8','#2866A8','#153C6B');X.fill();bayang(0);
+  kotak(628,875,344,62,lg(0,875,0,937,'#6AAEEA','#2866A8'),18);txt('♻',800,1080,150,'#FFF3DC');txt('KERTAS',800,1215,52,'#FFF3DC');
+  for(let i=0;i<3;i++){const u=(t*.35+i/3)%1;lembar(lerp(480,800,u),lerp(800,885,u)-Math.sin(u*PI)*170,95,120,u*4+i);}
+  guntal(720,1430,62);guntal(560,1390,44);cahaya(t);});vin();
+  pil('Lama terperam dalam laci',350,1385,t,.9,34);lencana(2,t);tajuk2('Kertas','Latihan Lama',t,140,112);};
+
+const S4=t=>{zum(t,25,()=>{
+  X.fillStyle=lg(0,0,0,1100,'#1B2A4A','#2E3C62','#3A3050');X.fillRect(0,0,W,H);
+  X.save();X.filter='blur(14px)';X.globalCompositeOperation='screen';for(let i=0;i<7;i++){const y=300+i*110;X.fillStyle='rgba(120,160,255,.14)';X.beginPath();X.moveTo(-80,y+230);X.lineTo(650,y-90);X.lineTo(650,y-35);X.lineTo(-80,y+285);X.fill();}X.restore();
+  mejaKayu();X.fillStyle='rgba(14,14,44,.45)';X.fillRect(0,AM,W,H-AM);
+  X.save();X.globalCompositeOperation='screen';X.fillStyle=rg(810,1080,520,'rgba(255,196,110,.75)','rgba(255,160,80,0)');X.fillRect(0,400,W,1400);X.restore();
+  /* lampu meja */
+  bayang(1,30,-14,20,.6);X.strokeStyle='#C9974A';X.lineWidth=20;X.lineCap='round';X.beginPath();X.moveTo(880,1150);X.lineTo(935,960);X.lineTo(840,850);X.stroke();kotak(810,1145,150,36,'#8A6230',18);di(815,865,-.55,()=>{X.beginPath();X.moveTo(-50,-60);X.lineTo(50,-60);X.lineTo(112,62);X.lineTo(-112,62);X.closePath();X.fillStyle=lg(-112,0,112,0,'#FFD584','#B9772C');X.fill();});bayang(0);
+  /* jam loceng */
+  bayang(1,30,-14,20,.55);X.fillStyle='#C8473A';X.beginPath();X.arc(235,1060,135,0,TAU);X.fill();for(const d of[-1,1]){X.beginPath();X.arc(235+d*95,935,42,0,TAU);X.fill();}bayang(0);X.fillStyle='#FFF3DC';X.beginPath();X.arc(235,1060,108,0,TAU);X.fill();
+  X.strokeStyle='#3A1C0C';X.lineWidth=11;X.beginPath();X.moveTo(235,1060);X.lineTo(235,985);X.moveTo(235,1060);X.lineTo(235+Math.cos(t*1.4)*55,1060+Math.sin(t*1.4)*55);X.stroke();
+  /* buku nota tak disentuh + telefon */
+  lembar(520,1285,400,250,-.05,'#FFF3DC');txt('Nota 2027',520,1235,46,'#7A5A38','center',true);txt('(masih kosong)',522,1315,34,'#A8885E');pen(560,1420,250,-.1,'#4FA0E8','#1C4F8C',true);
+  di(830,1330,.18,()=>{bayang(1,30,-12,18,.6);kotak(-85,-150,170,300,'#15121C',30);bayang(0);kotak(-72,-135,144,270,lg(0,-135,0,135,'#8FB8FF','#B48CE8'),18);txt('▶',0,0,70,'#fff');});
+  cahaya(t);});vin();
+  pil('“Nanti dah dapat jadual baru…”',480,720,t,.8,36,'rgba(255,243,220,.96)','#2B1A3A');pil('“Minggu depan baru susun nota…”',560,815,t,1.3,36,'rgba(255,243,220,.96)','#2B1A3A');
+  teks('No. 3',300,160,'#FFCB6E',t,0);teks('Mentaliti',445,112,'#FFF3DC',t,.15);teks('Tunggu Mood',565,112,'#FF8A6A',t,.3);};
+
+const S5=t=>{zum(t,18,()=>{latar(t);
+  di(540,1100,-.025,()=>{bayang(1,50,-22,30,.55);kotak(-455,-300,910,610,lg(-455,-300,455,300,'#B4432F','#6E2316'),30);bayang(0);kotak(-430,-282,425,572,lg(-430,0,-5,0,'#FFF6E4','#FFF6E4','#D9C29A'),12);kotak(5,-282,425,572,lg(5,0,430,0,'#D9C29A','#FFF6E4','#FFF6E4'),12);
+    X.strokeStyle='rgba(70,110,170,.28)';X.lineWidth=3;for(let y=-220;y<270;y+=50){X.beginPath();X.moveTo(-405,y);X.lineTo(-30,y);X.moveTo(30,y);X.lineTo(405,y);X.stroke();}
+    txt('E = mc²',-218,-215,68,'#1C4F8C','center',true);txt('a² + b² = c²',-218,-135,46,'#1C4F8C');
+    X.fillStyle='#79B85C';X.beginPath();[[-380,70],[-310,-30],[-225,10],[-135,-40],[-60,50],[-145,190],[-255,160],[-335,220]].forEach(p=>X.lineTo(...p));X.closePath();X.fill();txt('peta',-225,80,44,'#1F4A1C');
+    X.strokeStyle='#C03322';X.lineWidth=7;X.beginPath();for(let a=0;a<26;a+=.3)X.lineTo(-150+Math.cos(a)*a*3,190+Math.sin(a)*a*3);X.stroke();
+    txt('Senarai beli',218,-215,48,'#C03322','center',true);['Telur','Susu','Roti','Sabun'].forEach((w,i)=>{X.strokeStyle='#3A1C0C';X.lineWidth=5;X.strokeRect(70,-145+i*85,36,36);txt(w,135,-126+i*85,50,'#3A1C0C','left');});
+    X.strokeStyle='#4A4458';X.lineWidth=7;X.beginPath();X.arc(218,215,55,0,TAU);X.stroke();X.beginPath();X.arc(218,222,26,.3,2.8);X.stroke();txt('• •',218,200,36,'#4A4458');
+    X.fillStyle='rgba(60,30,10,.25)';X.fillRect(-7,-282,14,572);});
+  pen(330,1470,260,-.25,'#79C25C','#2F6B28',true);guntal(900,1440,56);cahaya(t);});vin();
+  tunjuk(468,885,400,740,'Formula',t,.8);tunjuk(250,1210,290,1385,'Conteng peta',t,1.2);tunjuk(720,1190,760,1385,'Benda entah apa',t,1.6);lencana(4,t);tajuk2('Buku Nota','Rojak',t,128,150);};
+
+const S6=t=>{zum(t,16,()=>{latar(t);
+  lembar(400,1085,570,830,-.035,'#FFF8EA');kotak(300,645,200,56,'rgba(226,168,70,.85)',8);txt('TO-DO MINGGU 1',400,755,46,'#C03322','center',true);
+  ['Siapkan semua nota','Baca 10 buku','Bangun 4 pagi','Skor semua A','Ulang kaji 6 jam','Masuk 3 kelab','Hafal semua formula','Kemas bilik tiap hari','Tak main telefon','Jadi nombor 1'].forEach((w,i)=>{const y=840+i*63,k=seg(t,.3+i*.12,.6+i*.12);X.globalAlpha=k;X.strokeStyle='#3A1C0C';X.lineWidth=4;X.strokeRect(160,y-16,32,32);txt(w,212,y+1,37,'#3A1C0C','left');X.globalAlpha=1;});
+  [['#FFD86A','SEMUA!',800,850,.14],['#FF9C8A','100%',850,1040,-.12],['#9FD8C8','CEPAT!',795,1225,.08]].forEach(([c,w,x,y,r],i)=>di(x,y+Math.sin(t*3+i)*7,r,()=>{bayang(1,24,-10,16,.5);kotak(-90,-85,180,170,c,8);bayang(0);txt(w,0,4,42,'#4A2410','center',true);}));
+  guntal(820,1410,70);guntal(690,1500,46);pen(880,1340,200,-.9,'#F2644E','#9C2414',false);cahaya(t);});vin();
+  lencana(5,t);tajuk2('Nak Semua','Sempurna?',t);};
+
+const S7=t=>{zum(t,20,()=>{dinding(t);X.save();X.globalCompositeOperation='screen';X.fillStyle=rg(400,850,800,'rgba(255,240,190,.75)','rgba(255,220,150,0)');X.fillRect(0,0,W,H);X.restore();daunKabur(1100,180,320,-2.3,t);mejaKayu();
+  beg(690,1195,t);
+  [['#B4432F','#6E2316'],['#E2A53C','#9A651B'],['#3E5E8C','#1F3455']].forEach(([a,b],i)=>{bayang(1,24,-10,16,.5);kotak(85+i*10,1150-i*58,340-i*20,54,lg(0,1150-i*58,0,1204-i*58,a,b),8);bayang(0);kotak(115+i*10,1163-i*58,295-i*20,28,'#F6E3C0',4);});
+  pen(190,862,150,-1.45,'#4FA0E8','#1C4F8C',false);pen(240,866,150,-1.65,'#79C25C','#2F6B28',false);gelas(215,1060);
+  lembar(470,1330,500,230,-.04);['Ulang kaji 10 minit','Kemas beg','Tidur awal'].forEach((w,i)=>txt('✓  '+w,285,1268+i*62,38,'#2F6B28','left'));
+  cahaya(t);});vin();
+  teks('Komen No. Berapa',300,120,'#FFF3DC',t,.05);teks('Kau Dah Buang?',440,128,'#FFCB6E',t,.2);
+  for(let i=0;i<5;i++){const k=E.back(seg(t,.6+i*.1,1+i*.1));if(k<=0)continue;X.save();X.translate(208+i*166,610);X.scale(k,k);bayang(1,22,0,12,.5);X.beginPath();X.arc(0,0,58,0,TAU);X.fillStyle='#FFF3DC';X.fill();bayang(0);txt(''+(i+1),0,5,60,'#B4432F','center',true);X.restore();}};
+
+const BABAK=[{est:18,lukis:t=>{scene1(t);}},{est:20,lukis:S2},{est:19,lukis:S3},{est:25,lukis:S4},{est:18,lukis:S5},{est:16,lukis:S6},{est:20,lukis:S7}];
+const SKRIP=["Sebelum masuk kelas dua ribu dua puluh tujuh, ada lima benda yang wajib kau buang dulu. Bukan buang sebab membazir, tapi buang sebab benda ni yang buat kepala berat sejak hari pertama. Dan nombor tiga tu... sumpah ramai yang tak sedar.", "Pertama: pen kontot, pen kering, dan highlighter yang dah tinggal bayang. Kita selalu simpan atas alasan \"mana tahu kot-kot darurat\". Hakikatnya, waktu cikgu tengah laju mengajar, pen tu lah yang buat kau hilang fokus. Uji sekali, yang tak jalan, terus asingkan.", "Kedua: kertas latihan lama yang dah bertahun duduk dalam laci tapi tak pernah disemak semula. Kalau nak simpan, simpan yang ada pembetulan atau topik penting je. Yang dah jadi semak-samun tu, kitar semula. Meja lapang, otak pun rasa ada ruang bernafas.", "Ketiga, yang ni paling ramai tak sedar: mentaliti tunggu mood nak mula. Ramai masuk dua ribu dua puluh tujuh dengan ayat, \"Nanti dah dapat jadual baru aku rajin\", atau \"Minggu depan baru aku susun nota\". Masalahnya, disiplin tak tunggu mood. Buang rasa kena tunggu perfect tu; mulakan dengan sepuluh minit pertama je dulu.", "Keempat: buku nota rojak. Hari ni tulis formula, esok conteng peta, lusa salin benda entah apa. Bila nak ulang kaji nanti, separuh masa habis cari mana satu nota yang betul. Untuk dua ribu dua puluh tujuh, asingkan ikut tujuan dari awal.", "Kelima: ekspektasi tak masuk akal pada minggu pertama. Tak payah paksa diri ubah seratus peratus dalam satu malam. Cukup buang tekanan tu, fokus pada rutin kecil yang boleh tahan sampai hujung penggal.", "Jadi sebelum loceng pertama dua ribu dua puluh tujuh berbunyi, buang dulu lima benda ni. Komen dekat bawah: nombor berapa yang paling susah kau nak lepaskan? Kalau video ni membantu, kongsi dengan kawan sekelas atau mak ayah yang tengah kemas barang anak."];
+const MULA=[];let _d=0;BABAK.forEach(b=>{MULA.push(_d);_d+=b.est;});
+const ANGGAR=[];SKRIP.forEach((s,i)=>{const w=s.split(' '),jum=w.reduce((a,x)=>a+x.length+1,0),tmp=BABAK[i].est-.8;let t=MULA[i]+.4;w.forEach(x=>{const d=tmp*(x.length+1)/jum;ANGGAR.push({w:x,t0:t,t1:t+d});t+=d;});});
+let FRASA=null;
+function sariKata(t){if(!FRASA){const K=(window.KATA&&window.KATA.length)?window.KATA:ANGGAR;FRASA=[];let c=[];K.forEach((k,i)=>{c.push(k);const nx=K[i+1];if(!nx||c.length>=6||/[.!?:;]["”]?$/.test(k.w)&&!/\.\.\.$/.test(k.w)||nx.t0-k.t1>.6){FRASA.push(c);c=[];}});}
+  const f=FRASA.find(f=>t>=f[0].t0-.1&&t<f[f.length-1].t1+.1);if(!f)return;X.font=`800 52px ${F}`;const sp=X.measureText(' ').width,baris=[[]];let lw=0;
+  f.forEach(k=>{const w=X.measureText(k.w).width;if(lw+w>780&&baris[baris.length-1].length){baris.push([]);lw=0;}baris[baris.length-1].push([k,w]);lw+=w+sp;});
+  baris.forEach((b,i)=>{let x=515-(b.reduce((a,[,w])=>a+w+sp,-sp))/2;const y=1575-(baris.length-1-i)*72;b.forEach(([k,w])=>{X.textAlign='left';X.textBaseline='middle';X.lineJoin='round';X.lineWidth=13;X.strokeStyle='rgba(38,14,2,.92)';X.strokeText(k.w,x,y);X.fillStyle=t>=k.t0&&t<k.t1?'#FFCB6E':'#FFFFFF';X.fillText(k.w,x,y);x+=w+sp;});});}
+function babak(i,t){X.save();BABAK[i].lukis(Math.max(0,t-MULA[i]));X.restore();}
+const SCENE={dur:_d,babak1:18,kata:ANGGAR,sub:{gaya:'mati'},audio:{vo:[],sfx:[],music:null},
+  muat(){return Promise.all(["40px Caprasimo",`800 40px ${F}`,`600 40px ${F}`].map(f=>document.fonts.load(f)));},
+  frame(t){X.setTransform(1,0,0,1,0,0);let i=BABAK.length-1;while(i>0&&t<MULA[i])i--;const u=t-MULA[i];
+    babak(i,t);if(i>0&&u<.5){const a=1-E.io(u/.5);X.fillStyle=`rgba(255,226,170,${a})`;X.fillRect(0,0,W,H);}
+    if(i>0)jenama();sariKata(t);}};
 grainOn(.05);
