@@ -8,4 +8,4 @@ Suara: Hadi - Animation Narrator (J7ugyyiFOUHAEhlwZk7R) · Bahasa Melayu
 | 3 | Anak membaca buku. 2. ILMU YANG BERKAT | 8 | Permudahkanlah pelajaran anak-anak kami, tanamkan cinta kepada ilmu, dan lindungilah pergaulan mereka. |
 | 4 | Keluarga di meja. 3. REZEKI HALAL | 6 | Luaskanlah pintu rezeki kami dengan rezeki yang halal, cukup, dan penuh keberkatan. |
 | 5 | Melangkah keluar pintu. 4. LEBIH BAIK DARI SEMALAM | 9 | Ampunilah kekhilafan kami sepanjang dua ribu dua puluh enam. Jadikan tahun ini jauh lebih baik. |
-| 6 | Langit cerah. AMIN, YA RABBAL ALAMIN | 8 | Amin, ya Rabbal Alamin. Taip "Amin" di komen, dan kongsikan doa ini kepada orang tersayang. |
+| 6 | Langit cerah. AAMIN, YA RABBAL ALAMIN | 8 | Aamin, ya Rabbal Alamin. Taip "Aamin" di komen, dan kongsikan doa ini kepada orang tersayang. |

@@ -78,7 +78,7 @@ const AYAT=[
  'Permudahkanlah:0:.88 pelajaran:.96:1.44 anak-anak:1.52:1.84 kami,:1.92:2.72 tanamkan:2.84:3.28 cinta:3.36:3.84 kepada:3.92:4.16 ilmu,:4.24:4.96 dan:5.08:5.2 lindungilah:5.24:5.92 pergaulan:6:6.4 mereka.:6.48:7.2',
  'Luaskanlah:0:.64 pintu:.72:.96 rezeki:1.04:1.28 kami:1.36:1.76 dengan:1.92:2.16 rezeki:2.24:2.48 yang:2.56:2.64 halal,:2.72:3.52 cukup,:3.56:4.24 dan:4.32:4.4 penuh:4.56:4.88 keberkatan.:4.96:5.84',
  'Ampunilah:0:.72 kekhilafan:.8:1.28 kami:1.36:1.68 sepanjang:1.76:2.24 2026.:2.32:4 Jadikan:4.08:4.48 tahun:4.6:4.72 ini:4.8:5.04 jauh:5.28:5.68 lebih:5.76:5.92 baik.:6:6.56',
- 'Amin,:0:.56 ya:.8:.96 Rabbal:1.04:1.52 Alamin.:1.6:2.16 Taip:2.64:2.88 "Amin":2.96:3.3 di:3.33:3.36 komen,:3.44:4.08 dan:4.16:4.24 kongsikan:4.32:4.88 doa:4.96:5.12 ini:5.2:5.44 kepada:5.52:5.84 orang:5.92:6.08 tersayang.:6.16:6.96'];
+ 'Aamin,:0:.64 ya:.88:1.04 Rabbal:1.12:1.6 Alamin.:1.72:2.32 Taip:2.72:3.04 "Aamin":3.2:3.72 di:3.76:3.84 komen,:3.88:4.48 dan:4.56:4.64 kongsikan:4.72:5.2 doa:5.28:5.44 ini:5.52:5.76 kepada:5.84:6.16 orang:6.24:6.4 tersayang.:6.52:7.2'];
 const KATA=AYAT.flatMap((a,i)=>a.split(' ').map(x=>{const[w,t0,t1]=x.split(':');return{w,t0:AT[i]+ +t0,t1:AT[i]+ +t1};}));
 
 const H1='rgba(40,28,70,.8)', KRIM='#fff6e4', EMAS='#ffd27a';
@@ -174,7 +174,7 @@ function b6(t,a){const u=t-a; fajar(t,1150-E.out(seg(u,0,5))*120);X.drawImage(GU
   cahaya(540,500,700,'rgba(255,215,150,.35)');habuk(t,70);
   X.save();X.translate(0,(1-E.out(seg(u,.1,1.4)))*300+nz(t*.25,2)*8);X.drawImage(ORANG,-40,110);X.restore();
   const k=E.back(seg(u,.2,1));X.save();X.translate(540,450);X.scale(.85+.15*k,.85+.15*k);X.translate(-540,-450);X.globalAlpha=seg(u,.2,.7);
-  teks(X,'AMIN,',540,340,"900 140px Fraunces",EMAS,{halo:H1,kabur:42});teks(X,'YA RABBAL ALAMIN',540,460,"900 70px Fraunces",KRIM,{halo:H1});X.restore();
+  teks(X,'AAMIN,',540,340,"900 140px Fraunces",EMAS,{halo:H1,kabur:42});teks(X,'YA RABBAL ALAMIN',540,460,"900 70px Fraunces",KRIM,{halo:H1});X.restore();
   X.save();X.globalAlpha=seg(u,1.6,2.3);teks(X,'Selamat Tahun Baru',540,610,"800 58px Nunito",KRIM,{halo:H1,kabur:22});teks(X,'2027',540,745,"900 170px Fraunces",EMAS,{halo:H1,kabur:42});X.restore();}
 
 const BABAK=[b1,b2,b3,b4,b5,b6];
@@ -182,10 +182,10 @@ function lukis(i,t){X.save();const u=t-MULA[i],p=u/(MULA[i+1]-MULA[i]);const z=1
   X.save();X.translate(540,1100);X.scale(z,z);X.translate(-540,-1100);BABAK[i](t,MULA[i]);X.restore();}
 
 const SCENE={dur:DUR,kulit:3,kata:KATA,
-  sub:{gaya:'pil',font:"800 52px Nunito",y:.755,maks:4,aktif:'#FFD27A',kunci:['doa','2027','Allah','tenang','ilmu','rezeki','halal','baik','Amin']},
+  sub:{gaya:'pil',font:"800 52px Nunito",y:.755,maks:4,aktif:'#FFD27A',kunci:['doa','2027','Allah','tenang','ilmu','rezeki','halal','baik','Aamin']},
   audio:{vo:AYAT.map((a,i)=>({src:'assets/audio/vo'+(i+1)+'.mp3',at:AT[i],teks:a.split(' ').map(x=>x.split(':')[0]).join(' ')})),
     sfx:[{src:'assets/audio/sfx-burung.wav',at:0,vol:.22},...MULA.slice(1,6).map(m=>({src:'assets/audio/sfx-hembus.wav',at:m-.15,vol:.2})),
-      {src:'assets/audio/sfx-loceng.wav',at:AT[5]-.2,vol:.2},{src:'assets/audio/sfx-loceng.wav',at:41.9,vol:.35}],music:null},
+      {src:'assets/audio/sfx-loceng.wav',at:AT[5]-.2,vol:.2},{src:'assets/audio/sfx-loceng.wav',at:42.2,vol:.35}],music:null},
   frame(t){
     let i=0;while(i<5&&t>=MULA[i+1])i++;
     X.setTransform(1,0,0,1,0,0);
